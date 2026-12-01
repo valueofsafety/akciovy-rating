@@ -346,7 +346,8 @@ function openDetail(t) {
     <div class="note">Predpoklad: EPS ${fmt(p.eps)} $ (rast ${pct(p.growth, 1)} ročne), P/E ${fmt(p.pe_low, 1)}–${fmt(p.pe_high, 1)} (historické pásmo).</div>` :
     '<p class="note">Projekcia nie je možná (chýba kladný EPS, odhad rastu alebo história P/E).</p>';
 
-  const warn = r.years < 6 ? `<div class="note" style="color:var(--r5)">Pozor: len ${r.years} rokov histórie výkazov – ranky sú menej spoľahlivé.</div>` : "";
+  const srcTxt = r.src ? ` (zdroj výkazov: ${esc(r.src)})` : "";
+  const warn = r.years < 6 ? `<div class="note" style="color:var(--r5)">Pozor: len ${r.years} rokov histórie výkazov${srcTxt} – časť metrík (10-ročný rast, predikovateľnosť ziskov) chýba.</div>` : (r.src ? `<div class="note">Výkazy: ${esc(r.src)}, ${r.years} rokov.</div>` : "");
 
   $("#sheet").innerHTML = `
     <button class="close" onclick="closeDetail()" aria-label="Zavrieť">×</button>

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import time
 
+import numpy as np
 import pandas as pd
 
 from .util import CACHE, is_fresh, log, num, read_json, retry, write_json
@@ -146,3 +147,118 @@ def market_cap(ticker: str) -> float | None:
         return num(getattr(fi, "market_cap", None) or fi["marketCap"])
     except Exception:  # noqa: BLE001
         return None
+
+
+# ---------------------------------------------------------------- ročné výkazy (záloha, keď SEC nie je dostupné)
+# pole -> (výkaz, [kľúče Yahoo v poradí priority])
+STMT_MAP = {
+    "revenue": ("inc", ["TotalRevenue"]),
+    "net_income": ("inc", ["NetIncomeCommonStockholders", "NetIncome"]),
+    "op_income": ("inc", ["OperatingIncome"]),
+    "eps": ("inc", ["DilutedEPS", "BasicEPS"]),
+    "shares": ("inc", ["DilutedAverageShares", "BasicAverageShares"]),
+    "interest": ("inc", ["InterestExpense"]),
+    "da": ("cf", ["DepreciationAndAmortization", "DepreciationAmortizationDepletion"]),
+    "ocf": ("cf", ["OperatingCashFlow"]),
+    "capex": ("cf", ["CapitalExpenditure"]),
+    "equity": ("bal", ["StockholdersEquity"]),
+    "ltd": ("bal", ["LongTermDebt"]),
+    "cash": ("bal", ["CashAndCashEquivalents"]),
+    "assets": ("bal", ["TotalAssets"]),
+    "cur_assets": ("bal", ["CurrentAssets"]),
+    "cur_liab": ("bal", ["CurrentLiabilities"]),
+}
+
+
+def fiscal_to_calendar(ts) -> int:
+    """Fiškálny rok -> kalendárny (ako SEC): rok končiaci v januári 2024 je 2023."""
+    ts = pd.Timestamp(ts)
+    return ts.year if ts.month >= 6 else ts.year - 1
+
+
+def statements_to_annual(inc, bal, cf) -> dict[int, dict]:
+    frames = {"inc": inc, "bal": bal, "cf": cf}
+    out: dict[int, dict] = {}
+    for field, (src, keys) in STMT_MAP.items():
+        df = frames.get(src)
+        if not isinstance(df, pd.DataFrame) or df.empty:
+            continue
+        for key in keys:
+            if key not in df.index:
+                continue
+            for col, val in df.loc[key].items():
+                v = num(val)
+                if v is None:
+                    continue
+                y = fiscal_to_calendar(col)
+                row = out.setdefault(y, {"_end": pd.Timestamp(col).strftime("%Y-%m-%d")})
+                if field not in row:
+                    row[field] = abs(v) if field == "capex" else v
+    if isinstance(inc, pd.DataFrame) and "ReconciledDepreciation" in inc.index:
+        for col, val in inc.loc["ReconciledDepreciation"].items():
+            y, v = fiscal_to_calendar(col), num(val)
+            if v is not None and y in out and "da" not in out[y]:
+                out[y]["da"] = v
+    for row in out.values():
+        if row.get("eps") is None and row.get("net_income") is not None and row.get("shares"):
+            row["eps"] = row["net_income"] / row["shares"]
+    return dict(sorted(out.items()))
+
+
+def fix_splits(annual: dict[int, dict], splits: list[tuple[str, float]]) -> dict[int, dict]:
+    """Ak Yahoo uvádza staršie roky pred splitom, prepočíta EPS a počet akcií.
+
+    Rozhoduje počet akcií: ten sa medzi rokmi bežne nemení o násobky,
+    takže ak je bližšie k poslednému roku až po vynásobení pomerom splitu,
+    hodnoty ešte neboli upravené."""
+    if not splits or not annual:
+        return annual
+
+    def factor(end: str) -> float:
+        f = 1.0
+        for d, r in splits:
+            if r and r > 0 and d > end:
+                f *= r
+        return f
+
+    latest = [r.get("shares") for y, r in sorted(annual.items()) if r.get("shares") and factor(r.get("_end", "")) == 1.0]
+    if not latest:
+        return annual
+    ref = latest[-1]
+    for r in annual.values():
+        f = factor(r.get("_end", ""))
+        sh = r.get("shares")
+        if f == 1.0 or not sh:
+            continue
+        if abs(np.log(sh * f / ref)) < abs(np.log(sh / ref)):
+            r["shares"] = sh * f
+            if r.get("eps") is not None:
+                r["eps"] = r["eps"] / f
+    return annual
+
+
+def fetch_statements(ticker: str, pause: float, max_age_days: float) -> dict[int, dict]:
+    path = CACHE / "yahoo_fin" / f"{ticker}.json"
+    cached = read_json(path)
+    if cached is not None and is_fresh(path, max_age_days):
+        return {int(k): v for k, v in cached.items()}
+    yf = _yf()
+    tk = yf.Ticker(ticker)
+
+    def safe(name, fn):
+        try:
+            return retry(fn, f"{ticker} {name}")
+        except Exception as e:  # noqa: BLE001
+            log(f"  {ticker}: {name} nedostupné ({str(e)[:80]})")
+            return None
+
+    inc = safe("výsledovka", lambda: tk.get_income_stmt(pretty=False))
+    bal = safe("súvaha", lambda: tk.get_balance_sheet(pretty=False))
+    cf = safe("cash flow", lambda: tk.get_cash_flow(pretty=False))
+    annual = statements_to_annual(inc, bal, cf)
+    if annual:
+        write_json(path, annual)
+    elif cached is not None:
+        annual = {int(k): v for k, v in cached.items()}
+    time.sleep(pause)
+    return annual

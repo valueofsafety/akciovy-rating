@@ -190,6 +190,7 @@ class SecClient:
         self.refresh_days = refresh_days
         self._last = 0.0
         self._map: dict[str, int] | None = None
+        self.blocked = False   # SEC odmietol prístup -> ďalšie požiadavky už neposielame
 
     def _get(self, url: str) -> dict:
         wait = 0.15 - (time.time() - self._last)   # SEC povoľuje max. 10 požiadaviek/s
@@ -199,6 +200,10 @@ class SecClient:
         r = self.s.get(url, timeout=30)
         if r.status_code == 404:
             return {}
+        if r.status_code == 403:
+            self.blocked = True
+            log("SEC odmietol prístup (403). Výkazy sa zoberú z Yahoo (posledné 4–5 rokov). "
+                "Pre 10-ročnú históriu nastav v SEC_USER_AGENT svoje meno a skutočný e-mail.")
         r.raise_for_status()
         return r.json()
 
@@ -219,10 +224,13 @@ class SecClient:
         cached = read_json(path)
         if cached is not None and is_fresh(path, self.refresh_days) and cached.get("splits") == splits:
             return cached
+        if self.blocked:
+            return cached
         try:
             cik = self.cik_map().get(ticker.upper().replace(".", "-"))
         except requests.RequestException as e:
-            log(f"  {ticker}: zoznam firiem zo SEC nedostupný ({e})")
+            if not self.blocked:
+                log(f"  {ticker}: zoznam firiem zo SEC nedostupný ({e})")
             return cached
         if cik is None:
             log(f"  {ticker}: nie je v SEC (preskakujem výkazy)")
@@ -230,7 +238,8 @@ class SecClient:
         try:
             cf = self._get(FACTS_URL.format(cik=cik))
         except requests.RequestException as e:
-            log(f"  {ticker}: SEC chyba {e}")
+            if not self.blocked:
+                log(f"  {ticker}: SEC chyba {e}")
             return cached
         if not cf:
             return cached

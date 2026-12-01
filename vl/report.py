@@ -79,6 +79,7 @@ def build(df: pd.DataFrame, metrics: list[dict], frames: dict, pe_year_med: dict
             "mom": _f(r["mom_12_1"]), "ps": _f(r["price_stability"]),
             "ep": _f(r["earn_pred"]), "gp": _f(r["growth_persist"]),
             "years": int(r["data_years"]) if num(r["data_years"]) is not None else 0,
+            "src": m.get("fin_source"),
         })
         eps_by = {int(y): v["eps"] for y, v in m["years"].items() if v.get("eps") is not None}
         years = {}

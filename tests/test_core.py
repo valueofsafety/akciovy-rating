@@ -97,3 +97,57 @@ def test_cagr_uses_averages():
 def test_index_scale():
     p = pd.Series([0.0, 0.5, 1.0])
     assert metrics.index_5_100(p).tolist() == [5, 50, 100]
+
+
+def _stmt(rows, ends):
+    """Výkaz vo formáte yfinance: riadky = položky, stĺpce = dátumy konca fiškálneho roka."""
+    return pd.DataFrame({pd.Timestamp(e): {k: v[i] for k, v in rows.items()} for i, e in enumerate(ends)})
+
+
+def test_yahoo_statements_mapping_and_fiscal_years():
+    from vl import yahoo
+    ends = ["2026-01-31", "2025-01-31", "2024-01-31", "2023-01-31"]   # fiškálny rok končiaci v januári
+    inc = _stmt({"TotalRevenue": [400, 300, 200, 100], "NetIncomeCommonStockholders": [40, 30, 20, 10],
+                 "DilutedEPS": [4.0, 3.0, 2.0, 1.0], "DilutedAverageShares": [10, 10, 10, 10],
+                 "ReconciledDepreciation": [5, 5, 5, 5]}, ends)
+    bal = _stmt({"StockholdersEquity": [100, 90, 80, 70]}, ends)
+    cf = _stmt({"CapitalExpenditure": [-7, -6, -5, -4]}, ends)
+    a = yahoo.statements_to_annual(inc, bal, cf)
+    assert sorted(a) == [2022, 2023, 2024, 2025]          # január 2026 -> rok 2025
+    assert a[2025]["revenue"] == 400 and a[2025]["capex"] == 7 and a[2025]["da"] == 5
+    assert a[2022]["equity"] == 70
+
+
+def test_yahoo_fix_splits_detects_unadjusted_years():
+    from vl import yahoo
+    annual = {
+        2022: {"_end": "2023-01-31", "eps": 10.0, "shares": 2.5e9},   # pred splitom 10:1, neupravené
+        2023: {"_end": "2024-01-31", "eps": 1.2, "shares": 24.9e9},   # už upravené
+        2024: {"_end": "2025-01-31", "eps": 2.9, "shares": 24.8e9},
+    }
+    out = yahoo.fix_splits(annual, [("2024-06-10", 10.0)])
+    assert np.isclose(out[2022]["eps"], 1.0) and np.isclose(out[2022]["shares"], 25e9)
+    assert out[2023]["eps"] == 1.2                       # upravený rok sa nemení
+
+
+def test_sec_blocked_stops_requests(monkeypatch, tmp_path):
+    from vl import sec as secmod
+    monkeypatch.setattr(secmod, "CACHE", tmp_path)
+    calls = []
+
+    class R:
+        status_code = 403
+        def raise_for_status(self):
+            raise secmod.requests.HTTPError("403 Forbidden")
+        def json(self):
+            return {}
+
+    def get(self, url, timeout=30):
+        calls.append(url)
+        return R()
+    monkeypatch.setattr(secmod.requests.Session, "get", get)
+    sc = secmod.SecClient("Test Osoba test@example.com")
+    assert sc.annual("AAPL") is None
+    assert sc.blocked
+    n = len(calls)
+    assert sc.annual("MSFT") is None and len(calls) == n   # už žiadne ďalšie požiadavky

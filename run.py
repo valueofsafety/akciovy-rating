@@ -36,6 +36,7 @@ def main() -> None:
     today = date.today()
     t0 = time.time()
 
+    source: dict[str, str | None] = {}
     if args.demo:
         from vl import demo
         uni, annual, cons, frames = demo.generate(today=today)
@@ -49,13 +50,18 @@ def main() -> None:
         log(f"Firiem na spracovanie: {len(tickers)}")
         frames = yahoo.download_prices(tickers + ["SPY"], cfg["data"]["history_years"])
         annual, cons = {}, {}
+        pause = cfg["data"]["yahoo_pause_sec"]
         for i, t in enumerate(tickers, 1):
             log(f"[{i}/{len(tickers)}] {t}")
             spl = yahoo.splits_from_frame(frames.get("Stock Splits"), t)
             s = sc.annual(t, spl)
-            annual[t] = (s or {}).get("annual", {})
-            cons[t] = yahoo.fetch_consensus(t, cfg["data"]["yahoo_pause_sec"],
-                                            cfg["data"]["consensus_refresh_days"])
+            ann = (s or {}).get("annual", {})
+            src = "SEC" if ann else None
+            if not ann:   # SEC nedostupné -> výkazy z Yahoo
+                ann = yahoo.fix_splits(yahoo.fetch_statements(t, pause, cfg["data"]["fundamentals_refresh_days"]), spl)
+                src = "Yahoo" if ann else None
+            annual[t], source[t] = ann, src
+            cons[t] = yahoo.fetch_consensus(t, pause, cfg["data"]["consensus_refresh_days"])
 
     close, adj, divs = frames["Close"], frames["Adj Close"], frames["Dividends"]
     if "SPY" not in adj.columns:
@@ -71,6 +77,7 @@ def main() -> None:
             continue
         mets.append(metrics.ticker_metrics(t, annual.get(t), cons.get(t, {}), close[t], adj[t],
                                            divs[t] if t in divs.columns else None, spy, today))
+        mets[-1]["fin_source"] = source.get(t, "DEMO" if args.demo else None)
     if len(mets) < 10:
         sys.exit("Príliš málo firiem s dátami na relatívne ranky (potrebných aspoň 10).")
 
