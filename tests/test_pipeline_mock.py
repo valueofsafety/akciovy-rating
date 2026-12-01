@@ -2,6 +2,7 @@
 s podvrhnutými odpoveďami namiesto internetu. Overuje formáty dát a cache."""
 import json
 import sys
+import zlib
 import types
 from datetime import date, datetime
 from pathlib import Path
@@ -18,7 +19,7 @@ TICKERS = [f"T{i:02d}" for i in range(30)] + ["BRK-B"]
 class FakeTicker:
     def __init__(self, t):
         self.t = t
-        rng = np.random.default_rng(abs(hash(t)) % 2**32)
+        rng = np.random.default_rng(zlib.crc32(t.encode()))
         self.price = float(rng.uniform(20, 300))
         self.info = {"longName": f"{t} Inc.", "sector": ["Tech", "Health", "Energy"][len(t) % 3],
                      "industry": "Ind" + str(len(t) % 4), "marketCap": self.price * 1e9,
@@ -50,7 +51,7 @@ def fake_download(tickers, period, interval, auto_adjust, actions, group_by, thr
     idx = pd.date_range(end="2026-11-27", periods=11 * 52, freq="W-FRI")
     data = {}
     for t in tickers:
-        rng = np.random.default_rng(abs(hash(t)) % 2**32)
+        rng = np.random.default_rng(zlib.crc32(t.encode()))
         p = 50 * np.exp(np.cumsum(rng.normal(.002, .03, len(idx))))
         div = np.zeros(len(idx)); div[::13] = .2
         spl = np.zeros(len(idx))

@@ -52,7 +52,24 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # nepovinné – inak sa použije config.toml
           YAHOO_PAUSE: "1.5"
-        run: python run.py --no-open
+        run: |
+          set -o pipefail
+          python -u run.py --no-open 2>&1 | tee run.log
+
+      - name: Uložiť výpis behu do vetvy "log"
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/log
+          cp run.log /tmp/log/run.log 2>/dev/null || echo "výpis chýba" > /tmp/log/run.log
+          cd /tmp/log
+          git init -q -b log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Výpis behu ${GITHUB_RUN_ID}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" log
 
       - name: Zverejniť report do vetvy "report"
         env:

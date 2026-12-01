@@ -41,6 +41,7 @@ def download_prices(tickers: list[str], years: int, max_age_days: float = 1.0) -
                                        actions=True, group_by="column", threads=True, progress=False),
                    "ceny")
         if df is None or df.empty:
+            log("  Yahoo nevrátil žiadne ceny pre túto dávku (možné obmedzenie požiadaviek)")
             continue
         for k in PRICE_FILES:
             if k in df.columns.get_level_values(0):

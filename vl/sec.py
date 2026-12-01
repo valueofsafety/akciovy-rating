@@ -219,7 +219,11 @@ class SecClient:
         cached = read_json(path)
         if cached is not None and is_fresh(path, self.refresh_days) and cached.get("splits") == splits:
             return cached
-        cik = self.cik_map().get(ticker.upper().replace(".", "-"))
+        try:
+            cik = self.cik_map().get(ticker.upper().replace(".", "-"))
+        except requests.RequestException as e:
+            log(f"  {ticker}: zoznam firiem zo SEC nedostupný ({e})")
+            return cached
         if cik is None:
             log(f"  {ticker}: nie je v SEC (preskakujem výkazy)")
             return None
