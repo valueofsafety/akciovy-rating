@@ -16,6 +16,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: rating
@@ -65,3 +67,25 @@ jobs:
           git add -A
           git commit -qm "Report $(date +%F)"
           git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" report
+
+      - name: Pripraviť web
+        run: |
+          mkdir -p site
+          cp output/report.html site/index.html
+          cp output/ranking.csv site/ranking.csv
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  zverejnit:
+    needs: rating
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
