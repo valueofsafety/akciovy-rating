@@ -6,7 +6,7 @@
 # SEC (americký regulátor) vyžaduje, aby sa každý skript identifikoval
 # menom a e-mailom. Údaje idú LEN na sec.gov, nikam inam.
 # PRÍKLAD: user_agent = "Jan Novak jan.novak@example.com"
-user_agent = "VYPLN_MENO VYPLN@EMAIL.SK"
+user_agent = "akciovy-rating valueofsafety@users.noreply.github.com"
 
 [universe]
 # Koľko najväčších firiem z S&P 500 a koľko small capov z S&P 600

@@ -9,16 +9,9 @@ Raz týždenne stiahne verejné dáta pre ~400 amerických akcií (top 250 z S&P
 
 ## 0. Beh na GitHube (bez počítača)
 
-Každú stredu a sobotu ráno workflow `.github/workflows/weekly.yml` sám stiahne dáta, prepočíta ranky a zverejní **heslom zašifrovaný** report:
-**https://valueofsafety.github.io/akciovy-rating/**
+Workflow `.github/workflows/weekly.yml` beží každú stredu a sobotu ráno a po každej zmene kódu. Sám stiahne dáta, prepočíta ranky a hotový report (`report.html` + `ranking.csv`) uloží do vetvy **`report`**. Stiahnuté dáta a história rankov sú v cache GitHub Actions.
 
-Bez hesla sa dáta nedajú prečítať, ani keď niekto pozná odkaz. V repozitári je len kód. Dáta a história rankov sú v súkromnej cache GitHub Actions. Tvoje akcie si v reporte označ hviezdičkou ☆, uložia sa len v tvojom prehliadači.
-
-Jednorazové nastavenie (Settings → Secrets and variables → Actions → New repository secret):
-1. Ako názov zadaj `SEC_USER_AGENT` a ako hodnotu `Meno Priezvisko tvoj@email.sk` (SEC to vyžaduje).
-2. Ako názov zadaj `REPORT_HESLO` a ako hodnotu heslo k reportu (aspoň 12 znakov).
-3. V **Settings → Pages** vyber v časti Source možnosť **GitHub Actions**.
-4. V **Actions → Akciový rating → Run workflow** spusti prvý beh. Trvá 30–60 minút.
+Voliteľne: ak chceš SEC posielať vlastný e-mail namiesto predvoleného, pridaj v **Settings → Secrets and variables → Actions** secret `SEC_USER_AGENT` s hodnotou `Meno Priezvisko tvoj@email.sk`.
 
 ## 1. Inštalácia na vlastnom PC (raz)
 

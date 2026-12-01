@@ -83,7 +83,12 @@ def main() -> None:
         metrics.save_history(df, today)
         hist = metrics.load_history(today)
 
-    out = report.build(df, mets, frames, pe_year, hist, prev, args.demo, datetime.now())
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.now(ZoneInfo("Europe/Bratislava"))
+    except Exception:  # noqa: BLE001 – Windows bez tzdata
+        now = datetime.now()
+    out = report.build(df, mets, frames, pe_year, hist, prev, args.demo, now)
     log(f"Hotovo za {(time.time() - t0) / 60:.1f} min → {out}")
     if not args.no_open:
         webbrowser.open(out.resolve().as_uri())
