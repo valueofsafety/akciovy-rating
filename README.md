@@ -1,0 +1,126 @@
+# Akciový rating – vlastná verzia Value Line
+
+Raz týždenne stiahne verejné dáta pre ~400 amerických akcií (top 250 z S&P 500 + 150 small capov z S&P 600 + tvoje akcie), vypočíta ranky v štýle Value Line a vygeneruje report, ktorý otvoríš v prehliadači.
+
+- **Výkazy za 10+ rokov:** SEC EDGAR (oficiálne 10-K podania, zadarmo)
+- **Ceny, konsenzus analytikov, odhady EPS, revízie, prekvapenia:** Yahoo Finance (knižnica yfinance, zadarmo)
+
+---
+
+## 0. Beh na GitHube (bez počítača)
+
+Každú stredu a sobotu ráno workflow `.github/workflows/weekly.yml` sám stiahne dáta, prepočíta ranky a zverejní **heslom zašifrovaný** report:
+**https://valueofsafety.github.io/akciovy-rating/**
+
+Bez hesla sa dáta nedajú prečítať, ani keď niekto pozná odkaz. V repozitári je len kód. Dáta a história rankov sú v súkromnej cache GitHub Actions. Tvoje akcie si v reporte označ hviezdičkou ☆, uložia sa len v tvojom prehliadači.
+
+Jednorazové nastavenie (Settings → Secrets and variables → Actions → New repository secret):
+1. Ako názov zadaj `SEC_USER_AGENT` a ako hodnotu `Meno Priezvisko tvoj@email.sk` (SEC to vyžaduje).
+2. Ako názov zadaj `REPORT_HESLO` a ako hodnotu heslo k reportu (aspoň 12 znakov).
+3. V **Settings → Pages** vyber v časti Source možnosť **GitHub Actions**.
+4. V **Actions → Akciový rating → Run workflow** spusti prvý beh. Trvá 30–60 minút.
+
+## 1. Inštalácia na vlastnom PC (raz)
+
+1. Nainštaluj **Python 3.11 alebo novší** z [python.org/downloads](https://www.python.org/downloads/).
+   Na Windows pri inštalácii zaškrtni **„Add python.exe to PATH“**.
+2. Rozbaľ tento priečinok niekam, napr. `Dokumenty\akciovy_rating`.
+3. Otvor `config.toml` v Poznámkovom bloku a v sekcii `[sec]` vyplň svoje meno a e-mail:
+   ```toml
+   user_agent = "Meno Priezvisko tvoj@email.sk"
+   ```
+   SEC to vyžaduje od každého, kto sťahuje ich dáta. Údaj ide **len na sec.gov**.
+4. V tom istom súbore si skontroluj zoznam `moje = [...]`. Tieto akcie budú v reporte zvýraznené.
+
+## 2. Spustenie
+
+| Systém | Ako |
+|---|---|
+| Windows | dvojklik na **`run_windows.bat`** |
+| Mac | v Termináli: `bash run_mac.sh` |
+
+Pri prvom spustení sa nainštalujú knižnice (1–2 min). **Prvý plný beh trvá 20–40 minút**, lebo sťahuje všetko. Ďalšie behy sú rýchlejšie, pretože výkazy sa držia v cache 14 dní a konsenzus 6 dní. Na konci sa report otvorí v prehliadači.
+
+Užitočné prepínače (v príkazovom riadku, napr. `run_windows.bat --limit 30`):
+
+| Prepínač | Čo robí |
+|---|---|
+| `--limit 30` | rýchly test na 30 firmách + tvojich akciách (ranky sú vtedy menej zmysluplné) |
+| `--demo` | ukážka s fiktívnymi dátami, bez internetu |
+| `--refresh-universe` | znovu zostaví zoznam firiem podľa aktuálnej kapitalizácie (inak raz za 30 dní) |
+| `--no-open` | neotvára prehliadač |
+
+## 3. Výstupy
+
+- `output/report.html` – hlavný report (tabuľka + detail každej akcie po kliknutí). Funguje offline, dá sa poslať aj e-mailom.
+- `output/ranking.csv` – to isté pre Excel (oddeľovač `;`, desatinná čiarka).
+- `history/ranks_RRRR-MM-DD.csv` – ranky z každého behu. Z nich report ukazuje zmeny ▲▼ a históriu rankov.
+
+**Odporúčanie:** spúšťaj raz týždenne, napr. v sobotu. Na Windows to vieš zautomatizovať cez *Plánovač úloh* → *Vytvoriť základnú úlohu* → týždenne → akcia *Spustiť program* → `run_windows.bat`, a do argumentov daj `--no-open`.
+
+---
+
+## 4. Metodika
+
+Všetky ranky sú **relatívne**: akcia sa porovnáva s ostatnými v zozname. Rozdelenie rankov 1–5 kopíruje Value Line (100 / 300 / 900 / 300 / 100 z 1 700 akcií), teda **6 % / 18 % / 52 % / 18 % / 6 %**.
+
+### Načasovanie (Timeliness) 1–5 – relatívny vývoj ceny na 6–12 mesiacov
+
+| Zložka | Váha | Vstupy |
+|---|---|---|
+| Zisky vs. cena dlhodobo | 40 % | rast EPS mínus rast ceny za 10 rokov (3-ročné priemery na začiatku a na konci) + aktuálne P/E voči mediánu vlastného P/E za 10 rokov |
+| Cenové momentum | 25 % | výnos za 12 mesiacov bez posledného mesiaca |
+| Čerstvé zisky | 20 % | medziročný rast čistého zisku posledného kvartálu + revízia konsenzu EPS za 90 dní |
+| Prekvapenia | 15 % | priemerné prekvapenie EPS za 4 kvartály (najnovší má najväčšiu váhu) |
+
+Value Line uvádza, že hlavným faktorom je 10-ročný relatívny vývoj ziskov a cien. Ďalej rozhodujú cenové momentum, kvartálne výsledky a prekvapenia. Presné váhy nezverejňuje, tieto sú naše.
+
+### Bezpečnosť 1–5
+50 % **stabilita ceny** (volatilita týždenných výnosov za 5 rokov) + 50 % **finančná sila**.
+
+### Finančná sila A++ až C
+Veľkosť firmy (25 %), dlh / kapitál (20 %), krytie úrokov prevádzkovým ziskom (20 %), ziskové roky za 10 rokov (15 %), hotovosť / aktíva (10 %), bežná likvidita (10 %). Známky podľa percentilu: A++ top 5 %, A+ ďalších 10 %, A 15 %, B++ 20 %, B+ 20 %, B 15 %, C++ 8 %, C+ 5 %, C 2 %.
+
+### Technický rank 1–5
+Relatívna sila ceny voči S&P 500 v 10 obdobiach za posledný rok (4 až 52 týždňov).
+
+### Indexy 5–100
+- **Stabilita ceny**: nízka volatilita = vysoké číslo.
+- **Perzistencia rastu ceny**: ako často (v 52-týždňových obdobiach za 10 rokov) akcia porazila medián zoznamu.
+- **Predikovateľnosť ziskov**: stabilita medziročných zmien EPS.
+
+### Beta
+Týždenné výnosy za 5 rokov voči S&P 500 (SPY), upravená ako u Value Line: 0,67 × beta + 0,33.
+
+### Projekcia na 3–5 rokov
+EPS = konsenzus na budúci rok × (1 + g)³, kde g je priemer konsenzu dlhodobého rastu (alebo rastu na budúci rok) a vlastného 5-ročného rastu EPS, obmedzený na 0–25 %.
+Cieľová cena = EPS × historické P/E pásmo (25. percentil – medián – 75. percentil za 10 rokov; strop 40 / 50 / 60).
+Ročný celkový výnos = (cieľ / cena)^(1/4) − 1 + dividendový výnos.
+
+### Konsenzus
+Priemerné odporúčanie analytikov (1 = Strong Buy … 5 = Sell), počet analytikov, priemerná, nízka a vysoká cieľová cena, odhady EPS na tento a budúci rok, revízie a prekvapenia. Všetko z Yahoo Finance.
+
+---
+
+## 5. Rozdiely oproti Value Line
+
+- Value Line má vlastných analytikov a ich **vlastné 3–5-ročné odhady**. My ich nahrádzame verejným konsenzom a historickým P/E.
+- Ranky sú relatívne voči ~400 akciám, nie voči 1 700.
+- Fiškálne roky sú priradené ku kalendárnym (SEC „frames“). Pri firmách s posunutým fiškálnym rokom (napr. NVDA, končí v januári) je rok v tabuľke „najbližší kalendárny“.
+- Len americké firmy (SEC). Firmy, ktoré podávajú 20-F podľa IFRS (napr. NU), môžu mať neúplné výkazy. Report vtedy upozorní na krátku históriu.
+- Banky a poisťovne nemajú klasické tržby, maržu ani bežnú likviditu. Tieto políčka budú prázdne a finančná sila sa počíta zo zvyšku.
+
+## 6. Riešenie problémov
+
+| Problém | Riešenie |
+|---|---|
+| „Chýba identifikácia pre SEC“ | vyplň `user_agent` v `config.toml` |
+| Chyby „Too Many Requests“ / „Rate limited“ | Yahoo dočasne obmedzil požiadavky. Skript sám počká. Ak sa to opakuje, zvýš `yahoo_pause_sec` na 1.5–2 a spusti znova; cache pokračuje tam, kde skončil. |
+| `python` nie je rozpoznaný príkaz | preinštaluj Python so zaškrtnutým „Add to PATH“ |
+| Chcem začať odznova | zmaž priečinok `cache` |
+
+Testy: `python -m pytest tests` (treba `pip install pytest`).
+
+---
+
+*Kvantitatívny model z verejných dát. Nie je to investičné odporúčanie. Dáta môžu obsahovať chyby; pred rozhodnutím si čísla over v originálnych výkazoch.*

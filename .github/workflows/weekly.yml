@@ -1,0 +1,85 @@
+name: Akciový rating
+
+on:
+  schedule:
+    - cron: "17 5 * * 3"      # streda 05:17 UTC (06:17 u nás v zime)
+    - cron: "17 5 * * 6"      # sobota 05:17 UTC
+  workflow_dispatch:           # ručné spustenie: Actions → Akciový rating → Run workflow
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: rating
+  cancel-in-progress: false
+
+jobs:
+  rating:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kontrola nastavení
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          HESLO: ${{ secrets.REPORT_HESLO }}
+        run: |
+          test -n "$SEC_USER_AGENT" || { echo "::error::Chýba secret SEC_USER_AGENT (meno + e-mail pre SEC)"; exit 1; }
+          test -n "$HESLO" || { echo "::error::Chýba secret REPORT_HESLO (heslo k reportu)"; exit 1; }
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Inštalácia knižníc
+        run: pip install -r requirements.txt
+
+      # Dáta aj história rankov sa držia v súkromnej cache GitHub Actions,
+      # nie v repozitári – vo verejnom kóde teda nie sú žiadne výsledky.
+      - name: Obnoviť dáta a históriu z minulého behu
+        uses: actions/cache@v4
+        with:
+          path: |
+            cache
+            history
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - name: Výpočet rankov
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          YAHOO_PAUSE: "1.5"
+        run: python run.py --no-open
+
+      - name: Zašifrovať report heslom
+        env:
+          HESLO: ${{ secrets.REPORT_HESLO }}
+        run: |
+          mkdir -p site
+          cp output/report.html site/index.html
+          SALT=$(printf '%s' "akciovy-rating-$HESLO" | sha256sum | cut -c1-32)
+          npx --yes staticrypt@3 site/index.html -p "$HESLO" --short -d site --salt "$SALT" \
+            --remember 30 --config false \
+            --template-title "Akciový rating" --template-instructions "Zadaj heslo k reportu." \
+            --template-button "Otvoriť" --template-placeholder "Heslo" \
+            --template-remember "Zapamätať si ma" --template-error "Nesprávne heslo" \
+            --template-color-primary "#1f4e79" --template-color-secondary "#f6f5f1"
+          if grep -q '"rows"' site/index.html; then echo "::error::Report nie je zašifrovaný"; exit 1; fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  zverejnit:
+    needs: rating
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

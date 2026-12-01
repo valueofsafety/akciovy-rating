@@ -1,0 +1,33 @@
+# =====================================================================
+#  Akciový rating – nastavenia
+# =====================================================================
+
+[sec]
+# SEC (americký regulátor) vyžaduje, aby sa každý skript identifikoval
+# menom a e-mailom. Údaje idú LEN na sec.gov, nikam inam.
+# PRÍKLAD: user_agent = "Jan Novak jan.novak@example.com"
+user_agent = "VYPLN_MENO VYPLN@EMAIL.SK"
+
+[universe]
+# Koľko najväčších firiem z S&P 500 a koľko small capov z S&P 600
+large_count = 250
+small_count = 150
+# Ako často znovu prepočítať zoznam firiem podľa trhovej kapitalizácie (dni)
+refresh_days = 30
+# Tvoje akcie – vždy zahrnuté a zvýraznené v reporte (len americké tickery).
+# Repozitár je verejný, preto je zoznam prázdny: svoje akcie si v reporte
+# označ hviezdičkou ☆ – uloží sa len v tvojom prehliadači, nikto iný ju nevidí.
+moje = []
+# Ďalšie americké tickery, ktoré chceš sledovať navyše (watchlist)
+extra = ["SOFI", "NU"]
+
+[data]
+# Ako často sťahovať nové výkazy zo SEC (dni). Menia sa len raz za štvrťrok.
+fundamentals_refresh_days = 14
+# Ako často sťahovať konsenzus analytikov z Yahoo (dni)
+consensus_refresh_days = 6
+# Pauza medzi požiadavkami na Yahoo (sekundy). Ak dostávaš chyby
+# "Too Many Requests", zvýš na 1.5 až 2.
+yahoo_pause_sec = 0.8
+# Koľko rokov histórie cien sťahovať
+history_years = 11

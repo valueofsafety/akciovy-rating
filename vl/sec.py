@@ -1,0 +1,240 @@
+"""Výkazy zo SEC EDGAR (companyfacts API) – 10+ rokov ročných čísel.
+
+Každý fakt v companyfacts, ktorý SEC priradil ku kalendárnemu obdobiu,
+má atribút "frame" (napr. "CY2023" pre ročný tok, "CY2023Q4I" pre stav
+ku koncu roka). SEC pre každý frame vyberie posledné podanie, takže
+duplicity medzi 10-K podaniami sú vyriešené.
+
+Úprava o splity: staršie výkazy uvádzajú počet akcií a EPS pred splitom.
+Hodnotu upravíme o všetky splity, ktoré nastali PO dátume podania (filed).
+Podania po splite už bývajú spätne prepočítané.
+"""
+from __future__ import annotations
+
+import re
+import time
+from typing import Iterable
+
+import requests
+
+from .util import CACHE, is_fresh, log, read_json, write_json
+
+TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
+FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
+
+USD = ("USD",)
+PER_SHARE = ("USD/shares",)
+SHARES = ("shares",)
+
+# pole -> (druh, jednotky, [(taxonómia, koncept), ...]) ; prvý nájdený koncept pre daný rok vyhráva
+CONCEPTS: dict[str, tuple[str, tuple[str, ...], list[tuple[str, str]]]] = {
+    "revenue": ("duration", USD, [
+        ("us-gaap", "Revenues"),
+        ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+        ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"),
+        ("us-gaap", "SalesRevenueNet"),
+        ("us-gaap", "SalesRevenueGoodsNet"),
+        ("us-gaap", "RevenuesNetOfInterestExpense"),
+        ("ifrs-full", "Revenue"),
+        ("ifrs-full", "RevenueFromContractsWithCustomers"),
+    ]),
+    "net_income": ("duration", USD, [
+        ("us-gaap", "NetIncomeLoss"),
+        ("us-gaap", "NetIncomeLossAvailableToCommonStockholdersBasic"),
+        ("us-gaap", "ProfitLoss"),
+        ("ifrs-full", "ProfitLossAttributableToOwnersOfParent"),
+        ("ifrs-full", "ProfitLoss"),
+    ]),
+    "op_income": ("duration", USD, [
+        ("us-gaap", "OperatingIncomeLoss"),
+        ("ifrs-full", "ProfitLossFromOperatingActivities"),
+    ]),
+    "da": ("duration", USD, [
+        ("us-gaap", "DepreciationDepletionAndAmortization"),
+        ("us-gaap", "DepreciationAmortizationAndAccretionNet"),
+        ("us-gaap", "DepreciationAndAmortization"),
+        ("us-gaap", "Depreciation"),
+        ("ifrs-full", "DepreciationAndAmortisationExpense"),
+    ]),
+    "ocf": ("duration", USD, [
+        ("us-gaap", "NetCashProvidedByUsedInOperatingActivities"),
+        ("us-gaap", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"),
+        ("ifrs-full", "CashFlowsFromUsedInOperatingActivities"),
+    ]),
+    "capex": ("duration", USD, [
+        ("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipment"),
+        ("us-gaap", "PaymentsToAcquireProductiveAssets"),
+        ("ifrs-full", "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"),
+    ]),
+    "interest": ("duration", USD, [
+        ("us-gaap", "InterestExpense"),
+        ("us-gaap", "InterestExpenseNonoperating"),
+        ("us-gaap", "InterestExpenseDebt"),
+        ("us-gaap", "InterestPaidNet"),
+        ("ifrs-full", "InterestExpense"),
+    ]),
+    "eps": ("duration", PER_SHARE, [
+        ("us-gaap", "EarningsPerShareDiluted"),
+        ("us-gaap", "EarningsPerShareBasicAndDiluted"),
+        ("us-gaap", "EarningsPerShareBasic"),
+        ("ifrs-full", "DilutedEarningsLossPerShare"),
+        ("ifrs-full", "BasicEarningsLossPerShare"),
+    ]),
+    "shares": ("duration", SHARES, [
+        ("us-gaap", "WeightedAverageNumberOfDilutedSharesOutstanding"),
+        ("us-gaap", "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"),
+        ("us-gaap", "WeightedAverageNumberOfSharesOutstandingBasic"),
+        ("ifrs-full", "AdjustedWeightedAverageShares"),
+        ("ifrs-full", "WeightedAverageShares"),
+    ]),
+    "equity": ("instant", USD, [
+        ("us-gaap", "StockholdersEquity"),
+        ("us-gaap", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"),
+        ("ifrs-full", "EquityAttributableToOwnersOfParent"),
+        ("ifrs-full", "Equity"),
+    ]),
+    "ltd": ("instant", USD, [
+        ("us-gaap", "LongTermDebtNoncurrent"),
+        ("us-gaap", "LongTermDebt"),
+        ("us-gaap", "LongTermDebtAndCapitalLeaseObligations"),
+        ("us-gaap", "LongTermDebtAndCapitalLeaseObligationsNoncurrent"),
+        ("ifrs-full", "NoncurrentPortionOfNoncurrentBorrowings"),
+        ("ifrs-full", "LongtermBorrowings"),
+    ]),
+    "cash": ("instant", USD, [
+        ("us-gaap", "CashAndCashEquivalentsAtCarryingValue"),
+        ("us-gaap", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"),
+        ("us-gaap", "Cash"),
+        ("ifrs-full", "CashAndCashEquivalents"),
+    ]),
+    "assets": ("instant", USD, [
+        ("us-gaap", "Assets"),
+        ("ifrs-full", "Assets"),
+    ]),
+    "cur_assets": ("instant", USD, [
+        ("us-gaap", "AssetsCurrent"),
+        ("ifrs-full", "CurrentAssets"),
+    ]),
+    "cur_liab": ("instant", USD, [
+        ("us-gaap", "LiabilitiesCurrent"),
+        ("ifrs-full", "CurrentLiabilities"),
+    ]),
+}
+
+_DUR = re.compile(r"^CY(\d{4})$")
+_INST = re.compile(r"^CY(\d{4})Q4I$")
+
+
+def extract_series(facts: dict, kind: str, units: Iterable[str],
+                   concepts: list[tuple[str, str]]) -> dict[int, tuple[float, str]]:
+    """Vráti {rok: (hodnota, dátum_podania)} – prvý koncept v zozname má prednosť."""
+    pat = _DUR if kind == "duration" else _INST
+    out: dict[int, tuple[float, str]] = {}
+    for tax, concept in concepts:
+        node = facts.get(tax, {}).get(concept)
+        if not node:
+            continue
+        for unit, arr in node.get("units", {}).items():
+            if unit not in units:
+                continue
+            for f in arr:
+                m = pat.match(f.get("frame") or "")
+                if not m:
+                    continue
+                y = int(m.group(1))
+                if y in out:
+                    continue
+                try:
+                    out[y] = (float(f["val"]), str(f.get("filed", "")))
+                except (KeyError, TypeError, ValueError):
+                    continue
+    return out
+
+
+def split_factor(splits: list[tuple[str, float]], filed: str) -> float:
+    """Súčin pomerov všetkých splitov, ktoré nastali po dátume podania."""
+    f = 1.0
+    for d, ratio in splits:
+        if ratio and ratio > 0 and d > filed:
+            f *= ratio
+    return f
+
+
+def build_annual(companyfacts: dict, splits: list[tuple[str, float]] | None = None) -> dict[int, dict]:
+    """Z celého companyfacts JSON vytvorí {rok: {pole: hodnota}} s úpravou o splity."""
+    facts = companyfacts.get("facts", {})
+    splits = sorted(splits or [])
+    annual: dict[int, dict] = {}
+    for field, (kind, units, concepts) in CONCEPTS.items():
+        for y, (val, filed) in extract_series(facts, kind, units, concepts).items():
+            if field == "shares":
+                val = val * split_factor(splits, filed)
+            elif field == "eps":
+                val = val / split_factor(splits, filed)
+            annual.setdefault(y, {})[field] = val
+    # EPS dopočítaj z čistého zisku, ak chýba
+    for y, row in annual.items():
+        if row.get("eps") is None and row.get("net_income") is not None and row.get("shares"):
+            row["eps"] = row["net_income"] / row["shares"]
+    return dict(sorted(annual.items()))
+
+
+class SecClient:
+    def __init__(self, user_agent: str, refresh_days: float = 14):
+        if not user_agent or "VYPLN" in user_agent or "@" not in user_agent:
+            raise SystemExit(
+                "\nChýba identifikácia pre SEC. Otvor config.toml a v sekcii [sec]\n"
+                "vyplň user_agent, napr.:  user_agent = \"Jan Novak jan@example.com\"\n")
+        self.s = requests.Session()
+        self.s.headers.update({"User-Agent": user_agent, "Accept-Encoding": "gzip, deflate"})
+        self.refresh_days = refresh_days
+        self._last = 0.0
+        self._map: dict[str, int] | None = None
+
+    def _get(self, url: str) -> dict:
+        wait = 0.15 - (time.time() - self._last)   # SEC povoľuje max. 10 požiadaviek/s
+        if wait > 0:
+            time.sleep(wait)
+        self._last = time.time()
+        r = self.s.get(url, timeout=30)
+        if r.status_code == 404:
+            return {}
+        r.raise_for_status()
+        return r.json()
+
+    def cik_map(self) -> dict[str, int]:
+        if self._map is None:
+            path = CACHE / "sec_tickers.json"
+            data = read_json(path) if is_fresh(path, 7) else None
+            if not data:
+                data = self._get(TICKERS_URL)
+                write_json(path, data)
+            self._map = {v["ticker"].upper(): int(v["cik_str"]) for v in data.values()}
+        return self._map
+
+    def annual(self, ticker: str, splits: list[tuple[str, float]] | None = None) -> dict | None:
+        """Vráti {"name":..., "annual": {rok: {...}}} – s cache."""
+        path = CACHE / "sec" / f"{ticker}.json"
+        splits = [[str(d), float(r)] for d, r in (splits or [])]
+        cached = read_json(path)
+        if cached is not None and is_fresh(path, self.refresh_days) and cached.get("splits") == splits:
+            return cached
+        cik = self.cik_map().get(ticker.upper().replace(".", "-"))
+        if cik is None:
+            log(f"  {ticker}: nie je v SEC (preskakujem výkazy)")
+            return None
+        try:
+            cf = self._get(FACTS_URL.format(cik=cik))
+        except requests.RequestException as e:
+            log(f"  {ticker}: SEC chyba {e}")
+            return cached
+        if not cf:
+            return cached
+        result = {
+            "name": cf.get("entityName"),
+            "cik": cik,
+            "splits": splits,
+            "annual": build_annual(cf, [tuple(s) for s in splits]),
+        }
+        write_json(path, result)
+        return result
