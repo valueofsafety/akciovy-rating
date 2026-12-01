@@ -200,7 +200,7 @@ class SecClient:
         r = self.s.get(url, timeout=30)
         if r.status_code == 404:
             return {}
-        if r.status_code == 403:
+        if r.status_code == 403 and not self.blocked:
             self.blocked = True
             log("SEC odmietol prístup (403). Výkazy sa zoberú z Yahoo (posledné 4–5 rokov). "
                 "Pre 10-ročnú históriu nastav v SEC_USER_AGENT svoje meno a skutočný e-mail.")

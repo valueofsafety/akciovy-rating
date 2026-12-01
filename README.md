@@ -86,8 +86,8 @@ Relatívna sila ceny voči S&P 500 v 10 obdobiach za posledný rok (4 až 52 tý
 Týždenné výnosy za 5 rokov voči S&P 500 (SPY), upravená ako u Value Line: 0,67 × beta + 0,33.
 
 ### Projekcia na 3–5 rokov
-EPS = konsenzus na budúci rok × (1 + g)³, kde g je priemer konsenzu dlhodobého rastu (alebo rastu na budúci rok) a vlastného 5-ročného rastu EPS, obmedzený na 0–25 %.
-Cieľová cena = EPS × historické P/E pásmo (25. percentil – medián – 75. percentil za 10 rokov; strop 40 / 50 / 60).
+EPS = konsenzus na budúci rok × (1 + g)³, kde g je priemer: konsenzu dlhodobého rastu (ak je), ročného rastu od posledného skutočného EPS po konsenzus na budúci rok a vlastného 5-ročného rastu EPS.
+Cieľová cena = EPS × historické P/E pásmo (25. percentil – medián – 75. percentil za 10 rokov; strop 25 / 30 / 35, teda predpoklad návratu k rozumným násobkom). Vlastný historický rast EPS sa použije len pri aspoň 6 rokoch histórie; rast je obmedzený na 0–20 %.
 Ročný celkový výnos = (cieľ / cena)^(1/4) − 1 + dividendový výnos.
 
 ### Konsenzus
@@ -100,6 +100,7 @@ Priemerné odporúčanie analytikov (1 = Strong Buy … 5 = Sell), počet analyt
 - Value Line má vlastných analytikov a ich **vlastné 3–5-ročné odhady**. My ich nahrádzame verejným konsenzom a historickým P/E.
 - Ranky sú relatívne voči ~400 akciám, nie voči 1 700.
 - Fiškálne roky sú priradené ku kalendárnym (SEC „frames“). Pri firmách s posunutým fiškálnym rokom (napr. NVDA, končí v januári) je rok v tabuľke „najbližší kalendárny“.
+- SEC odmieta požiadavky zo serverov GitHubu (chyba 403). Na GitHube sa preto výkazy berú z Yahoo (posledné 4–5 rokov) a 10-ročné metriky chýbajú. Na vlastnom PC so skutočným e-mailom v `user_agent` funguje plná 10-ročná história zo SEC.
 - Len americké firmy (SEC). Firmy, ktoré podávajú 20-F podľa IFRS (napr. NU), môžu mať neúplné výkazy. Report vtedy upozorní na krátku históriu.
 - Banky a poisťovne nemajú klasické tržby, maržu ani bežnú likviditu. Tieto políčka budú prázdne a finančná sila sa počíta zo zvyšku.
 

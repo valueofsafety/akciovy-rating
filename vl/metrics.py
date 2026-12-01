@@ -147,9 +147,9 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
         trailing_eps = years[last_year]["eps"]
     cur_pe = price / trailing_eps if (price and trailing_eps and trailing_eps > 0) else None
     pes = [years[y]["avg_pe"] for y in show_years[-10:] if years[y]["avg_pe"] and 0 < years[y]["avg_pe"] <= 150]
-    pe_med = float(np.median(pes)) if len(pes) >= 4 else None
-    pe_q25 = float(np.percentile(pes, 25)) if len(pes) >= 4 else None
-    pe_q75 = float(np.percentile(pes, 75)) if len(pes) >= 4 else None
+    pe_med = float(np.median(pes)) if len(pes) >= 3 else None
+    pe_q25 = float(np.percentile(pes, 25)) if len(pes) >= 3 else None
+    pe_q75 = float(np.percentile(pes, 75)) if len(pes) >= 3 else None
     pe_rel_hist = cur_pe / pe_med if (cur_pe and pe_med) else None
 
     eps_cagr10 = cagr(eps_by, 10, 3, last_year)
@@ -235,7 +235,7 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
 
     eps_last10 = [eps_by[y] for y in sorted(eps_by)[-10:]]
     earn_cv = None
-    if len(eps_last10) >= 6:
+    if len(eps_last10) >= 4:
         m = np.mean(np.abs(eps_last10))
         if m > 0:
             earn_cv = float(np.std(np.diff(eps_last10)) / m)
@@ -253,18 +253,23 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
     div_yield = float(last52 / price) if price else None
 
     # ---- projekcia na 3–5 rokov
-    g_parts = [x for x in (ltg if ltg is not None else g1, growth_hist["eps"]["5y"]) if x is not None]
-    g = float(np.clip(np.mean(g_parts), 0.0, 0.25)) if g_parts else None
+    hist_g = growth_hist["eps"]["5y"] if len(eps_by) >= 6 else None   # krátka história = nespoľahlivý rast
+    # rast od posledného skutočného ročného EPS po konsenzus na budúci rok (2 roky);
+    # obíde jednorazové zisky v odhade na tento rok (napr. precenenie investícií)
+    last_eps = eps_by.get(last_year) if last_year else None
+    g_fwd = (est1 / last_eps) ** 0.5 - 1 if (est1 and est1 > 0 and last_eps and last_eps > 0) else None
+    g_parts = [x for x in (ltg, g_fwd if g_fwd is not None else g1, hist_g) if x is not None]
+    g = float(np.clip(np.mean(g_parts), 0.0, 0.20)) if g_parts else None
     base = est1 or (est0 * (1 + g) if (est0 and g is not None) else None) or (
         trailing_eps * (1 + g) if (trailing_eps and g is not None) else None)
     proj = {}
     if base and base > 0 and g is not None and pe_med:
         eps_p = base * (1 + g) ** 3
-        # strop P/E: pri drahých rastových firmách predpokladáme mierne stlačenie násobku
-        lo, mid, hi = float(np.clip(pe_q25, 6, 40)), float(np.clip(pe_med, 7, 50)), float(np.clip(pe_q75, 8, 60))
+        # strop P/E: o 3–5 rokov predpokladáme návrat k rozumným násobkom (25 / 30 / 35)
+        lo, mid, hi = float(np.clip(pe_q25, 6, 25)), float(np.clip(pe_med, 7, 30)), float(np.clip(pe_q75, 8, 35))
         proj = {
             "years": f"{today.year + 3}–{today.year + 5}",
-            "growth": g, "eps": eps_p, "pe_low": lo, "pe_mid": mid, "pe_high": hi,
+            "growth": g, "growth_fwd": g_fwd, "eps": eps_p, "pe_low": lo, "pe_mid": mid, "pe_high": hi,
             "price_low": eps_p * lo, "price_mid": eps_p * mid, "price_high": eps_p * hi,
         }
         if price:
