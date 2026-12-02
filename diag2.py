@@ -21,6 +21,8 @@ caps = {}
 for i, tk in enumerate(eu["ticker"]):
     caps[tk] = yahoo.market_cap_usd(tk, rates) or 0.0
     time.sleep(0.05)
+for tk in ["MT.AS", "ML.PA"]:
+    p("alt check", tk, yahoo.market_cap_usd(tk, rates))
 eu["mcap"] = eu["ticker"].map(caps)
 miss = eu[eu["mcap"] <= 0]
 p("missing:", len(miss), miss[["ticker", "name"]].values.tolist())

@@ -16,13 +16,27 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -u diag2.py 2>&1 | tee diag.log
       - run: YAHOO_PAUSE=0.6 python -u run.py --no-open 2>&1 | tee run.log
-      - run: python tools/rating_json.py output/report.html rating.json; cp output/ranking.csv . || true
+      - name: Kontrola riadkov
         if: always()
+        run: |
+          python - <<'PY'
+          import json, re
+          h = open("output/report.html", encoding="utf-8").read()
+          d = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', h, re.S).group(1))
+          K = ["t","seg","ccy","country","price","mcap","pe","pe_hist","dy","T","S","Tech","FS","beta","rec","n","up","rlo","rhi","years","src"]
+          for r in d["rows"]:
+              print(json.dumps({k: (round(r[k], 3) if isinstance(r.get(k), float) else r.get(k)) for k in K}, ensure_ascii=False))
+          for t in ["SHEL.L", "AZN.L", "EQNR.OL", "NOVO-B.CO", "RHM.DE"]:
+              x = d["details"].get(t)
+              if x:
+                  print(t, "cons", json.dumps({k: x["cons"].get(k) for k in ("rec_mean","target_mean","upside","est_0y","est_1y")}), "proj", json.dumps({k: x["proj"].get(k) for k in ("eps","pe_mid","price_mid","growth")}), "years", json.dumps({y: {k: v.get(k) for k in ("eps","avg_price","avg_pe","revenue_m")} for y, v in x["years"].items()}))
+          PY
+          cp output/ranking.csv . || true
       - name: Push output
         if: always()
         env:
           TOKEN: ${{ github.token }}
         run: |
-          mkdir -p /tmp/o && cp diag_out.txt diag.log run.log rating.json ranking.csv /tmp/o/ 2>/dev/null; cd /tmp/o
+          mkdir -p /tmp/o && cp diag_out.txt diag.log run.log ranking.csv /tmp/o/ 2>/dev/null || true; cd /tmp/o
           git init -q -b diag-out && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "diag2" && git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" diag-out

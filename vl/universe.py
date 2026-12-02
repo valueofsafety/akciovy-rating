@@ -34,6 +34,7 @@ COUNTRY_SUFFIX = {
     "united kingdom": ".L", "germany": ".DE", "france": ".PA", "netherlands": ".AS", "switzerland": ".SW",
     "italy": ".MI", "spain": ".MC", "sweden": ".ST", "denmark": ".CO", "finland": ".HE", "norway": ".OL",
     "belgium": ".BR", "portugal": ".LS", "ireland": ".IR", "austria": ".VI", "poland": ".WA", "greece": ".AT",
+    "luxembourg": ".AS",
 }
 
 
@@ -150,6 +151,19 @@ def build(cfg: dict, force: bool = False) -> list[dict]:
                 log(f"  kapitalizácia {i}/{len(allt)}")
             caps[t] = market_cap_usd(t, rates) or 0.0
             time.sleep(0.15)
+        # „Euronext“ bez mesta: ak Yahoo ticker nepozná, skús ostatné burzy Euronextu
+        alt = (".PA", ".AS", ".BR", ".LS", ".IR")
+        for j, t in enumerate(list(eu["ticker"])):
+            base, dot, suf = t.rpartition(".")
+            if caps.get(t) or "." + suf not in alt:
+                continue
+            for a in alt:
+                if a != "." + suf:
+                    c = market_cap_usd(base + a, rates)
+                    if c:
+                        eu.iloc[j, eu.columns.get_loc("ticker")] = base + a
+                        caps[base + a] = c
+                        break
         for df in (sp500, sp600, eu):
             df["mcap"] = df["ticker"].map(caps).fillna(0.0)
         missing = [t for t in eu["ticker"] if not caps.get(t)]
