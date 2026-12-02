@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akciový rating</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1b; --muted:#6b6a65; --line:#dedcd4; --accent:#1f4e79;
+  --r1:#1e7b3c; --r2:#7cb88f; --r3:#d9d7cf; --r4:#e8a091; --r5:#c0392b; --mine:#fff6d6; --vline:#d9822b;
+  --font: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "SF Mono", Consolas, "Roboto Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#151514; --card:#1f1f1d; --ink:#ecebe6; --muted:#a3a29b; --line:#3a3936; --accent:#7fb2e5;
+         --r3:#4a4945; --mine:#3a341f; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font)}
+header{padding:18px 20px 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1{font-size:20px;margin:0;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:13px}
+.demo{background:#c0392b;color:#fff;padding:8px 20px;font-weight:600}
+.wrap{padding:0 20px 40px}
+details.legend{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 12px}
+details.legend summary{cursor:pointer;font-weight:600}
+details.legend p{margin:6px 0;color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.controls input[type=search]{padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:200px}
+.controls select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);padding:6px 11px;cursor:pointer;font:inherit}
+.seg button.on{background:var(--accent);color:#fff}
+.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.count{color:var(--muted);margin-left:auto}
+.tablewrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;max-height:75vh}
+table.rank{border-collapse:collapse;width:100%;font-size:13px}
+table.rank th{position:sticky;top:0;background:var(--card);border-bottom:2px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap;cursor:pointer;user-select:none;z-index:2}
+table.rank th.l,table.rank td.l{text-align:left}
+table.rank th .arr{color:var(--muted);font-size:10px}
+table.rank td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+table.rank td.l{font-family:var(--font)}
+table.rank tr:hover td{background:rgba(127,127,127,.08);cursor:pointer}
+table.rank tr.mine td{background:var(--mine)}
+table.rank td.tk,table.rank th.tk{position:sticky;left:0;background:inherit;z-index:1}
+table.rank th.tk{z-index:3}
+table.rank tr td.tk{background:var(--card)} table.rank tr.mine td.tk{background:var(--mine)}
+.name{max-width:220px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
+.rk{display:inline-block;min-width:22px;text-align:center;border-radius:4px;padding:1px 0;font-weight:700;font-family:var(--mono)}
+.rk1{background:var(--r1);color:#fff}.rk2{background:var(--r2);color:#10240f}.rk3{background:var(--r3);color:var(--ink)}
+.rk4{background:var(--r4);color:#3a0f08}.rk5{background:var(--r5);color:#fff}.rkn{color:var(--muted)}
+.d{font-size:10px;margin-left:2px}.up{color:var(--r1)}.dn{color:var(--r5)}
+@media (max-width:700px){.hm{display:none}.wrap{padding:0 10px 30px}header{padding:14px 10px 6px}}
+.pos{color:var(--r1)}.neg{color:var(--r5)}
+.star{cursor:pointer;color:#d9a400;font-size:15px;padding:0 2px}
+.tag{font-size:10px;border:1px solid var(--line);border-radius:3px;padding:0 4px;color:var(--muted);margin-left:4px;font-family:var(--font)}
+/* detail */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50;overflow:auto;padding:24px}
+.modal.on{display:block}
+.sheet{background:var(--card);max-width:1180px;margin:0 auto;border-radius:10px;padding:18px 20px 26px;position:relative}
+.close{position:absolute;right:14px;top:10px;font-size:26px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.top{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+.top h2{margin:0;font-size:22px}
+.kv{font-family:var(--mono);font-size:13px}.kv b{font-family:var(--font);font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;margin-right:5px}
+.grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px}
+.grid>div{min-width:0}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.modal{padding:0}.sheet{border-radius:0}}
+.box{border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin-bottom:12px}
+.box h3{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:2px 0;font-size:13px}
+.row span:last-child{font-family:var(--mono)}
+.big{display:flex;gap:8px;margin:4px 0 6px}
+.big div{flex:1;text-align:center;border:1px solid var(--line);border-radius:6px;padding:5px 0}
+.big small{display:block;font-size:10px;color:var(--muted);text-transform:uppercase}
+.big .rk{font-size:18px;min-width:32px;margin-top:2px}
+table.arr{border-collapse:collapse;font-size:12px;width:100%}
+table.arr th,table.arr td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.arr th{color:var(--muted);font-weight:600}
+table.arr td{font-family:var(--mono)}
+table.arr td.l,table.arr th.l{text-align:left;font-family:var(--font);position:sticky;left:0;background:var(--card)}
+table.arr td.est{background:rgba(31,78,121,.08);font-style:italic}
+.scroll{overflow-x:auto}
+.note{color:var(--muted);font-size:12px;margin-top:6px}
+svg text{fill:var(--muted);font-size:10px;font-family:var(--font)}
+.foot{color:var(--muted);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>DEMO – fiktívne firmy a vymyslené čísla. Slúži len na ukážku vzhľadu, nie na rozhodovanie.</div>
+<header>
+  <h1>Akciový rating</h1>
+  <span class="sub" id="gen"></span>
+</header>
+<div class="wrap">
+<details class="legend">
+  <summary>Ako čítať ranky</summary>
+  <p><b>Načasovanie (Timeliness) 1–5</b> – očakávaný relatívny vývoj ceny na 6–12 mesiacov voči ostatným akciám v zozname. Rank 1 má 6 % akcií, 2 → 18 %, 3 → 52 %, 4 → 18 %, 5 → 6 %. Vstupy: rast ziskov vs. rast ceny za 10 rokov, P/E vs. vlastná história, cenové momentum (12 mesiacov bez posledného), rast posledného kvartálu, revízie odhadov za 90 dní a prekvapenia vo výsledkoch.</p>
+  <p><b>Bezpečnosť 1–5</b> – polovica stabilita ceny (volatilita za 5 rokov), polovica finančná sila (veľkosť, dlh, krytie úrokov, hotovosť, ziskové roky, likvidita). 1 = najbezpečnejšie.</p>
+  <p><b>Technický 1–5</b> – relatívna sila ceny voči S&amp;P 500 v 10 obdobiach za posledný rok.</p>
+  <p><b>Finančná sila A++ až C</b>, <b>Stabilita ceny</b>, <b>Perzistencia rastu ceny</b> a <b>Predikovateľnosť ziskov</b> (5–100) – percentily v rámci zoznamu.</p>
+  <p><b>Konsenzus</b> – priemerné odporúčanie analytikov z Yahoo (1 = Strong Buy, 3 = Hold, 5 = Sell), cieľ = priemerná cieľová cena analytikov na 12 mesiacov.</p>
+  <p><b>Výnos 3–5 r.</b> – ročný celkový výnos, ak firma dosiahne projektovaný EPS a obchoduje sa v pásme svojho historického P/E (25.–75. percentil za 10 rokov), vrátane dividendy.</p>
+  <p><b>Kandidáti</b> – Value Line odporúča kombinovať Načasovanie 1–2 s Bezpečnosťou 1–3.</p>
+  <p><b>Európa</b> – 200 najväčších firiem zo STOXX Europe 600. Ceny a ocenenie v mene kotácie (londýnske akcie v librách, nie v pencách), výnosy a relatívna sila prepočítané na USD, aby sa dali porovnať s americkými akciami. Kapitalizácia všetkých firiem je v USD.</p>
+  <p class="note">Kvantitatívny model z verejných dát (SEC EDGAR, Yahoo Finance). Nie je to investičné odporúčanie.</p>
+</details>
+
+<div class="controls">
+  <input type="search" id="q" placeholder="Hľadaj ticker alebo firmu…">
+  <div class="seg" id="seg">
+    <button data-v="all" class="on">Všetky</button><button data-v="large">USA veľké</button><button data-v="small">USA malé</button><button data-v="europe">Európa</button><button data-v="moje">Moje</button>
+  </div>
+  <select id="sector"><option value="">Všetky sektory</option></select>
+  <select id="maxT"><option value="5">Načasovanie: všetky</option><option value="1">Načasovanie 1</option><option value="2">Načasovanie 1–2</option><option value="3">Načasovanie 1–3</option></select>
+  <select id="maxS"><option value="5">Bezpečnosť: všetky</option><option value="1">Bezpečnosť 1</option><option value="2">Bezpečnosť 1–2</option><option value="3">Bezpečnosť 1–3</option></select>
+  <label class="chk"><input type="checkbox" id="cand"> Kandidáti (N 1–2, B 1–3)</label>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="tablewrap"><table class="rank"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+<div class="foot">Klikni na riadok pre detailný report. Hviezdičkou ☆ si označ svoje akcie (uloží sa len v tomto prehliadači) a filtruj ich tlačidlom „Moje“. Šípky ▲▼ pri ranku = zmena oproti minulému behu. Export do Excelu: súbor ranking.csv v tom istom priečinku.</div>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = (s) => document.querySelector(s);
+const NBSP = " ";
+
+/* ---------- formátovanie ---------- */
+function fmt(x, d = 2) {
+  if (x === null || x === undefined || Number.isNaN(x)) return "–";
+  return Number(x).toLocaleString("sk-SK", { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function pct(x, d = 1, sign = false) {
+  if (x === null || x === undefined || Number.isNaN(x)) return "–";
+  const s = (sign && x > 0 ? "+" : "") + fmt(x * 100, d);
+  return s + NBSP + "%";
+}
+function cls(x) { return x === null || x === undefined ? "" : (x > 0 ? "pos" : (x < 0 ? "neg" : "")); }
+function money(x) {
+  if (x === null || x === undefined) return "–";
+  if (Math.abs(x) >= 1e12) return fmt(x / 1e12, 2) + NBSP + "bil.";
+  if (Math.abs(x) >= 1e9) return fmt(x / 1e9, 1) + NBSP + "mld.";
+  return fmt(x / 1e6, 0) + NBSP + "mil.";
+}
+function rk(v, d) {
+  if (v === null || v === undefined) return '<span class="rk rkn">–</span>';
+  let s = `<span class="rk rk${v}">${v}</span>`;
+  if (d) s += d > 0 ? `<span class="d up">▲${d}</span>` : `<span class="d dn">▼${-d}</span>`;
+  return s;
+}
+function recLabel(m) {
+  if (m === null || m === undefined) return "–";
+  if (m <= 1.5) return "Strong Buy"; if (m <= 2.5) return "Buy"; if (m <= 3.5) return "Hold";
+  if (m <= 4.5) return "Underperf."; return "Sell";
+}
+function cur(r) { return r && r.ccy && r.ccy !== "USD" ? r.ccy : "$"; }
+function ccyTag(r) { return r && r.ccy && r.ccy !== "USD" ? ` <small>${esc(r.ccy)}</small>` : ""; }
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+/* ---------- tabuľka ---------- */
+const COLS = [
+  { k: "t", h: "Ticker", l: 1, tk: 1, f: (r) => `<span class="star" data-star="${esc(r.t)}" title="Označiť ako moju akciu (uloží sa len v tomto prehliadači)">${isMine(r) ? "★" : "☆"}</span> <b>${esc(r.t)}</b>` },
+  { k: "name", h: "Firma", l: 1, hm: 1, f: (r) => `<span class="name" title="${esc(r.name)}">${esc(r.name)}</span>` },
+  { k: "sector", h: "Sektor", l: 1, hm: 1, f: (r) => esc(r.sector || "–") },
+  { k: "price", h: "Cena", f: (r) => fmt(r.price) + ccyTag(r) },
+  { k: "T", h: "Načas.", f: (r) => rk(r.T, r.dT), title: "Načasovanie 6–12 mes." },
+  { k: "S", h: "Bezp.", f: (r) => rk(r.S, r.dS), title: "Bezpečnosť" },
+  { k: "Tech", h: "Tech.", f: (r) => rk(r.Tech), title: "Technický rank" },
+  { k: "FS", h: "Fin. sila", f: (r) => r.FS || "–", sortv: (r) => FSORD[r.FS] ?? 99 },
+  { k: "beta", h: "Beta", f: (r) => fmt(r.beta) },
+  { k: "pe", h: "P/E", f: (r) => fmt(r.pe, 1) },
+  { k: "pe_hist", h: "P/E vs hist.", f: (r) => r.pe_hist == null ? "–" : `<span class="${r.pe_hist < 1 ? "pos" : "neg"}">${fmt(r.pe_hist, 2)}×</span>`, title: "Aktuálne P/E / medián P/E za 10 rokov" },
+  { k: "dy", h: "Div.", f: (r) => pct(r.dy, 1) },
+  { k: "rec", h: "Konsenzus", f: (r) => r.rec == null ? "–" : `${fmt(r.rec, 1)} <small>${recLabel(r.rec)}</small>`, title: "1 = Strong Buy … 5 = Sell" },
+  { k: "up", h: "Cieľ analyt.", f: (r) => `<span class="${cls(r.up)}">${pct(r.up, 0, true)}</span>` },
+  { k: "rlo", h: "Výnos 3–5 r.", f: (r) => r.rlo == null ? "–" : `${pct(r.rlo, 0)} – ${pct(r.rhi, 0)}`, sortv: (r) => r.rlo == null ? null : (r.rlo + r.rhi) / 2, title: "Ročný celkový výnos (nízky – vysoký scenár)" },
+  { k: "ind_rank", h: "Odvetvie", f: (r) => r.ind_rank == null ? "–" : `${r.ind_rank}/${r.ind_n}`, title: "Poradie odvetvia podľa priemerného Načasovania" },
+  { k: "mcap", h: "Kapitalizácia $", hm: 1, f: (r) => money(r.mcap), title: "Prepočítané na USD" },
+];
+const FSORD = { "A++": 0, "A+": 1, "A": 2, "B++": 3, "B+": 4, "B": 5, "C++": 6, "C+": 7, "C": 8 };
+const ASC_DEFAULT = new Set(["t", "name", "sector", "T", "S", "Tech", "FS", "rec", "pe", "pe_hist", "ind_rank", "beta"]);
+const STAR_KEY = "akciovy_rating_moje";
+let stars = new Set();
+try { stars = new Set(JSON.parse(localStorage.getItem(STAR_KEY) || "[]")); } catch (e) { /* úložisko nedostupné */ }
+function isMine(r) { return r.moje || stars.has(r.t); }
+function toggleStar(t) {
+  if (stars.has(t)) stars.delete(t); else stars.add(t);
+  try { localStorage.setItem(STAR_KEY, JSON.stringify([...stars])); } catch (e) { /* ignoruj */ }
+  render();
+}
+let state = { q: "", seg: "all", sector: "", maxT: 5, maxS: 5, cand: false, sort: "T", dir: 1 };
+
+function header() {
+  $("#thead").innerHTML = COLS.map((c) => {
+    const a = state.sort === c.k ? `<span class="arr">${state.dir > 0 ? "▲" : "▼"}</span>` : "";
+    return `<th class="${c.l ? "l" : ""} ${c.tk ? "tk" : ""} ${c.hm ? "hm" : ""}" data-k="${c.k}" title="${esc(c.title || "")}">${c.h} ${a}</th>`;
+  }).join("");
+  document.querySelectorAll("#thead th").forEach((th) => th.onclick = () => {
+    const k = th.dataset.k;
+    if (state.sort === k) state.dir *= -1; else { state.sort = k; state.dir = ASC_DEFAULT.has(k) ? 1 : -1; }
+    render();
+  });
+}
+function sortVal(r, k) { const c = COLS.find((x) => x.k === k); return c && c.sortv ? c.sortv(r) : r[k]; }
+function render() {
+  header();
+  const q = state.q.trim().toLowerCase();
+  let rows = D.rows.filter((r) => {
+    if (q && !(r.t.toLowerCase().includes(q) || (r.name || "").toLowerCase().includes(q))) return false;
+    if (state.seg === "moje" && !isMine(r)) return false;
+    if (state.seg === "large" && r.seg !== "large") return false;
+    if (state.seg === "small" && r.seg !== "small") return false;
+    if (state.seg === "europe" && r.seg !== "europe") return false;
+    if (state.sector && r.sector !== state.sector) return false;
+    const maxT = state.cand ? 2 : state.maxT, maxS = state.cand ? 3 : state.maxS;
+    if (maxT < 5 && (r.T == null || r.T > maxT)) return false;
+    if (maxS < 5 && (r.S == null || r.S > maxS)) return false;
+    return true;
+  });
+  const k = state.sort, dir = state.dir;
+  rows.sort((a, b) => {
+    let x = sortVal(a, k), y = sortVal(b, k);
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+    if (typeof x === "string") return x.localeCompare(y, "sk") * dir;
+    if (x !== y) return (x - y) * dir;
+    return ((a.S ?? 9) - (b.S ?? 9));
+  });
+  $("#tbody").innerHTML = rows.map((r) =>
+    `<tr class="${isMine(r) ? "mine" : ""}" data-t="${esc(r.t)}">` +
+    COLS.map((c) => `<td class="${c.l ? "l" : ""} ${c.tk ? "tk" : ""} ${c.hm ? "hm" : ""}">${c.f(r)}</td>`).join("") + "</tr>").join("");
+  $("#count").textContent = `${rows.length} z ${D.rows.length} akcií`;
+  document.querySelectorAll("#tbody tr").forEach((tr) => tr.onclick = () => openDetail(tr.dataset.t));
+  document.querySelectorAll("#tbody .star").forEach((s) => s.onclick = (e) => { e.stopPropagation(); toggleStar(s.dataset.star); });
+}
+
+/* ---------- graf ---------- */
+function chart(c) {
+  if (!c || !c.m || !c.m.length) return '<p class="note">Graf nie je k dispozícii.</p>';
+  const W = 820, H = 270, H2 = 70, L = 46, R = 10, T = 10, B = 18;
+  const n = c.m.length, xs = (i) => L + (i / Math.max(1, n - 1)) * (W - L - R);
+  const vals = c.p.concat(c.v).filter((v) => v && v > 0);
+  if (!vals.length) return "";
+  let lo = Math.min(...vals) * 0.9, hi = Math.max(...vals) * 1.1;
+  const ly = (v) => T + (1 - (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * (H - T - B);
+  let g = "";
+  // mriežka
+  const steps = [1, 2, 5];
+  let ticks = [];
+  for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++)
+    for (const s of steps) { const v = s * Math.pow(10, e); if (v >= lo && v <= hi) ticks.push(v); }
+  if (ticks.length > 9) ticks = ticks.filter((_, i) => i % 2 === 0);
+  for (const v of ticks) g += `<line x1="${L}" x2="${W - R}" y1="${ly(v)}" y2="${ly(v)}" stroke="var(--line)"/><text x="${L - 4}" y="${ly(v) + 3}" text-anchor="end">${fmt(v, v < 10 ? 1 : 0)}</text>`;
+  let lastY = "";
+  c.m.forEach((m, i) => { const y = m.slice(0, 4); if (y !== lastY && m.endsWith("-01")) { g += `<line x1="${xs(i)}" x2="${xs(i)}" y1="${T}" y2="${H + H2}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${xs(i) + 2}" y="${H + H2 + 12}">${y}</text>`; lastY = y; } });
+  const path = (arr, yf) => { let d = "", pen = false; arr.forEach((v, i) => { if (v && v > 0) { d += (pen ? "L" : "M") + xs(i).toFixed(1) + " " + yf(v).toFixed(1); pen = true; } else pen = false; }); return d; };
+  g += `<path d="${path(c.v, ly)}" fill="none" stroke="var(--vline)" stroke-width="2" stroke-dasharray="5 3"/>`;
+  g += `<path d="${path(c.p, ly)}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;
+  // relatívna sila
+  if (c.rs && c.rs.some((v) => v)) {
+    const rv = c.rs.filter((v) => v), rlo = Math.min(...rv), rhi = Math.max(...rv);
+    const ry = (v) => H + 6 + (1 - (v - rlo) / Math.max(1e-9, rhi - rlo)) * (H2 - 10);
+    g += `<line x1="${L}" x2="${W - R}" y1="${H + 2}" y2="${H + 2}" stroke="var(--line)"/>`;
+    g += `<path d="${path(c.rs, ry)}" fill="none" stroke="var(--accent)" stroke-width="1.4"/>`;
+    g += `<text x="${L}" y="${H + 14}">Relatívna sila voči S&amp;P 500</text>`;
+  }
+  g += `<g transform="translate(${L + 6},${T + 8})"><line x1="0" x2="18" y1="0" y2="0" stroke="var(--ink)" stroke-width="1.6"/><text x="22" y="3">Cena (mesačne, log. mierka)</text>
+        <line x1="170" x2="188" y1="0" y2="0" stroke="var(--vline)" stroke-width="2" stroke-dasharray="5 3"/><text x="192" y="3">„Value line“ = EPS × medián P/E za 10 r.</text></g>`;
+  return `<div class="scroll"><svg viewBox="0 0 ${W} ${H + H2 + 16}" width="100%" style="min-width:560px">${g}</svg></div>`;
+}
+
+/* ---------- detail ---------- */
+const ARR_ROWS = [
+  ["rev_ps", "Tržby na akciu", 2], ["cf_ps", "„Cash flow“ na akciu", 2], ["eps", "Zisk na akciu (EPS)", 2],
+  ["dps", "Dividenda na akciu", 2], ["bvps", "Účtovná hodnota na akciu", 2], ["shares_m", "Počet akcií (mil.)", 0],
+  ["avg_pe", "Priemerné ročné P/E", 1], ["rel_pe", "Relatívne P/E", 2], ["div_yield", "Priem. div. výnos", "p"],
+  ["revenue_m", "Tržby (mil. $)", 0], ["op_margin", "Prevádzková marža", "p"], ["net_income_m", "Čistý zisk (mil. $)", 0],
+  ["net_margin", "Čistá marža", "p"], ["roe", "ROE", "p"], ["ltd_m", "Dlhodobý dlh (mil. $)", 0], ["equity_m", "Vlastné imanie (mil. $)", 0],
+];
+function cell(v, d) { return d === "p" ? pct(v, 1) : fmt(v, d); }
+
+function openDetail(t) {
+  const r = D.rows.find((x) => x.t === t), d = D.details[t];
+  if (!r || !d) return;
+  const c = d.cons || {}, p = d.proj || {}, cp = d.comp || {};
+  const years = Object.keys(d.years).sort();
+  const yNow = new Date().getFullYear();
+  const estCols = [];
+  if (c.est_0y != null) estCols.push([`${yNow}E`, { eps: c.est_0y }]);
+  if (c.est_1y != null) estCols.push([`${yNow + 1}E`, { eps: c.est_1y }]);
+  if (p.eps != null) estCols.push([`${p.years}P`, { eps: p.eps, avg_pe: p.pe_mid }]);
+
+  let arr = `<table class="arr"><thead><tr><th class="l"></th>${years.map((y) => `<th>${y}</th>`).join("")}${estCols.map((e) => `<th>${e[0]}</th>`).join("")}</tr></thead><tbody>`;
+  for (const [k, lab, dd] of ARR_ROWS) {
+    arr += `<tr><td class="l">${lab.replace("$", esc(cur(r)))}</td>${years.map((y) => `<td>${cell(d.years[y][k], dd)}</td>`).join("")}`;
+    arr += estCols.map((e) => `<td class="est">${e[1][k] != null ? cell(e[1][k], dd) : ""}</td>`).join("") + "</tr>";
+  }
+  arr += "</tbody></table>";
+
+  const G = d.growth || {};
+  const gl = [["rev_ps", "Tržby/akciu"], ["cf_ps", "„Cash flow“/akciu"], ["eps", "Zisk/akciu"], ["dps", "Dividendy"], ["bvps", "Účt. hodnota"]];
+  const growth = `<table class="arr"><thead><tr><th class="l">Ročná miera rastu</th><th>10 r.</th><th>5 r.</th><th>Odhad 3–5 r.</th></tr></thead><tbody>` +
+    gl.map(([k, lab]) => `<tr><td class="l">${lab}</td><td>${pct(G[k]?.["10y"])}</td><td>${pct(G[k]?.["5y"])}</td><td>${k === "eps" ? pct(p.growth) : ""}</td></tr>`).join("") + "</tbody></table>";
+
+  const qs = d.quarters || [];
+  const quarters = qs.length ? `<table class="arr"><thead><tr><th class="l">Kvartál</th><th>Tržby (mil.)</th><th>Čistý zisk (mil.)</th><th>EPS</th></tr></thead><tbody>` +
+    qs.map((q) => `<tr><td class="l">${q.date}</td><td>${fmt(q.revenue != null ? q.revenue / 1e6 : null, 0)}</td><td>${fmt(q.net_income != null ? q.net_income / 1e6 : null, 0)}</td><td>${fmt(q.eps)}</td></tr>`).join("") + "</tbody></table>" : '<p class="note">Kvartálne dáta chýbajú.</p>';
+
+  const sur = c.surprises || [];
+  const surprises = sur.length ? `<table class="arr"><thead><tr><th class="l">Kvartál</th><th>Odhad</th><th>Skutočnosť</th><th>Prekvapenie</th></tr></thead><tbody>` +
+    sur.map((s) => { const x = Math.abs(s.estimate) > 0.01 ? (s.actual - s.estimate) / Math.abs(s.estimate) : null; return `<tr><td class="l">${s.date}</td><td>${fmt(s.estimate)}</td><td>${fmt(s.actual)}</td><td class="${cls(x)}">${pct(x, 1, true)}</td></tr>`; }).join("") + "</tbody></table>" : '<p class="note">Bez údajov o prekvapeniach.</p>';
+
+  const tr = c.trend || {};
+  const trendRows = ["0y", "+1y"].filter((k) => tr[k]).map((k) => {
+    const x = tr[k], ch = x["90daysAgo"] ? (x.current - x["90daysAgo"]) / Math.abs(x["90daysAgo"]) : null;
+    return `<tr><td class="l">${k === "0y" ? "Tento rok" : "Budúci rok"}</td><td>${fmt(x.current)}</td><td>${fmt(x["30daysAgo"])}</td><td>${fmt(x["90daysAgo"])}</td><td class="${cls(ch)}">${pct(ch, 1, true)}</td></tr>`;
+  }).join("");
+  const trend = trendRows ? `<table class="arr"><thead><tr><th class="l">Odhad EPS</th><th>Teraz</th><th>Pred 30 d.</th><th>Pred 90 d.</th><th>Zmena</th></tr></thead><tbody>${trendRows}</tbody></table>` : "";
+
+  const hist = (d.hist || []).slice(-8);
+  const histT = hist.length > 1 ? `<table class="arr"><thead><tr><th class="l">Beh</th><th>Načas.</th><th>Bezp.</th><th>Tech.</th></tr></thead><tbody>` +
+    hist.slice().reverse().map((h) => `<tr><td class="l">${h.date}</td><td>${h.T ?? "–"}</td><td>${h.S ?? "–"}</td><td>${h.Tech ?? "–"}</td></tr>`).join("") + "</tbody></table>" : '<p class="note">História sa začne zbierať od ďalšieho behu.</p>';
+
+  const why = `
+    <div class="row"><span>Rast EPS vs. rast ceny (10 r.)</span><span class="${cls(cp.eps_vs_price)}">${pct(cp.eps_vs_price, 1, true)}</span></div>
+    <div class="row"><span>&nbsp;· EPS / cena ročne</span><span>${pct(cp.eps_cagr10)} / ${pct(cp.price_cagr10)}</span></div>
+    <div class="row"><span>P/E vs. medián 10 r. (${fmt(cp.pe_med, 1)})</span><span>${cp.pe_rel_hist == null ? "–" : fmt(cp.pe_rel_hist, 2) + "×"}</span></div>
+    <div class="row"><span>Momentum 12–1 mes.</span><span class="${cls(cp.mom_12_1)}">${pct(cp.mom_12_1, 1, true)}</span></div>
+    <div class="row"><span>Čistý zisk kvartálu medziročne</span><span class="${cls(cp.q_yoy)}">${pct(cp.q_yoy, 0, true)}</span></div>
+    <div class="row"><span>Revízia odhadu EPS (90 d.)</span><span class="${cls(cp.rev90)}">${pct(cp.rev90, 1, true)}</span></div>
+    <div class="row"><span>Priem. prekvapenie (4 kv.)</span><span class="${cls(cp.surprise)}">${pct(cp.surprise, 1, true)}</span></div>
+    <div class="row"><span><b>Skóre (percentil)</b></span><span><b>${cp.t_score == null ? "–" : fmt(cp.t_score * 100, 0)}</b></span></div>`;
+
+  const safe = `
+    <div class="row"><span>Volatilita (ročná)</span><span>${pct(cp.vol, 0)}</span></div>
+    <div class="row"><span>Dlh / kapitál</span><span>${pct(cp.debt_cap, 0)}</span></div>
+    <div class="row"><span>Krytie úrokov</span><span>${cp.int_cov == null ? "–" : fmt(cp.int_cov, 1) + "×"}</span></div>
+    <div class="row"><span>Hotovosť / aktíva</span><span>${pct(cp.cash_assets, 0)}</span></div>
+    <div class="row"><span>Bežná likvidita</span><span>${fmt(cp.cur_ratio, 2)}</span></div>
+    <div class="row"><span>Ziskové roky (10 r.)</span><span>${pct(cp.pos_years, 0)}</span></div>`;
+
+  const projBox = p.eps != null ? `
+    <div class="row"><span>Cena nízka – vysoká</span><span>${fmt(p.price_low, 0)} – ${fmt(p.price_high, 0)} ${esc(cur(r))}</span></div>
+    <div class="row"><span>Zmena ceny</span><span>${pct(p.gain_low, 0, true)} – ${pct(p.gain_high, 0, true)}</span></div>
+    <div class="row"><span><b>Ročný celkový výnos</b></span><span><b>${pct(p.ret_low, 0)} – ${pct(p.ret_high, 0)}</b></span></div>
+    <div class="note">Predpoklad: EPS ${fmt(p.eps)} ${esc(cur(r))} (rast ${pct(p.growth, 1)} ročne), P/E ${fmt(p.pe_low, 1)}–${fmt(p.pe_high, 1)} (historické pásmo).</div>` :
+    '<p class="note">Projekcia nie je možná (chýba kladný EPS, odhad rastu alebo história P/E).</p>';
+
+  const srcTxt = r.src ? ` (zdroj výkazov: ${esc(r.src)})` : "";
+  const warn = r.years < 6 ? `<div class="note" style="color:var(--r5)">Pozor: len ${r.years} rokov histórie výkazov${srcTxt} – časť metrík (10-ročný rast, predikovateľnosť ziskov) chýba.</div>` : (r.src ? `<div class="note">Výkazy: ${esc(r.src)}, ${r.years} rokov.</div>` : "");
+
+  $("#sheet").innerHTML = `
+    <button class="close" onclick="closeDetail()" aria-label="Zavrieť">×</button>
+    <div class="top">
+      <h2>${esc(r.name)} <span class="sub">${esc(r.t)}</span></h2>
+      <span class="kv"><b>Cena</b>${fmt(r.price)} ${esc(cur(r))}</span>
+      <span class="kv"><b>P/E</b>${fmt(r.pe, 1)}</span>
+      <span class="kv"><b>Rel. P/E</b>${fmt(r.rel_pe, 2)}</span>
+      <span class="kv"><b>Div. výnos</b>${pct(r.dy, 1)}</span>
+      <span class="kv"><b>Kapitalizácia</b>${money(r.mcap)} $</span>
+      ${r.country ? `<span class="kv"><b>Krajina</b>${esc(r.country)}</span>` : ""}
+      <span class="kv"><b>Odvetvie</b>${esc(r.ind || "–")} (${r.ind_rank ?? "–"}/${r.ind_n ?? "–"})</span>
+    </div>
+    ${warn}
+    <div class="grid">
+      <div>
+        <div class="box"><h3>Ranky</h3>
+          <div class="big"><div><small>Načasovanie</small>${rk(r.T)}</div><div><small>Bezpečnosť</small>${rk(r.S)}</div><div><small>Technický</small>${rk(r.Tech)}</div></div>
+          <div class="row"><span>Beta</span><span>${fmt(r.beta)}</span></div>
+          <div class="row"><span>Finančná sila</span><span>${r.FS || "–"}</span></div>
+          <div class="row"><span>Stabilita ceny</span><span>${r.ps ?? "–"}</span></div>
+          <div class="row"><span>Perzistencia rastu ceny</span><span>${r.gp ?? "–"}</span></div>
+          <div class="row"><span>Predikovateľnosť ziskov</span><span>${r.ep ?? "–"}</span></div>
+        </div>
+        <div class="box"><h3>Konsenzus analytikov</h3>
+          <div class="row"><span>Odporúčanie</span><span>${fmt(c.rec_mean, 1)} · ${recLabel(c.rec_mean)}</span></div>
+          <div class="row"><span>Počet analytikov</span><span>${fmt(c.n, 0)}</span></div>
+          <div class="row"><span>Cieľ (priemer)</span><span>${fmt(c.target_mean)} ${esc(cur(r))} <span class="${cls(c.upside)}">(${pct(c.upside, 0, true)})</span></span></div>
+          <div class="row"><span>Cieľ nízky – vysoký</span><span>${fmt(c.target_low, 0)} – ${fmt(c.target_high, 0)} ${esc(cur(r))}</span></div>
+          <div class="row"><span>EPS odhad ${yNow} / ${yNow + 1}</span><span>${fmt(c.est_0y)} / ${fmt(c.est_1y)}</span></div>
+          <div class="row"><span>Dlhodobý rast (konsenzus)</span><span>${pct(c.ltg)}</span></div>
+        </div>
+        <div class="box"><h3>Projekcia ${esc(p.years || "3–5 r.")}</h3>${projBox}</div>
+        <div class="box"><h3>Prečo takéto načasovanie</h3>${why}</div>
+        <div class="box"><h3>Bezpečnosť – vstupy</h3>${safe}</div>
+        <div class="box"><h3>História rankov</h3>${histT}</div>
+      </div>
+      <div>
+        <div class="box">${chart(d.chart)}</div>
+        <div class="box"><h3>Štatistická tabuľka</h3><div class="scroll">${arr}</div>
+          <div class="note">Kalendárne roky (fiškálny rok priradený k najbližšiemu). Per-share hodnoty upravené o splity. E = konsenzus, P = projekcia.${r.ccy && r.ccy !== "USD" ? ` Hodnoty v ${esc(r.ccy)}; ak firma vykazuje v inej mene, prepočítané priemerným kurzom roka.` : ""}</div></div>
+        <div class="box"><h3>Rast</h3><div class="scroll">${growth}</div></div>
+        <div class="box"><h3>Posledné kvartály</h3><div class="scroll">${quarters}</div></div>
+        <div class="box"><h3>Prekvapenia vo výsledkoch</h3><div class="scroll">${surprises}</div></div>
+        ${trend ? `<div class="box"><h3>Revízie odhadov</h3><div class="scroll">${trend}</div></div>` : ""}
+      </div>
+    </div>`;
+  $("#modal").classList.add("on");
+  $("#modal").scrollTop = 0;
+  try { history.replaceState(null, "", "#" + encodeURIComponent(t)); } catch (e) { /* file:// v niektorých prehliadačoch */ }
+}
+function closeDetail() {
+  $("#modal").classList.remove("on");
+  try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignoruj */ }
+}
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeDetail(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+
+/* ---------- init ---------- */
+$("#gen").textContent = `Vygenerované ${D.generated} · ${D.rows.length} akcií`;
+if (D.demo) $("#demo").hidden = false;
+[...new Set(D.rows.map((r) => r.sector).filter(Boolean))].sort().forEach((s) => {
+  const o = document.createElement("option"); o.value = s; o.textContent = s; $("#sector").appendChild(o);
+});
+$("#q").oninput = (e) => { state.q = e.target.value; render(); };
+$("#sector").onchange = (e) => { state.sector = e.target.value; render(); };
+$("#maxT").onchange = (e) => { state.maxT = +e.target.value; render(); };
+$("#maxS").onchange = (e) => { state.maxS = +e.target.value; render(); };
+$("#cand").onchange = (e) => { state.cand = e.target.checked; render(); };
+document.querySelectorAll("#seg button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("#seg button").forEach((x) => x.classList.remove("on"));
+  b.classList.add("on"); state.seg = b.dataset.v; render();
+});
+render();
+if (location.hash.length > 1) openDetail(decodeURIComponent(location.hash.slice(1)));
+</script>
+</body>
+</html>

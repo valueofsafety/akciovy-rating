@@ -1,0 +1,28 @@
+name: Diagnostika Európa 2
+on:
+  push:
+    branches: [diag]
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -u diag2.py 2>&1 | tee diag.log
+      - run: YAHOO_PAUSE=0.6 python -u run.py --no-open 2>&1 | tee run.log
+      - run: python tools/rating_json.py output/report.html rating.json; cp output/ranking.csv . || true
+        if: always()
+      - name: Push output
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/o && cp diag_out.txt diag.log run.log rating.json ranking.csv /tmp/o/ 2>/dev/null; cd /tmp/o
+          git init -q -b diag-out && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "diag2" && git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" diag-out
