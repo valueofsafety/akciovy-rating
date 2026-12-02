@@ -49,7 +49,8 @@ def chart_series(close: pd.Series, adj: pd.Series, spy: pd.Series, eps_by: dict,
 
 def build(df: pd.DataFrame, metrics: list[dict], frames: dict, pe_year_med: dict, history: dict,
           prev: pd.DataFrame | None, demo: bool, run_dt: datetime) -> Path:
-    close, adj = frames["Close"], frames["Adj Close"]
+    close = frames["Close"]
+    adj = frames.get("Adj USD", frames["Adj Close"])     # relatívna sila voči S&P 500 v USD
     spy = adj["SPY"] if "SPY" in adj.columns else None
     mm = {m["ticker"]: m for m in metrics}
 
@@ -80,6 +81,7 @@ def build(df: pd.DataFrame, metrics: list[dict], frames: dict, pe_year_med: dict
             "ep": _f(r["earn_pred"]), "gp": _f(r["growth_persist"]),
             "years": int(r["data_years"]) if num(r["data_years"]) is not None else 0,
             "src": m.get("fin_source"),
+            "ccy": m.get("ccy") or "USD", "country": m.get("country"),
         })
         eps_by = {int(y): v["eps"] for y, v in m["years"].items() if v.get("eps") is not None}
         years = {}
@@ -124,6 +126,7 @@ def build(df: pd.DataFrame, metrics: list[dict], frames: dict, pe_year_med: dict
                 "fin_strength", "beta", "cur_pe", "rel_pe", "pe_rel_hist", "div_yield",
                 "price_stability", "earn_pred", "growth_persist", "ind_group", "ind_rank", "mom_12_1"]
     csv = df.reindex(columns=csv_cols).copy()
+    csv.insert(4, "mena", [mm[t].get("ccy") or "USD" for t in csv.index])
     csv["konsenzus"] = [mm[t]["consensus"]["rec_mean"] for t in csv.index]
     csv["ciel_upside"] = [mm[t]["consensus"]["upside"] for t in csv.index]
     csv["vynos_3_5r_low"] = [mm[t]["proj"].get("ret_low") for t in csv.index]

@@ -9,16 +9,19 @@
 user_agent = "akciovy-rating valueofsafety@users.noreply.github.com"
 
 [universe]
-# Koľko najväčších firiem z S&P 500 a koľko small capov z S&P 600
-large_count = 250
+# Koľko najväčších firiem z S&P 500, koľko amerických small capov z S&P 600
+# a koľko najväčších európskych firiem zo STOXX Europe 600 (podľa kapitalizácie v USD)
+large_count = 500
 small_count = 150
+europe_count = 200
 # Ako často znovu prepočítať zoznam firiem podľa trhovej kapitalizácie (dni)
 refresh_days = 30
-# Tvoje akcie – vždy zahrnuté a zvýraznené v reporte (len americké tickery).
+# Tvoje akcie – vždy zahrnuté a zvýraznené v reporte. Európske s príponou burzy
+# podľa Yahoo, napr. "RHM.DE", "ASML.AS", "SHEL.L", "NOVO-B.CO".
 # Repozitár je verejný, preto je zoznam prázdny: svoje akcie si v reporte
 # označ hviezdičkou ☆ – uloží sa len v tvojom prehliadači, nikto iný ju nevidí.
 moje = []
-# Ďalšie americké tickery, ktoré chceš sledovať navyše (watchlist)
+# Ďalšie tickery, ktoré chceš sledovať navyše (watchlist), aj európske s príponou
 extra = ["SOFI", "NU"]
 
 [data]

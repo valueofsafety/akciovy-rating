@@ -1,15 +1,16 @@
 # Akciový rating – vlastná verzia Value Line
 
-Raz týždenne stiahne verejné dáta pre ~400 amerických akcií (top 250 z S&P 500 + 150 small capov z S&P 600 + tvoje akcie), vypočíta ranky v štýle Value Line a vygeneruje report, ktorý otvoríš v prehliadači.
+Dvakrát týždenne stiahne verejné dáta pre ~850 akcií (500 najväčších z S&P 500, 150 amerických small capov z S&P 600 a 200 najväčších európskych firiem zo STOXX Europe 600 + tvoje akcie), vypočíta ranky v štýle Value Line a vygeneruje report, ktorý otvoríš v prehliadači.
 
 - **Výkazy za 10+ rokov:** SEC EDGAR (oficiálne 10-K podania, zadarmo)
-- **Ceny, konsenzus analytikov, odhady EPS, revízie, prekvapenia:** Yahoo Finance (knižnica yfinance, zadarmo)
+- **Ceny, konsenzus analytikov, odhady EPS, revízie, prekvapenia, výkazy európskych firiem, menové kurzy:** Yahoo Finance (knižnica yfinance, zadarmo)
+- **Zoznamy firiem:** Wikipédia (S&P 500, S&P 600, STOXX Europe 600)
 
 ---
 
 ## 0. Beh na GitHube (bez počítača)
 
-Workflow `.github/workflows/weekly.yml` beží každú stredu a sobotu ráno a po každej zmene kódu. Sám stiahne dáta, prepočíta ranky a zverejní report na **https://valueofsafety.github.io/akciovy-rating/** (CSV pre Excel: `/ranking.csv`). Kópia sa uloží aj do vetvy **`report`**. Stiahnuté dáta a história rankov sú v cache GitHub Actions.
+Workflow `.github/workflows/weekly.yml` beží každú stredu a sobotu ráno a po každej zmene kódu. Sám stiahne dáta, prepočíta ranky a zverejní report na **https://valueofsafety.github.io/akciovy-rating/** (CSV pre Excel: `/ranking.csv`, súhrn pre portfolio tracker: `/rating.json`). Sťahovanie má časový limit 230 minút; čo nestihne, dostiahne v ďalšom behu (cache sa ukladá aj pri chybe). Kópia sa uloží aj do vetvy **`report`**. Stiahnuté dáta a história rankov sú v cache GitHub Actions.
 
 Voliteľne: ak chceš SEC posielať vlastný e-mail namiesto predvoleného, pridaj v **Settings → Secrets and variables → Actions** secret `SEC_USER_AGENT` s hodnotou `Meno Priezvisko tvoj@email.sk`.
 
@@ -63,7 +64,7 @@ python tools/rating_json.py output/report.html rating.json
 
 ## 4. Metodika
 
-Všetky ranky sú **relatívne**: akcia sa porovnáva s ostatnými v zozname. Rozdelenie rankov 1–5 kopíruje Value Line (100 / 300 / 900 / 300 / 100 z 1 700 akcií), teda **6 % / 18 % / 52 % / 18 % / 6 %**.
+Všetky ranky sú **relatívne**: akcia sa porovnáva s ostatnými v zozname (americké a európske spolu). Rozdelenie rankov 1–5 kopíruje Value Line (100 / 300 / 900 / 300 / 100 z 1 700 akcií), teda **6 % / 18 % / 52 % / 18 % / 6 %**.
 
 ### Načasovanie (Timeliness) 1–5 – relatívny vývoj ceny na 6–12 mesiacov
 
@@ -98,6 +99,13 @@ EPS = konsenzus na budúci rok × (1 + g)³, kde g je priemer: konsenzu dlhodob�
 Cieľová cena = EPS × historické P/E pásmo (25. percentil – medián – 75. percentil za 10 rokov; strop 25 / 30 / 35, teda predpoklad návratu k rozumným násobkom). Vlastný historický rast EPS sa použije len pri aspoň 6 rokoch histórie; rast je obmedzený na 0–20 %.
 Ročný celkový výnos = (cieľ / cena)^(1/4) − 1 + dividendový výnos.
 
+### Európske akcie a meny
+Yahoo pri európskych akciách mieša meny: cena je v mene kotácie (Londýn v pencách), výkazy a odhady EPS v mene výkazov (napr. Shell a AstraZeneca v USD). Preto:
+- ceny z Londýna sa delia 100 (pence → libry),
+- výkazy sa prepočítajú do meny kotácie priemerným kurzom daného roka, odhady analytikov aktuálnym kurzom, takže P/E, projekcia aj cieľ sedia,
+- momentum, beta a relatívna sila sa počítajú z cien prepočítaných na USD (spoločný základ pre americké aj európske akcie), volatilita v domácej mene,
+- kapitalizácia všetkých firiem je v USD.
+
 ### Konsenzus
 Priemerné odporúčanie analytikov (1 = Strong Buy … 5 = Sell), počet analytikov, priemerná, nízka a vysoká cieľová cena, odhady EPS na tento a budúci rok, revízie a prekvapenia. Všetko z Yahoo Finance.
 
@@ -106,10 +114,10 @@ Priemerné odporúčanie analytikov (1 = Strong Buy … 5 = Sell), počet analyt
 ## 5. Rozdiely oproti Value Line
 
 - Value Line má vlastných analytikov a ich **vlastné 3–5-ročné odhady**. My ich nahrádzame verejným konsenzom a historickým P/E.
-- Ranky sú relatívne voči ~400 akciám, nie voči 1 700.
+- Ranky sú relatívne voči ~850 akciám (USA + Európa), nie voči 1 700 americkým.
 - Fiškálne roky sú priradené ku kalendárnym (SEC „frames“). Pri firmách s posunutým fiškálnym rokom (napr. NVDA, končí v januári) je rok v tabuľke „najbližší kalendárny“.
 - SEC odmieta požiadavky zo serverov GitHubu (chyba 403). Na GitHube sa preto výkazy berú z Yahoo (posledné 4–5 rokov) a 10-ročné metriky chýbajú. Na vlastnom PC so skutočným e-mailom v `user_agent` funguje plná 10-ročná história zo SEC.
-- Len americké firmy (SEC). Firmy, ktoré podávajú 20-F podľa IFRS (napr. NU), môžu mať neúplné výkazy. Report vtedy upozorní na krátku históriu.
+- Európske firmy majú výkazy len z Yahoo (4–5 rokov). Firmy, ktoré podávajú 20-F podľa IFRS (napr. NU), môžu mať neúplné výkazy. Report vtedy upozorní na krátku históriu.
 - Banky a poisťovne nemajú klasické tržby, maržu ani bežnú likviditu. Tieto políčka budú prázdne a finančná sila sa počíta zo zvyšku.
 
 ## 6. Riešenie problémov

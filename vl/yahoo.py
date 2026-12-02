@@ -14,7 +14,12 @@ INFO_KEYS = [
     "recommendationKey", "numberOfAnalystOpinions", "targetMeanPrice",
     "targetMedianPrice", "targetHighPrice", "targetLowPrice", "beta",
     "fiftyTwoWeekHigh", "fiftyTwoWeekLow", "currency", "financialCurrency", "quoteType",
+    "trailingPE", "country", "exchange",
 ]
+
+# Po vyčerpaní časového limitu behu (FETCH_BUDGET_MIN) sa už nesťahuje nič nové,
+# použijú sa len dáta z cache (aj staršie). Nastavuje run.py.
+OFFLINE = False
 
 PRICE_FILES = {"Close": "close", "Adj Close": "adj", "Dividends": "dividends", "Stock Splits": "splits"}
 
@@ -84,8 +89,10 @@ def fetch_consensus(ticker: str, pause: float, max_age_days: float) -> dict:
     """Konsenzus, odhady EPS, revízie, prekvapenia a posledné kvartály – s cache."""
     path = CACHE / "yahoo" / f"{ticker}.json"
     cached = read_json(path)
-    if cached is not None and is_fresh(path, max_age_days):
+    if cached is not None and (OFFLINE or is_fresh(path, max_age_days)):
         return cached
+    if OFFLINE:
+        return {}
     yf = _yf()
     tk = yf.Ticker(ticker)
     out: dict = {"ticker": ticker}
@@ -149,6 +156,37 @@ def market_cap(ticker: str) -> float | None:
         return None
 
 
+def fx_now() -> dict[str, float]:
+    """Aktuálne kurzy: koľko USD stojí 1 jednotka meny (EUR, GBP, …)."""
+    from .fx import FX_TICKERS
+    yf = _yf()
+    out = {"USD": 1.0}
+    try:
+        df = retry(lambda: yf.download(list(FX_TICKERS.values()), period="1mo", interval="1d",
+                                       progress=False, auto_adjust=False), "kurzy")
+        close = df["Close"]
+        for c, t in FX_TICKERS.items():
+            if t in close.columns and close[t].dropna().size:
+                out[c] = float(close[t].dropna().iloc[-1])
+    except Exception as e:  # noqa: BLE001
+        log(f"Kurzy mien sa nepodarilo stiahnuť ({str(e)[:80]})")
+    return out
+
+
+def market_cap_usd(ticker: str, rates: dict[str, float]) -> float | None:
+    """Trhová kapitalizácia v USD (fast_info je v mene kotácie, pri Londýne v pencách)."""
+    from .fx import major
+    yf = _yf()
+    try:
+        fi = yf.Ticker(ticker).fast_info
+        cap = num(getattr(fi, "market_cap", None))
+        ccy, k = major(getattr(fi, "currency", None) or "USD")
+    except Exception:  # noqa: BLE001
+        return None
+    r = rates.get(ccy or "USD")
+    return cap * k * r if (cap and r) else None
+
+
 # ---------------------------------------------------------------- ročné výkazy (záloha, keď SEC nie je dostupné)
 # pole -> (výkaz, [kľúče Yahoo v poradí priority])
 STMT_MAP = {
@@ -194,6 +232,15 @@ def statements_to_annual(inc, bal, cf) -> dict[int, dict]:
                 row = out.setdefault(y, {"_end": pd.Timestamp(col).strftime("%Y-%m-%d")})
                 if field not in row:
                     row[field] = abs(v) if field == "capex" else v
+    # európske firmy často nemajú v Yahoo priemerný počet akcií ani EPS -> počet akcií zo súvahy (koniec roka)
+    if isinstance(bal, pd.DataFrame):
+        for key in ("OrdinarySharesNumber", "ShareIssued"):
+            if key not in bal.index:
+                continue
+            for col, val in bal.loc[key].items():
+                y, v = fiscal_to_calendar(col), num(val)
+                if v and y in out and not out[y].get("shares"):
+                    out[y]["shares"] = v
     if isinstance(inc, pd.DataFrame) and "ReconciledDepreciation" in inc.index:
         for col, val in inc.loc["ReconciledDepreciation"].items():
             y, v = fiscal_to_calendar(col), num(val)
@@ -240,8 +287,10 @@ def fix_splits(annual: dict[int, dict], splits: list[tuple[str, float]]) -> dict
 def fetch_statements(ticker: str, pause: float, max_age_days: float) -> dict[int, dict]:
     path = CACHE / "yahoo_fin" / f"{ticker}.json"
     cached = read_json(path)
-    if cached is not None and is_fresh(path, max_age_days):
+    if cached is not None and (OFFLINE or is_fresh(path, max_age_days)):
         return {int(k): v for k, v in cached.items()}
+    if OFFLINE:
+        return {}
     yf = _yf()
     tk = yf.Ticker(ticker)
 
@@ -256,9 +305,12 @@ def fetch_statements(ticker: str, pause: float, max_age_days: float) -> dict[int
     bal = safe("súvaha", lambda: tk.get_balance_sheet(pretty=False))
     cf = safe("cash flow", lambda: tk.get_cash_flow(pretty=False))
     annual = statements_to_annual(inc, bal, cf)
-    if annual:
+    has_income = any(r.get("net_income") is not None for r in annual.values())
+    if annual and has_income:
         write_json(path, annual)
-    elif cached is not None:
+    elif cached is not None:          # neúplná odpoveď (napr. pribrzdenie Yahoo) -> radšej staršie úplné dáta
         annual = {int(k): v for k, v in cached.items()}
+    elif annual:
+        log(f"  {ticker}: výsledovka chýba, ukladám len dočasne")
     time.sleep(pause)
     return annual

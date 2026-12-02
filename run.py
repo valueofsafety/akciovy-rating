@@ -14,6 +14,9 @@ import tomllib
 import webbrowser
 from datetime import date, datetime
 
+import pandas as pd
+
+from vl import fx as fxm
 from vl import metrics, report
 from vl.util import ROOT, log
 
@@ -37,6 +40,8 @@ def main() -> None:
     t0 = time.time()
 
     source: dict[str, str | None] = {}
+    # časový limit na sťahovanie (minúty); po ňom sa použije len cache a zvyšok sa doplní v ďalšom behu
+    budget = float(os.environ.get("FETCH_BUDGET_MIN") or 0) * 60
     if args.demo:
         from vl import demo
         uni, annual, cons, frames = demo.generate(today=today)
@@ -47,11 +52,15 @@ def main() -> None:
         if args.limit:
             uni = [u for u in uni if u["moje"]] + [u for u in uni if not u["moje"]][:args.limit]
         tickers = [u["ticker"] for u in uni]
-        log(f"Firiem na spracovanie: {len(tickers)}")
-        frames = yahoo.download_prices(tickers + ["SPY"], cfg["data"]["history_years"])
+        log(f"Firiem na spracovanie: {len(tickers)} " + str({s: sum(u['segment'] == s for u in uni)
+                                                             for s in ("large", "small", "europe", "extra")}))
+        frames = yahoo.download_prices(tickers + ["SPY"] + fxm.tickers(), cfg["data"]["history_years"])
         annual, cons = {}, {}
         pause = cfg["data"]["yahoo_pause_sec"]
         for i, t in enumerate(tickers, 1):
+            if budget and not yahoo.OFFLINE and time.time() - t0 > budget:
+                yahoo.OFFLINE = True
+                log(f"Časový limit {budget / 60:.0f} min vyčerpaný: zvyšné firmy len z cache, doplnia sa v ďalšom behu")
             log(f"[{i}/{len(tickers)}] {t}")
             spl = yahoo.splits_from_frame(frames.get("Stock Splits"), t)
             s = sc.annual(t, spl)
@@ -63,25 +72,51 @@ def main() -> None:
             annual[t], source[t] = ann, src
             cons[t] = yahoo.fetch_consensus(t, pause, cfg["data"]["consensus_refresh_days"])
 
-    close, adj, divs = frames["Close"], frames["Adj Close"], frames["Dividends"]
+    # kópie, aby sa úpravy (pence -> libry, prepočet na USD) nedostali do cache cien
+    close, adj, divs = frames["Close"].copy(), frames["Adj Close"].copy(), frames["Dividends"].copy()
     if "SPY" not in adj.columns:
         sys.exit("Chýbajú ceny SPY (S&P 500) – skús beh znova o pár minút.")
     spy = adj["SPY"]
+    fx = fxm.FX(close)
+    usd_cols: dict[str, pd.Series] = {}
 
     log("Počítam metriky…")
-    mets = []
+    mets, skipped = [], []
     for u in uni:
         t = u["ticker"]
         if t not in close.columns or close[t].dropna().empty:
             log(f"  {t}: chýbajú ceny, preskakujem")
             continue
-        mets.append(metrics.ticker_metrics(t, annual.get(t), cons.get(t, {}), close[t], adj[t],
-                                           divs[t] if t in divs.columns else None, spy, today))
+        c_t = cons.get(t, {})
+        if not args.demo and not (c_t or {}).get("info"):
+            skipped.append(t)        # bez údajov z Yahoo (napr. po vyčerpaní časového limitu)
+            continue
+        c_t, ann_t, meta = fxm.normalize(c_t, annual.get(t), fx)
+        if not fx.known(meta["ccy"]):
+            log(f"  {t}: neznámy kurz meny {meta['ccy']}, preskakujem")
+            continue
+        if meta["minor"] != 1.0:     # Londýn: ceny a dividendy v pencách -> v librách
+            for f in (close, adj, divs):
+                if t in f.columns:
+                    f[t] = f[t] * meta["minor"]
+        if not meta["ok"]:
+            log(f"  {t}: chýba kurz {meta['fin_ccy']}→{meta['ccy']}, ocenenie sa vynechá")
+        usd = fx.usd_series(meta["ccy"], adj.index)
+        usd_cols[t] = adj[t] * usd
+        mets.append(metrics.ticker_metrics(t, ann_t, c_t, close[t], adj[t],
+                                           divs[t] if t in divs.columns else None, spy, today, usd_cols[t]))
         mets[-1]["fin_source"] = source.get(t, "DEMO" if args.demo else None)
+        mets[-1]["ccy"] = meta["ccy"]
+        mets[-1]["country"] = u.get("country") or c_t.get("info", {}).get("country")
+    if skipped:
+        log(f"Bez dát z Yahoo (doplnia sa v ďalšom behu): {len(skipped)} firiem")
     if len(mets) < 10:
         sys.exit("Príliš málo firiem s dátami na relatívne ranky (potrebných aspoň 10).")
+    usd_cols["SPY"] = spy
+    adj_usd = pd.DataFrame(usd_cols, index=adj.index)
+    frames = {**frames, "Close": close, "Adj Close": adj, "Dividends": divs, "Adj USD": adj_usd}
 
-    df = metrics.rank_all(mets, uni, adj)
+    df = metrics.rank_all(mets, uni, adj_usd)
     pe_year = metrics.relative_pe_by_year(mets)
     if args.demo:
         prev, hist = None, {}

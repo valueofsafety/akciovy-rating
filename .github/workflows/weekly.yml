@@ -26,7 +26,7 @@ concurrency:
 jobs:
   rating:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
 
@@ -40,7 +40,7 @@ jobs:
 
       # Stiahnuté dáta a história rankov sa držia v cache GitHub Actions medzi behmi
       - name: Obnoviť dáta a históriu z minulého behu
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             cache
@@ -52,9 +52,20 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # nepovinné – inak sa použije config.toml
           YAHOO_PAUSE: "1.5"
+          FETCH_BUDGET_MIN: "230"   # po 230 min už len cache; zvyšok sa dostiahne v ďalšom behu
         run: |
           set -o pipefail
           python -u run.py --no-open 2>&1 | tee run.log
+
+      # Uloží cache aj vtedy, keď výpočet zlyhá – stiahnuté dáta sa nestratia
+      - name: Uložiť dáta a históriu pre ďalší beh
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            cache
+            history
+          key: data-${{ github.run_id }}
 
       - name: Uložiť výpis behu do vetvy "log"
         if: always()
@@ -77,6 +88,7 @@ jobs:
         run: |
           mkdir -p /tmp/pub
           cp output/report.html output/ranking.csv /tmp/pub/
+          python tools/rating_json.py output/report.html /tmp/pub/rating.json
           cd /tmp/pub
           git init -q -b report
           git config user.name "github-actions[bot]"
@@ -90,6 +102,7 @@ jobs:
           mkdir -p site
           cp output/report.html site/index.html
           cp output/ranking.csv site/ranking.csv
+          cp /tmp/pub/rating.json site/rating.json
 
       - uses: actions/configure-pages@v5
 

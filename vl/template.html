@@ -101,13 +101,14 @@ svg text{fill:var(--muted);font-size:10px;font-family:var(--font)}
   <p><b>Konsenzus</b> – priemerné odporúčanie analytikov z Yahoo (1 = Strong Buy, 3 = Hold, 5 = Sell), cieľ = priemerná cieľová cena analytikov na 12 mesiacov.</p>
   <p><b>Výnos 3–5 r.</b> – ročný celkový výnos, ak firma dosiahne projektovaný EPS a obchoduje sa v pásme svojho historického P/E (25.–75. percentil za 10 rokov), vrátane dividendy.</p>
   <p><b>Kandidáti</b> – Value Line odporúča kombinovať Načasovanie 1–2 s Bezpečnosťou 1–3.</p>
+  <p><b>Európa</b> – 200 najväčších firiem zo STOXX Europe 600. Ceny a ocenenie v mene kotácie (londýnske akcie v librách, nie v pencách), výnosy a relatívna sila prepočítané na USD, aby sa dali porovnať s americkými akciami. Kapitalizácia všetkých firiem je v USD.</p>
   <p class="note">Kvantitatívny model z verejných dát (SEC EDGAR, Yahoo Finance). Nie je to investičné odporúčanie.</p>
 </details>
 
 <div class="controls">
   <input type="search" id="q" placeholder="Hľadaj ticker alebo firmu…">
   <div class="seg" id="seg">
-    <button data-v="all" class="on">Všetky</button><button data-v="large">Large</button><button data-v="small">Small</button><button data-v="moje">Moje</button>
+    <button data-v="all" class="on">Všetky</button><button data-v="large">USA veľké</button><button data-v="small">USA malé</button><button data-v="europe">Európa</button><button data-v="moje">Moje</button>
   </div>
   <select id="sector"><option value="">Všetky sektory</option></select>
   <select id="maxT"><option value="5">Načasovanie: všetky</option><option value="1">Načasovanie 1</option><option value="2">Načasovanie 1–2</option><option value="3">Načasovanie 1–3</option></select>
@@ -157,6 +158,8 @@ function recLabel(m) {
   if (m <= 1.5) return "Strong Buy"; if (m <= 2.5) return "Buy"; if (m <= 3.5) return "Hold";
   if (m <= 4.5) return "Underperf."; return "Sell";
 }
+function cur(r) { return r && r.ccy && r.ccy !== "USD" ? r.ccy : "$"; }
+function ccyTag(r) { return r && r.ccy && r.ccy !== "USD" ? ` <small>${esc(r.ccy)}</small>` : ""; }
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
 /* ---------- tabuľka ---------- */
@@ -164,7 +167,7 @@ const COLS = [
   { k: "t", h: "Ticker", l: 1, tk: 1, f: (r) => `<span class="star" data-star="${esc(r.t)}" title="Označiť ako moju akciu (uloží sa len v tomto prehliadači)">${isMine(r) ? "★" : "☆"}</span> <b>${esc(r.t)}</b>` },
   { k: "name", h: "Firma", l: 1, hm: 1, f: (r) => `<span class="name" title="${esc(r.name)}">${esc(r.name)}</span>` },
   { k: "sector", h: "Sektor", l: 1, hm: 1, f: (r) => esc(r.sector || "–") },
-  { k: "price", h: "Cena $", f: (r) => fmt(r.price) },
+  { k: "price", h: "Cena", f: (r) => fmt(r.price) + ccyTag(r) },
   { k: "T", h: "Načas.", f: (r) => rk(r.T, r.dT), title: "Načasovanie 6–12 mes." },
   { k: "S", h: "Bezp.", f: (r) => rk(r.S, r.dS), title: "Bezpečnosť" },
   { k: "Tech", h: "Tech.", f: (r) => rk(r.Tech), title: "Technický rank" },
@@ -177,7 +180,7 @@ const COLS = [
   { k: "up", h: "Cieľ analyt.", f: (r) => `<span class="${cls(r.up)}">${pct(r.up, 0, true)}</span>` },
   { k: "rlo", h: "Výnos 3–5 r.", f: (r) => r.rlo == null ? "–" : `${pct(r.rlo, 0)} – ${pct(r.rhi, 0)}`, sortv: (r) => r.rlo == null ? null : (r.rlo + r.rhi) / 2, title: "Ročný celkový výnos (nízky – vysoký scenár)" },
   { k: "ind_rank", h: "Odvetvie", f: (r) => r.ind_rank == null ? "–" : `${r.ind_rank}/${r.ind_n}`, title: "Poradie odvetvia podľa priemerného Načasovania" },
-  { k: "mcap", h: "Kapitalizácia", hm: 1, f: (r) => money(r.mcap) },
+  { k: "mcap", h: "Kapitalizácia $", hm: 1, f: (r) => money(r.mcap), title: "Prepočítané na USD" },
 ];
 const FSORD = { "A++": 0, "A+": 1, "A": 2, "B++": 3, "B+": 4, "B": 5, "C++": 6, "C+": 7, "C": 8 };
 const ASC_DEFAULT = new Set(["t", "name", "sector", "T", "S", "Tech", "FS", "rec", "pe", "pe_hist", "ind_rank", "beta"]);
@@ -212,6 +215,7 @@ function render() {
     if (state.seg === "moje" && !isMine(r)) return false;
     if (state.seg === "large" && r.seg !== "large") return false;
     if (state.seg === "small" && r.seg !== "small") return false;
+    if (state.seg === "europe" && r.seg !== "europe") return false;
     if (state.sector && r.sector !== state.sector) return false;
     const maxT = state.cand ? 2 : state.maxT, maxS = state.cand ? 3 : state.maxS;
     if (maxT < 5 && (r.T == null || r.T > maxT)) return false;
@@ -292,7 +296,7 @@ function openDetail(t) {
 
   let arr = `<table class="arr"><thead><tr><th class="l"></th>${years.map((y) => `<th>${y}</th>`).join("")}${estCols.map((e) => `<th>${e[0]}</th>`).join("")}</tr></thead><tbody>`;
   for (const [k, lab, dd] of ARR_ROWS) {
-    arr += `<tr><td class="l">${lab}</td>${years.map((y) => `<td>${cell(d.years[y][k], dd)}</td>`).join("")}`;
+    arr += `<tr><td class="l">${lab.replace("$", esc(cur(r)))}</td>${years.map((y) => `<td>${cell(d.years[y][k], dd)}</td>`).join("")}`;
     arr += estCols.map((e) => `<td class="est">${e[1][k] != null ? cell(e[1][k], dd) : ""}</td>`).join("") + "</tr>";
   }
   arr += "</tbody></table>";
@@ -340,10 +344,10 @@ function openDetail(t) {
     <div class="row"><span>Ziskové roky (10 r.)</span><span>${pct(cp.pos_years, 0)}</span></div>`;
 
   const projBox = p.eps != null ? `
-    <div class="row"><span>Cena nízka – vysoká</span><span>${fmt(p.price_low, 0)} – ${fmt(p.price_high, 0)} $</span></div>
+    <div class="row"><span>Cena nízka – vysoká</span><span>${fmt(p.price_low, 0)} – ${fmt(p.price_high, 0)} ${esc(cur(r))}</span></div>
     <div class="row"><span>Zmena ceny</span><span>${pct(p.gain_low, 0, true)} – ${pct(p.gain_high, 0, true)}</span></div>
     <div class="row"><span><b>Ročný celkový výnos</b></span><span><b>${pct(p.ret_low, 0)} – ${pct(p.ret_high, 0)}</b></span></div>
-    <div class="note">Predpoklad: EPS ${fmt(p.eps)} $ (rast ${pct(p.growth, 1)} ročne), P/E ${fmt(p.pe_low, 1)}–${fmt(p.pe_high, 1)} (historické pásmo).</div>` :
+    <div class="note">Predpoklad: EPS ${fmt(p.eps)} ${esc(cur(r))} (rast ${pct(p.growth, 1)} ročne), P/E ${fmt(p.pe_low, 1)}–${fmt(p.pe_high, 1)} (historické pásmo).</div>` :
     '<p class="note">Projekcia nie je možná (chýba kladný EPS, odhad rastu alebo história P/E).</p>';
 
   const srcTxt = r.src ? ` (zdroj výkazov: ${esc(r.src)})` : "";
@@ -353,11 +357,12 @@ function openDetail(t) {
     <button class="close" onclick="closeDetail()" aria-label="Zavrieť">×</button>
     <div class="top">
       <h2>${esc(r.name)} <span class="sub">${esc(r.t)}</span></h2>
-      <span class="kv"><b>Cena</b>${fmt(r.price)} $</span>
+      <span class="kv"><b>Cena</b>${fmt(r.price)} ${esc(cur(r))}</span>
       <span class="kv"><b>P/E</b>${fmt(r.pe, 1)}</span>
       <span class="kv"><b>Rel. P/E</b>${fmt(r.rel_pe, 2)}</span>
       <span class="kv"><b>Div. výnos</b>${pct(r.dy, 1)}</span>
-      <span class="kv"><b>Kapitalizácia</b>${money(r.mcap)}</span>
+      <span class="kv"><b>Kapitalizácia</b>${money(r.mcap)} $</span>
+      ${r.country ? `<span class="kv"><b>Krajina</b>${esc(r.country)}</span>` : ""}
       <span class="kv"><b>Odvetvie</b>${esc(r.ind || "–")} (${r.ind_rank ?? "–"}/${r.ind_n ?? "–"})</span>
     </div>
     ${warn}
@@ -374,8 +379,8 @@ function openDetail(t) {
         <div class="box"><h3>Konsenzus analytikov</h3>
           <div class="row"><span>Odporúčanie</span><span>${fmt(c.rec_mean, 1)} · ${recLabel(c.rec_mean)}</span></div>
           <div class="row"><span>Počet analytikov</span><span>${fmt(c.n, 0)}</span></div>
-          <div class="row"><span>Cieľ (priemer)</span><span>${fmt(c.target_mean)} $ <span class="${cls(c.upside)}">(${pct(c.upside, 0, true)})</span></span></div>
-          <div class="row"><span>Cieľ nízky – vysoký</span><span>${fmt(c.target_low, 0)} – ${fmt(c.target_high, 0)} $</span></div>
+          <div class="row"><span>Cieľ (priemer)</span><span>${fmt(c.target_mean)} ${esc(cur(r))} <span class="${cls(c.upside)}">(${pct(c.upside, 0, true)})</span></span></div>
+          <div class="row"><span>Cieľ nízky – vysoký</span><span>${fmt(c.target_low, 0)} – ${fmt(c.target_high, 0)} ${esc(cur(r))}</span></div>
           <div class="row"><span>EPS odhad ${yNow} / ${yNow + 1}</span><span>${fmt(c.est_0y)} / ${fmt(c.est_1y)}</span></div>
           <div class="row"><span>Dlhodobý rast (konsenzus)</span><span>${pct(c.ltg)}</span></div>
         </div>
@@ -387,7 +392,7 @@ function openDetail(t) {
       <div>
         <div class="box">${chart(d.chart)}</div>
         <div class="box"><h3>Štatistická tabuľka</h3><div class="scroll">${arr}</div>
-          <div class="note">Kalendárne roky (fiškálny rok priradený k najbližšiemu). Per-share hodnoty upravené o splity. E = konsenzus, P = projekcia.</div></div>
+          <div class="note">Kalendárne roky (fiškálny rok priradený k najbližšiemu). Per-share hodnoty upravené o splity. E = konsenzus, P = projekcia.${r.ccy && r.ccy !== "USD" ? ` Hodnoty v ${esc(r.ccy)}; ak firma vykazuje v inej mene, prepočítané priemerným kurzom roka.` : ""}</div></div>
         <div class="box"><h3>Rast</h3><div class="scroll">${growth}</div></div>
         <div class="box"><h3>Posledné kvartály</h3><div class="scroll">${quarters}</div></div>
         <div class="box"><h3>Prekvapenia vo výsledkoch</h3><div class="scroll">${surprises}</div></div>

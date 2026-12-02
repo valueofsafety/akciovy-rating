@@ -95,11 +95,14 @@ def _div(a, b):
 
 # ------------------------------------------------------------------ jedna akcia
 def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.Series,
-                   divs: pd.Series, spy_adj: pd.Series, today: date) -> dict:
+                   divs: pd.Series, spy_adj: pd.Series, today: date, adj_usd: pd.Series | None = None) -> dict:
+    """close/adj/divs sú v mene kotácie; adj_usd je tá istá cena prepočítaná na USD
+    (pre momentum, betu a relatívnu silu, aby sa dali porovnať americké a európske akcie)."""
     annual = {int(k): v for k, v in (annual or {}).items()}
     info = cons.get("info", {}) if cons else {}
     close = close.dropna() if close is not None else pd.Series(dtype=float)
     adj = adj.dropna() if adj is not None else pd.Series(dtype=float)
+    ret = adj_usd.dropna() if adj_usd is not None else adj
 
     avg_price = close.groupby(close.index.year).mean().to_dict() if len(close) else {}
     dps_year = (divs.fillna(0).groupby(divs.index.year).sum().to_dict()
@@ -165,8 +168,8 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
         growth_hist[key] = {"10y": cagr(s, 10, 3, last_year), "5y": cagr(s, 5, 2, last_year)}
 
     # ---- momentum a kvartály
-    mom_12_1 = float(adj.iloc[-5] / adj.iloc[-53] - 1) if len(adj) >= 53 else None
-    mom_6 = float(adj.iloc[-1] / adj.iloc[-27] - 1) if len(adj) >= 27 else None
+    mom_12_1 = float(ret.iloc[-5] / ret.iloc[-53] - 1) if len(ret) >= 53 else None
+    mom_6 = float(ret.iloc[-1] / ret.iloc[-27] - 1) if len(ret) >= 27 else None
 
     q = cons.get("quarters", []) if cons else []
     q_yoy = None
@@ -202,11 +205,14 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
     # ---- riziko a technika
     vol = beta = None
     tech = {}
-    if len(adj) >= 60 and spy_adj is not None:
-        both = pd.concat([adj, spy_adj], axis=1, join="inner").dropna().iloc[-261:]
+    if len(adj) >= 60:                      # stabilita ceny v domácej mene (bez vplyvu kurzu)
+        rl = adj.iloc[-261:].pct_change().dropna()
+        if len(rl) >= 52:
+            vol = float(rl.std() * np.sqrt(52))
+    if len(ret) >= 60 and spy_adj is not None:
+        both = pd.concat([ret, spy_adj], axis=1, join="inner").dropna().iloc[-261:]
         r = both.pct_change().dropna()
         if len(r) >= 52:
-            vol = float(r.iloc[:, 0].std() * np.sqrt(52))
             var = r.iloc[:, 1].var()
             if var > 0:
                 b = r.iloc[:, 0].cov(r.iloc[:, 1]) / var
@@ -324,7 +330,7 @@ def rank_all(metrics: list[dict], universe: list[dict], adj: pd.DataFrame) -> pd
     df = pd.DataFrame([{k: v for k, v in m.items() if not isinstance(v, (dict, list))} for m in metrics])
     df = df.set_index("ticker")
     for c in df.columns:
-        if c not in ("name", "sector", "industry"):
+        if c not in ("name", "sector", "industry", "ccy", "country", "fin_source"):
             df[c] = pd.to_numeric(df[c], errors="coerce")
     df["segment"] = [seg.get(t, {}).get("segment", "extra") for t in df.index]
     df["moje"] = [bool(seg.get(t, {}).get("moje")) for t in df.index]
