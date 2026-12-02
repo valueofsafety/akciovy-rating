@@ -51,6 +51,14 @@ Užitočné prepínače (v príkazovom riadku, napr. `run_windows.bat --limit 30
 
 **Odporúčanie:** spúšťaj raz týždenne, napr. v sobotu. Na Windows to vieš zautomatizovať cez *Plánovač úloh* → *Vytvoriť základnú úlohu* → týždenne → akcia *Spustiť program* → `run_windows.bat`, a do argumentov daj `--no-open`.
 
+## 3a. Prepojenie s portfolio trackerom
+
+`tools/rating_json.py` vytiahne z `report.html` súhrn rankov (bez detailov) do `rating.json` (~150 kB). Naplánovaná úloha v Claude ho po každom behu (streda, sobota) nahrá k stránke „Moje portfólio“, kde sekcia **Rating** ukazuje ranky tvojich pozícií a kandidátov, ktoré ešte nemáš.
+
+```
+python tools/rating_json.py output/report.html rating.json
+```
+
 ---
 
 ## 4. Metodika
