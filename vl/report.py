@@ -82,6 +82,8 @@ def build(df: pd.DataFrame, metrics: list[dict], frames: dict, pe_year_med: dict
             "years": int(r["data_years"]) if num(r["data_years"]) is not None else 0,
             "src": m.get("fin_source"),
             "ccy": m.get("ccy") or "USD", "country": m.get("country"),
+            **{k: _f((m.get("dcf") or {}).get(src)) for k, src in (("fcf", "fcf"), ("fcf3", "fcf3"), ("nd", "nd"), ("g", "g"))},
+            "fcf_y": (m.get("dcf") or {}).get("fcf_year"),
             **(m.get("events") or {}),
         })
         eps_by = {int(y): v["eps"] for y, v in m["years"].items() if v.get("eps") is not None}

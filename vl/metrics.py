@@ -284,6 +284,24 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
                 proj[f"gain_{k}"] = tgt / price - 1
                 proj[f"ret_{k}"] = (tgt / price) ** (1 / 4) - 1 + (div_yield or 0)
 
+    # ---- podklady pre DCF (na akciu, v mene kotácie)
+    fcf_by = {}
+    for y, r in annual.items():
+        o, cx, sh = num(r.get("ocf")), num(r.get("capex")), num(r.get("shares"))
+        if o is not None and sh:
+            fcf_by[y] = (o - (cx or 0)) / sh
+    fy = sorted(fcf_by)
+    fcf_ps = fcf_by[fy[-1]] if fy else None
+    fcf3_ps = float(np.mean([fcf_by[y] for y in fy[-3:]])) if len(fy) >= 3 else None
+    nd_ps = None
+    for y in sorted(annual, reverse=True):
+        r = annual[y]
+        sh = num(r.get("shares"))
+        if sh and (num(r.get("ltd")) is not None or num(r.get("cash")) is not None):
+            nd_ps = ((num(r.get("ltd")) or 0) - (num(r.get("cash")) or 0)) / sh
+            break
+    dcf = {"fcf": fcf_ps, "fcf3": fcf3_ps, "nd": nd_ps, "g": g, "fcf_year": fy[-1] if fy else None}
+
     return {
         "ticker": t,
         "name": info.get("longName") or info.get("shortName") or t,
@@ -307,6 +325,7 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
             "trend": trend, "surprises": surprises,
         },
         "proj": proj,
+        "dcf": dcf,
         "growth_hist": growth_hist,
         "years": {y: years[y] for y in show_years},
         "quarters": q[:8],

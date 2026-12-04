@@ -78,6 +78,9 @@ def fake_companyfacts(cik):
         "LongTermDebt": {"units": {"USD": [f(2e8, f"CY{y}Q4I", f"{y + 1}-02-15") for y in yrs]}},
         "OperatingIncomeLoss": {"units": {"USD": [f(1.5e8, f"CY{y}", f"{y + 1}-02-15") for y in yrs]}},
         "InterestExpense": {"units": {"USD": [f(1e7, f"CY{y}", f"{y + 1}-02-15") for y in yrs]}},
+        "NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": [f(1.6e8, f"CY{y}", f"{y + 1}-02-15") for y in yrs]}},
+        "PaymentsToAcquirePropertyPlantAndEquipment": {"units": {"USD": [f(4e7, f"CY{y}", f"{y + 1}-02-15") for y in yrs]}},
+        "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [f(5e7, f"CY{y}Q4I", f"{y + 1}-02-15") for y in yrs]}},
     }}}
 
 
@@ -155,6 +158,9 @@ def test_full_pipeline(tmp_path, monkeypatch):
     m = mets[0]
     assert m["q_yoy"] is not None and m["rev90"] is not None and m["surprise"] is not None
     assert m["proj"] and m["proj"]["price_low"] < m["proj"]["price_high"]
+    assert {"fcf", "fcf3", "nd", "g"} <= set(m["dcf"])
+    assert np.isclose(m["dcf"]["fcf"], 1.2) and np.isclose(m["dcf"]["fcf3"], 1.2)   # (160 − 40) mil. / 100 mil. akcií
+    assert np.isclose(m["dcf"]["nd"], 1.5) and m["dcf"]["g"] is not None             # (200 − 50) mil. / 100 mil.
     df = metrics.rank_all(mets, uni, adj)
     assert df["timeliness"].notna().all() and df["safety"].notna().all()
     metrics.save_history(df, today)
@@ -164,4 +170,5 @@ def test_full_pipeline(tmp_path, monkeypatch):
     payload = html.split('type="application/json">')[1].split("</script>")[0]
     data = json.loads(payload)
     assert len(data["rows"]) == len(tick)
+    assert all("fcf" in r and "nd" in r and "g" in r for r in data["rows"])
     assert (tmp_path / "out" / "ranking.csv").exists()
