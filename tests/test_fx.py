@@ -73,3 +73,14 @@ def test_returns_in_usd_volatility_local():
     m = metrics.ticker_metrics("X.DE", {}, {"info": {}}, local, local, None, spy, idx[-1].date(), usd)
     assert m["mom_12_1"] > 0                                  # výnos v USD
     assert m["vol"] == 0.0                                    # domáca cena sa nehýbe
+
+
+def test_events_dates():
+    from datetime import date
+    from vl import yahoo
+    info = {"earningsTimestamp": 1793232000, "earningsTimestampStart": 1801008000, "isEarningsDateEstimate": True,
+            "exDividendDate": 1764547200, "dividendDate": 1765411200, "lastDividendValue": 0.26, "currency": "USD"}
+    e = yahoo.events(info, date(2026, 12, 4))
+    assert e["earn_last"] == "2026-10-29" and e["earn"] == "2027-01-27" and e["earn_est"]
+    assert e["exdiv"] == "2025-12-01" and e["divpay"] == "2025-12-11" and e["divlast"] == 0.26
+    assert "divlast" not in yahoo.events({"lastDividendValue": 79.5, "currency": "GBp"}, date(2026, 12, 4))

@@ -108,6 +108,8 @@ def main() -> None:
         mets[-1]["fin_source"] = source.get(t, "DEMO" if args.demo else None)
         mets[-1]["ccy"] = meta["ccy"]
         mets[-1]["country"] = u.get("country") or c_t.get("info", {}).get("country")
+        if not args.demo:
+            mets[-1]["events"] = yahoo.events((cons.get(t) or {}).get("info") or {}, today)
     if skipped:
         log(f"Bez dát z Yahoo (doplnia sa v ďalšom behu): {len(skipped)} firiem")
     if len(mets) < 10:

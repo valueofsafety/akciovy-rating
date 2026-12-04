@@ -15,7 +15,8 @@ from pathlib import Path
 
 KEEP = ["t", "name", "sector", "ind", "seg", "price", "T", "S", "Tech", "dT", "dS", "FS",
         "beta", "pe", "dy", "rec", "rec_key", "n", "up", "rlo", "rhi", "ps", "ep", "gp",
-        "mom", "ind_rank", "ind_n", "years", "src", "ccy", "country"]
+        "mom", "ind_rank", "ind_n", "years", "src", "ccy", "country",
+        "earn", "earn_est", "earn_last", "exdiv", "divpay", "divlast"]
 URL = "https://valueofsafety.github.io/akciovy-rating/"
 
 

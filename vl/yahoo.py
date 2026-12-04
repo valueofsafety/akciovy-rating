@@ -15,6 +15,9 @@ INFO_KEYS = [
     "targetMedianPrice", "targetHighPrice", "targetLowPrice", "beta",
     "fiftyTwoWeekHigh", "fiftyTwoWeekLow", "currency", "financialCurrency", "quoteType",
     "trailingPE", "country", "exchange",
+    # kalendár: výsledky a dividendy (unix čas v sekundách)
+    "earningsTimestamp", "earningsTimestampStart", "earningsTimestampEnd", "earningsCallTimestampStart",
+    "isEarningsDateEstimate", "exDividendDate", "dividendDate", "lastDividendValue", "lastDividendDate",
 ]
 
 # Po vyčerpaní časového limitu behu (FETCH_BUDGET_MIN) sa už nesťahuje nič nové,
@@ -89,7 +92,9 @@ def fetch_consensus(ticker: str, pause: float, max_age_days: float) -> dict:
     """Konsenzus, odhady EPS, revízie, prekvapenia a posledné kvartály – s cache."""
     path = CACHE / "yahoo" / f"{ticker}.json"
     cached = read_json(path)
-    if cached is not None and (OFFLINE or is_fresh(path, max_age_days)):
+    # staršia cache bez dátumov do kalendára sa raz stiahne znova
+    complete = cached is not None and (cached.get("v_events") or not cached.get("info"))
+    if cached is not None and (OFFLINE or (complete and is_fresh(path, max_age_days))):
         return cached
     if OFFLINE:
         return {}
@@ -106,6 +111,7 @@ def fetch_consensus(ticker: str, pause: float, max_age_days: float) -> dict:
 
     info = safe("info", lambda: tk.info) or {}
     out["info"] = {k: info.get(k) for k in INFO_KEYS if info.get(k) is not None}
+    out["v_events"] = 1
     out["estimates"] = _df_to_periods(safe("odhady", lambda: tk.earnings_estimate))
     out["eps_trend"] = _df_to_periods(safe("revízie", lambda: tk.eps_trend))
     out["growth"] = _df_to_periods(safe("rast", lambda: tk.growth_estimates))
@@ -314,3 +320,31 @@ def fetch_statements(ticker: str, pause: float, max_age_days: float) -> dict[int
         log(f"  {ticker}: výsledovka chýba, ukladám len dočasne")
     time.sleep(pause)
     return annual
+
+
+def events(info: dict, today) -> dict:
+    """Najbližšie a posledné výsledky, ex-dividend a výplata dividendy z polí Yahoo (dátumy ISO)."""
+    from datetime import datetime, timezone
+
+    def day(ts):
+        v = num(ts)
+        return datetime.fromtimestamp(v, tz=timezone.utc).date() if v and v > 0 else None
+
+    out: dict = {}
+    earn = [day(info.get(k)) for k in ("earningsTimestamp", "earningsTimestampStart", "earningsCallTimestampStart")]
+    fut = sorted(x for x in earn if x and x >= today)
+    past = sorted(x for x in earn if x and x < today)
+    if fut:
+        out["earn"] = fut[0].isoformat()
+        if info.get("isEarningsDateEstimate"):
+            out["earn_est"] = True
+    if past:
+        out["earn_last"] = past[-1].isoformat()
+    for key, name in (("exDividendDate", "exdiv"), ("dividendDate", "divpay")):
+        d = day(info.get(key))
+        if d:
+            out[name] = d.isoformat()
+    last = num(info.get("lastDividendValue"))
+    if last and last > 0 and (info.get("currency") or "USD") not in ("GBp", "GBX", "ZAc", "ILA"):
+        out["divlast"] = last                 # v mene kotácie; pri pencách sa radšej neuvádza
+    return out
