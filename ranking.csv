@@ -1,0 +1,853 @@
+﻿ticker;name;segment;sector;price;mena;timeliness;safety;technical;fin_strength;beta;cur_pe;rel_pe;pe_rel_hist;div_yield;price_stability;earn_pred;growth_persist;ind_group;ind_rank;mom_12_1;konsenzus;ciel_upside;vynos_3_5r_low;vynos_3_5r_high
+SHEL.L;Shell plc;europe;Energy;37,575;GBP;1;1;3;A+;0,5602;8,7384;0,3856;0,8169;0,0309;85;40;35;Oil & Gas Integrated;4;0,3514;2,2105;0,1347;0,1999;0,2816
+PKN.WA;Orlen S.A.;europe;Energy;125,12;PLN;1;2;4;A;0,6426;5,9355;0,2619;0,4153;0,0639;55;35;45;Oil & Gas Integrated;4;0,3871;2,8182;0,2433;0,215;0,7522
+MU;Micron Technology, Inc.;large;Technology;727,08;USD;1;3;3;A++;1,6556;9,7818;0,4317;;0,0008;10;15;85;Semiconductors;20;1,912;1,3265;1,0626;;
+AMD;Advanced Micro Devices, Inc.;large;Technology;451,14;USD;1;3;3;A++;1,6298;96,3974;4,2541;;0,0;10;25;95;Semiconductors;20;1,0601;1,3333;0,4338;;
+STX;Seagate Technology Holdings plc;large;Technology;543,12;USD;1;3;3;A;1,5273;28,4803;1,2569;0,6015;0,0054;15;60;85;Computer Hardware;2;0,6633;1,5;0,8025;0,5087;0,6406
+WDC;Western Digital Corporation;large;Technology;315,64;USD;1;3;3;A+;1,6095;11,1024;0,49;;0,0013;10;20;55;Computer Hardware;2;0,5635;1,5;0,8106;;
+CVS;CVS Health Corporation;large;Healthcare;86,05;USD;1;3;3;B+;0,6681;9,9942;0,441;0,4195;0,0309;50;25;15;Healthcare Plans;6;0,1427;1,4643;0,2703;0,3189;0,6036
+MPC;Marathon Petroleum Corporation;large;Energy;376,21;USD;1;3;2;B+;0,7232;7,4541;0,329;0,822;0,0109;35;45;90;Oil & Gas Refining & Marketing;1;0,979;2,4444;0,1717;0,1322;0,3867
+SNDK;Sandisk Corporation;large;Technology;102,46;USD;1;3;4;A++;2,2149;6,5344;0,2884;;0,0;5;10;;Computer Hardware;2;2,655;1,48;1,3033;;
+MRNA;Moderna, Inc.;large;Healthcare;253,34;USD;1;3;1;A;1,123;;;;0,0;5;10;35;Biotechnology;41;8,1765;3,0;-0,3433;;
+EQIX;Equinix, Inc.;large;Real Estate;1014,52;USD;1;3;3;B+;0,8779;60,9321;2,689;0,7619;0,0203;70;50;55;REIT - Specialty;11;0,3864;1,4706;0,2172;-0,0108;0,0743
+VLO;Valero Energy Corporation;large;Energy;356,38;USD;1;3;2;A;0,7435;8,1051;0,3577;0,7329;0,0135;30;40;70;Oil & Gas Refining & Marketing;1;1,0189;2,6;0,1437;0,1096;0,4463
+PSX;Phillips 66;large;Energy;251,83;USD;1;3;2;B+;0,7475;8,0767;0,3564;0,8716;0,0204;40;30;45;Oil & Gas Refining & Marketing;1;0,8001;2,0;0,1417;0,094;0,3713
+TGT;Target Corporation;large;Consumer Defensive;176,84;USD;1;3;1;B++;0,8961;16,4349;0,7253;1,0059;0,026;40;60;50;Discount Stores;42;0,7656;;-0,0243;0,0469;0,1279
+FCX;Freeport-McMoRan Inc.;large;Basic Materials;54,06;USD;1;3;4;A+;1,3551;22,7143;1,0024;0,7882;0,0111;20;45;55;Sektor: Basic Materials;61;0,3268;1,7826;0,447;0,3511;0,4465
+LITE;Lumentum Holdings Inc.;large;Technology;577,87;USD;1;3;4;A++;1,5417;;;;0,0;10;10;65;Communication Equipment;8;0,6251;1,5769;0,7755;;
+KEYS;Keysight Technologies, Inc.;large;Technology;291,74;USD;1;3;3;A;1,2861;30,1073;1,3287;0,8654;0,0;35;40;90;Scientific & Technical Instruments;44;0,2928;1,5;0,3405;0,2647;0,3757
+P;Everpure, Inc.;large;Technology;112,41;USD;1;3;2;A+;1,4512;122,1848;5,3921;;0,0;10;45;80;Computer Hardware;2;0,3737;1,579;0,3408;;
+OKTA;Okta, Inc.;large;Technology;228,41;USD;1;3;1;A;1,3463;137,5964;6,0722;;0,0;10;45;65;Software - Infrastructure;19;0,964;1,6744;-0,0157;;
+TWLO;Twilio Inc.;large;Technology;188,73;USD;1;3;3;A;1,6377;22,9041;1,0108;;0,0;10;30;70;Software - Infrastructure;19;0,5867;1,6129;0,422;;
+BEN;Franklin Templeton Inc.;large;Financial Services;34,14;USD;1;3;3;B++;1,0942;17,3299;0,7648;0,861;0,0387;55;30;15;Asset Management;73;0,5127;2,6429;0,0859;0,3412;0,5104
+SJM;The J. M. Smucker Company;large;Consumer Defensive;136,16;USD;1;3;2;C+;0,4232;63,6262;2,8079;;0,0326;80;5;10;Packaged Foods;83;0,3442;2,1053;0,0562;;
+ALKS;Alkermes plc;small;Healthcare;53,15;USD;1;3;1;B++;0,6317;;;;0,0;35;20;10;Drug Manufacturers - Specialty & Generic;21;0,5549;;0,0893;-0,2612;-0,207
+FORM;FormFactor, Inc.;small;Technology;79,83;USD;1;3;4;A;1,4546;36,6193;1,616;0,7029;0,0;10;45;80;Semiconductor Equipment & Materials;5;0,412;1,5454;0,7249;0,234;0,3423
+INSW;International Seaways, Inc.;small;Energy;105,8;USD;1;3;2;B+;0,6372;5,0118;0,2212;1,0175;0,1192;30;45;50;Oil & Gas Midstream;15;1,2351;1,3333;0,2413;0,1093;0,1832
+RELY;Remitly Global, Inc.;small;Technology;24,17;USD;1;3;3;A;1,0717;14,6485;0,6464;;0,0;10;35;70;Software - Infrastructure;19;0,662;1,1818;0,3157;;
+BP.L;BP p.l.c.;europe;Energy;5,665;GBP;1;3;3;B++;0,5523;22,66;1,0;;0,045;60;5;25;Oil & Gas Integrated;4;0,2379;2,0526;0,2041;;
+BAS.DE;BASF SE;europe;Basic Materials;51,14;EUR;1;3;4;B+;0,8143;22,9327;1,012;;0,044;65;45;10;Chemicals;3;0,2395;2,5556;0,0505;;
+REP.MC;Repsol, S.A.;europe;Energy;28,77;EUR;1;3;3;B++;0,5979;5,0741;0,2239;0,767;0,0365;60;55;65;Oil & Gas Integrated;4;0,8588;2,3913;0,0816;0,1878;0,2737
+BE;Bloom Energy Corporation;large;Industrials;215,51;USD;1;4;3;B+;1,8774;130,6121;5,764;;0,0;5;25;40;Electrical Equipment & Parts;63;0,4536;2,1379;0,2934;;
+OXY;Occidental Petroleum Corporation;large;Energy;54,56;USD;1;4;3;B+;0,6279;12,4;0,5472;0,6286;0,0191;25;25;20;Oil & Gas E&P;38;0,3552;2,25;0,3074;0,2378;0,4474
+DOW;Dow Inc.;large;Basic Materials;29,44;USD;1;4;3;B;0,841;;;;0,0476;45;20;15;Chemicals;3;0,4141;2,6;0,1681;0,1167;0,2611
+CRL;Charles River Laboratories International, Inc.;large;Healthcare;363,49;USD;1;4;1;B;1,1193;395,0978;17,4359;;0,0;20;25;55;Diagnostics & Research;46;0,8313;1,6471;-0,0353;;
+SWK;Stanley Black & Decker, Inc.;large;Industrials;109,58;USD;1;4;2;C++;1,0728;19,638;0,8666;0,6981;0,0305;35;10;20;Sektor: Industrials;29;0,6336;2,6;0,0627;0,2638;0,4113
+HAS;Hasbro, Inc.;large;Consumer Cyclical;112,62;USD;1;4;2;B;0,8627;17,2466;0,7611;;0,0249;45;5;20;Leisure;10;0,4996;1,4286;0,1393;;
+BAX;Baxter International Inc.;large;Healthcare;26,57;USD;1;4;2;C++;0,8366;;;;0,0015;35;5;25;Medical Instruments & Supplies;32;0,393;;0,0256;;
+GKOS;Glaukos Corporation;small;Healthcare;266,37;USD;1;4;1;B;0,9962;;;;0,0;15;75;65;Medical Devices;34;1,0681;1,3846;-0,0687;;
+PAYC;Paycom Software, Inc.;small;Technology;256,66;USD;1;4;1;B+;1,1305;23,7868;1,0497;0,6504;0,0058;15;55;70;Software - Application;37;0,4422;;0,0559;0,2656;0,3799
+RAL;Ralliant Corporation;small;Technology;75,94;USD;1;4;2;B+;0,8931;;;;0,0026;15;15;;Electronic Components;26;0,3294;1,9091;0,0786;;
+ETSY;Etsy, Inc.;small;Consumer Cyclical;80,78;USD;1;4;3;B+;1,2875;21,314;0,9406;0,5348;0,0;10;10;65;Internet Retail;12;0,6885;2,4194;0,2191;0,2694;0,3808
+CON;Concentra Group Holdings Parent, Inc.;small;Healthcare;44,48;USD;1;4;1;C+;0,6396;26,6347;1,1754;;0,0057;65;85;25;Medical Care Facilities;9;1,1838;;0,0679;;
+TPC;Tutor Perini Corporation;small;Industrials;98,22;USD;1;4;2;B+;1,1705;37,346;1,6481;;0,0037;10;25;25;Engineering & Construction;57;0,33;;0,2014;;
+VIRT;Virtu Financial, Inc.;small;Financial Services;60,98;USD;1;4;2;C++;0,7585;8,9545;0,3952;0,91;0,0157;35;35;45;Capital Markets;35;0,5456;2,4286;0,1526;0,1699;0,2592
+LFST;LifeStance Health Group, Inc.;small;Healthcare;14,43;USD;1;4;1;B+;1,0754;80,1667;3,5378;;0,0;10;45;10;Medical Care Facilities;9;1,125;1,5454;0,1642;;
+PTGX;Protagonist Therapeutics, Inc.;small;Healthcare;146,22;USD;1;5;2;;0,8754;30,9133;1,3642;;0,0;5;5;85;Biotechnology;41;0,4728;1,2143;0,2471;;
+KMX;CarMax, Inc.;small;Consumer Cyclical;49,6;USD;1;5;3;C+;1,1066;23,619;1,0423;0,8875;0,0;20;50;15;Auto & Truck Dealerships;14;0,3261;2,7143;0,2241;0,3089;0,3957
+IRDM;Iridium Communications Inc.;small;Communication Services;45,72;USD;1;5;3;C+;0,8012;29,6883;1,3102;;0,0131;20;30;80;Telecom Services;64;1,534;2,6667;0,1228;;
+RXO;RXO, Inc.;small;Industrials;29,54;USD;1;5;2;C++;1,3514;;;;0,0;10;10;30;Trucking;7;0,9127;;0,0097;;
+MXL;MaxLinear, Inc.;small;Technology;46,4;USD;1;5;3;B;1,7321;;;;0,0;5;20;25;Semiconductors;20;1,6132;1,8182;0,9592;;
+PTEN;Patterson-UTI Energy, Inc.;small;Energy;11,11;USD;1;5;3;B;1,0568;;;;0,036;10;5;10;Sektor: Energy;27;0,6154;;0,3261;;
+PGR;The Progressive Corporation;large;Financial Services;229,16;USD;2;1;3;A+;0,622;11,5446;0,5095;0,6302;0,0607;80;75;95;Insurance - Property & Casualty;23;0,0884;;0,0209;0,0686;0,3111
+TRV;The Travelers Companies, Inc.;large;Financial Services;407,72;USD;2;1;2;A;0,609;10,721;0,4731;0,8871;0,0115;95;65;45;Insurance - Property & Casualty;23;0,4285;;-0,0763;-0,0007;0,0758
+CBOE;Cboe Global Markets, Inc.;large;Financial Services;371,25;USD;2;1;1;A+;0,498;26,4235;1,1661;1,0931;0,0085;75;50;90;Financial Data & Stock Exchanges;53;0,4079;2,7222;-0,0296;0,127;0,2527
+INVE-B.ST;Investor AB (publ);europe;Financial Services;418,05;SEK;2;1;3;;0,9251;5,9585;0,263;1,0219;0,0134;95;25;95;Asset Management;73;0,2784;3,0;-0,0049;-0,1938;-0,1346
+MSFT;Microsoft Corporation;large;Technology;450,0;USD;2;2;3;A++;1,0611;23,4864;1,0365;0,7053;0,0082;65;85;95;Software - Infrastructure;19;0,1052;1,3448;0,4137;0,2147;0,3153
+AMZN;Amazon.com, Inc.;large;Consumer Cyclical;254,52;USD;2;2;3;A++;1,2661;20,5756;0,908;0,6127;0,0;40;65;70;Internet Retail;12;0,1297;1,3226;0,2822;0,1601;0,2619
+XOM;ExxonMobil Holdings Corporation;large;Energy;162,3;USD;2;2;3;A++;0,5348;16,6975;0,7369;1,2516;0,0256;60;65;20;Oil & Gas Integrated;4;0,4518;2,4231;0,1385;0,1227;0,2141
+CVX;Chevron Corporation;large;Energy;212,31;USD;2;2;3;A+;0,6031;15,8322;0,6987;1,0606;0,0335;65;60;25;Oil & Gas Integrated;4;0,457;1,6154;0,1446;0,1771;0,2721
+TXN;Texas Instruments Incorporated;large;Technology;282,19;USD;2;2;3;A+;1,1206;36,6005;1,6152;1,2785;0,0205;45;65;80;Semiconductors;20;0,5525;1,9143;0,2128;0,1433;0,268
+DIS;The Walt Disney Company;large;Communication Services;130,03;USD;2;2;1;A;1,0075;23,0959;1,0192;0,8169;0,0115;60;30;15;Entertainment;40;0,1248;1,5625;0,0101;0,2096;0,4242
+ADI;Analog Devices, Inc.;large;Technology;350,09;USD;2;2;3;A+;1,2203;34,2889;1,5132;0,8525;0,0123;45;40;95;Semiconductors;20;0,3086;1,3714;0,2607;0,2625;0,3723
+BMY;Bristol-Myers Squibb Company;large;Healthcare;64,88;USD;2;2;3;B++;0,5194;14,3858;0,6349;0,8848;0,0388;75;10;15;Drug Manufacturers - General;56;0,2446;2,5;0,0076;0,3258;0,4212
+REGN;Regeneron Pharmaceuticals, Inc.;large;Healthcare;1018,84;USD;2;2;1;A++;0,7474;22,5208;0,9939;1,1268;0,0037;45;85;40;Biotechnology;41;0,2638;1,7857;-0,0215;0,1568;0,2545
+MDLZ;Mondelez International, Inc.;large;Consumer Defensive;66,53;USD;2;2;3;B+;0,5113;20,9874;0,9262;0,7983;0,0304;95;35;30;Sektor: Consumer Defensive;25;0,2451;1,8261;0,0617;0,1805;0,3287
+ELV;Elevance Health, Inc.;large;Healthcare;388,96;USD;2;2;3;A;0,6263;16,7872;0,7408;0,8945;0,0133;65;100;55;Healthcare Plans;6;0,3057;;0,2402;0,1682;0,1989
+ROST;Ross Stores, Inc.;large;Consumer Cyclical;205,03;USD;2;2;4;A++;0,9337;23,8685;1,0533;1,0993;0,0085;55;90;60;Apparel Retail;60;0,31;1,6191;0,293;0,1064;0,125
+ALL;The Allstate Corporation;large;Financial Services;267,39;USD;2;2;2;A;0,6211;6,0646;0,2676;;0,0162;70;35;80;Insurance - Property & Casualty;23;0,2781;2,52;0,0381;;
+NWSA;News Corporation;large;Communication Services;26,2;USD;2;2;3;B++;0,9201;23,3929;1,0323;0,5682;0,0076;70;15;25;Entertainment;40;0,0211;1,5556;0,388;0,2269;0,3713
+SREN.SW;Swiss Re AG;europe;Financial Services;143,8;CHF;2;2;3;B++;0,6547;11,0361;0,487;0,9793;0,0474;90;40;40;Insurance - Reinsurance;18;0,2246;4,25;-0,0725;0,0463;0,2459
+AENA.MC;Aena S.M.E., S.A.;europe;Industrials;28,64;EUR;2;2;3;A;0,7121;14,392;0,6351;0,9484;0,0381;90;70;60;Sektor: Industrials;29;0,2253;2,4545;-0,0335;0,0341;0,0887
+ORA.PA;Orange S.A.;europe;Communication Services;15,15;EUR;2;2;4;B+;0,4028;3,7315;0,1647;0,2791;0,0495;100;30;20;Telecom Services;64;0,0796;1,6875;0,2413;0,1727;0,4869
+OMV.VI;OMV Aktiengesellschaft;europe;Energy;68,75;EUR;2;2;3;A;0,6071;10,4325;0,4604;1,1055;0,064;70;35;65;Oil & Gas Integrated;4;0,5601;3,2105;0,0019;0,2307;0,3162
+NVDA;NVIDIA Corporation;large;Technology;138,81;USD;2;3;5;A++;1,7462;14,9098;0,658;0,436;0,0055;15;65;100;Semiconductors;20;0,0256;1,6667;0,7226;0,5132;0,6455
+LLY;Eli Lilly and Company;large;Healthcare;1424,07;USD;2;3;1;A;0,6922;46,221;2,0398;0,7958;0,0049;40;40;95;Drug Manufacturers - General;56;0,3467;1,6452;0,0411;0,1206;0,2185
+ABBV;AbbVie Inc.;large;Healthcare;289,55;USD;2;3;2;B+;0,5175;49,7509;2,1955;0,7728;0,0239;75;35;65;Drug Manufacturers - General;56;0,3271;1,7;0,0953;0,2712;0,3807
+ORCL;Oracle Corporation;large;Technology;97,52;USD;2;3;5;B++;1,2746;15,2853;0,6745;0,5036;0,0205;20;80;90;Software - Infrastructure;19;-0,4593;1,5;1,4219;0,5082;0,6174
+PANW;Palo Alto Networks, Inc.;large;Technology;466,61;USD;2;3;1;A++;1,1117;818,614;36,126;;0,0;20;10;90;Software - Infrastructure;19;0,5784;1,6364;-0,1103;;
+UNH;UnitedHealth Group Incorporated;large;Healthcare;362,16;USD;2;3;3;B++;0,6044;20,6712;0,9122;0,7844;0,025;40;55;60;Healthcare Plans;6;0,2228;1,5185;0,308;0,296;0,3794
+INTC;Intel Corporation;large;Technology;58,51;USD;2;3;4;A;1,4539;;;;0,0;10;5;35;Semiconductors;20;0,3591;2,5102;0,5247;;
+CRWD;CrowdStrike Holdings, Inc.;large;Technology;267,31;USD;2;3;1;A+;1,3683;2227,5833;98,3046;;0,0;10;10;90;Software - Infrastructure;19;0,6944;1,5714;-0,0617;;
+GEV;GE Vernova Inc.;large;Industrials;785,17;USD;2;3;4;A++;1,2591;20,6135;0,9097;;0,0025;15;55;100;Specialty Industrial Machinery;77;0,2292;1,4595;0,4586;;
+COP;ConocoPhillips;large;Energy;137,33;USD;2;3;2;A+;0,6549;14,471;0,6386;1,083;0,0251;40;60;40;Oil & Gas E&P;38;0,4865;2,0667;0,1165;0,1472;0,2269
+CRM;Salesforce, Inc.;large;Technology;180,23;USD;2;3;4;A+;1,2784;16,4895;0,7277;0,3686;0,0096;25;55;45;Software - Application;37;-0,1731;1,6909;0,4166;0,4116;0,5346
+MRVL;Marvell Technology, Inc.;large;Technology;151,91;USD;2;3;3;A+;1,7568;94,9438;4,1899;;0,0016;10;10;95;Semiconductors;20;0,43;1,4524;0,695;;
+PLD;Prologis, Inc.;large;Real Estate;128,37;USD;2;3;4;B+;1,0137;28,2753;1,2478;0,8995;0,0329;65;60;65;REIT - Industrial;28;0,0232;1,7059;0,1846;-0,0478;0,0197
+NEM;Newmont Corporation;large;Basic Materials;114,43;USD;2;3;3;A++;0,8403;13,2749;0,5858;;0,0091;25;15;40;Sektor: Basic Materials;61;0,3557;;0,1639;;
+AMT;American Tower Corporation;large;Real Estate;187,78;USD;2;3;3;B;0,7197;26,4479;1,1672;0,5111;0,0377;65;55;35;REIT - Specialty;11;0,0985;1,5;0,1563;0,1187;0,2135
+EOG;EOG Resources, Inc.;large;Energy;149,91;USD;2;3;3;A+;0,6922;9,6779;0,4271;0,946;0,0272;40;85;30;Oil & Gas E&P;38;0,3534;2,4062;0,1172;0,1897;0,2531
+DDOG;Datadog, Inc.;large;Technology;186,54;USD;2;3;3;B++;1,4709;259,0833;11,4335;;0,0;10;20;70;Software - Application;37;0,1825;1,4082;0,438;;
+MET;MetLife, Inc.;large;Financial Services;99,53;USD;2;3;2;B++;0,9225;13,0105;0,5742;0,6577;0,0236;75;25;40;Insurance - Life;45;0,2833;;0,1223;0,3379;0,5219
+CAH;Cardinal Health, Inc.;large;Healthcare;270,11;USD;2;3;2;B+;0,6317;34,9431;1,5421;1,1125;0,0076;75;60;45;Medical Distribution;50;0,3795;1,5294;0,1136;0,2404;0,3486
+HPE;Hewlett Packard Enterprise Company;large;Technology;46,22;USD;2;3;3;B++;1,2376;15,0554;0,6644;1,4365;0,0124;20;15;65;Communication Equipment;8;0,9536;1,9583;0,4014;0,1952;0,3518
+GRMN;Garmin Ltd.;large;Technology;290,02;USD;2;3;2;;0,9699;27,8598;1,2295;1,2993;0,0134;50;90;95;Scientific & Technical Instruments;44;0,4258;2,5556;0,031;0,0516;0,1051
+ROP;Roper Technologies, Inc.;large;Technology;492,57;USD;2;3;1;B+;0,8113;19,4923;0,8602;0,5272;0,0074;85;25;70;Software - Application;37;0,0752;2,3684;-0,0475;0,219;0,3253
+XYZ;Block, Inc.;large;Technology;76,94;USD;2;3;3;A+;1,772;98,641;4,3531;;0,0;10;10;50;Software - Infrastructure;19;0,3988;1,6;0,3148;;
+LYV;Live Nation Entertainment, Inc.;large;Communication Services;191,65;USD;2;3;2;B+;1,0382;;;;0,0;50;10;90;Entertainment;40;0,2578;1,64;0,0642;;
+YUM;Yum! Brands, Inc.;large;Consumer Cyclical;168,6;USD;2;3;3;B+;0,6442;13,5749;0,5991;0,5371;0,0178;95;75;40;Restaurants;48;0,1279;2,1852;0,0434;0,0807;0,0898
+WDAY;Workday, Inc.;large;Technology;173,52;USD;2;3;3;A;1,1393;35,3401;1,5596;0,3974;0,0;25;10;35;Software - Application;37;-0,123;2,2857;0,1566;0,3453;0,4634
+CIEN;Ciena Corporation;large;Technology;278,01;USD;2;3;4;B++;1,3343;55,0515;2,4295;0,7453;0,0;15;25;80;Communication Equipment;8;0,2066;1,6667;0,7274;0,1263;0,2251
+TER;Teradyne, Inc.;large;Technology;235,6;USD;2;3;4;A;1,4778;27,0805;1,1951;0,797;0,0022;15;50;80;Semiconductor Equipment & Materials;5;0,0882;1,5556;0,6723;0,2254;0,3306
+HSY;The Hershey Company;large;Consumer Defensive;178,56;USD;2;3;3;B+;0,4264;20,1991;0,8914;0,7724;0,0325;85;35;25;Sektor: Consumer Defensive;25;-0,0014;2,5652;0,0126;0,2372;0,3246
+IR;Ingersoll Rand Inc.;large;Industrials;87,87;USD;2;3;3;B++;1,0742;24,8924;1,0985;0,643;0,0009;55;55;85;Specialty Industrial Machinery;77;0,04;1,8571;0,0943;0,1825;0,2862
+EXR;Extra Space Storage Inc.;large;Real Estate;161,63;USD;2;3;2;B;0,8625;32,5867;1,4381;0,9474;0,0401;65;50;30;REIT - Industrial;28;0,2867;2,1905;0,0091;-0,0045;0,0794
+ILMN;Illumina, Inc.;large;Healthcare;210,75;USD;2;3;2;A;1,2091;36,2737;1,6008;;0,0;15;25;20;Diagnostics & Research;46;0,6527;2,4762;0,2216;;
+ADM;Archer-Daniels-Midland Company;large;Consumer Defensive;66,02;USD;2;3;4;B+;0,6308;12,8945;0,569;0,9536;0,0315;60;65;45;Farm Products;68;0,2102;;0,1693;0,1734;0,3103
+DXCM;DexCom, Inc.;large;Healthcare;72,52;USD;2;3;3;A;1,0926;28,5512;1,26;0,385;0,0;15;65;35;Medical Devices;34;0,2126;1,4286;0,3476;0,1695;0,2721
+NTRS;Northern Trust Corporation;large;Financial Services;168,4;USD;2;3;3;B+;1,0689;13,2078;0,5829;0,9237;0,0147;65;40;55;Asset Management;73;0,3164;2,9375;0,0742;0,1396;0,2191
+DG;Dollar General Corporation;large;Consumer Defensive;138,17;USD;2;3;3;B+;0,5743;17,9442;0,7919;0,8136;0,0171;30;50;55;Discount Stores;42;0,0298;2,3125;0,0439;0,1439;0,1861
+DLTR;Dollar Tree, Inc.;large;Consumer Defensive;152,82;USD;2;3;1;B++;0,8972;18,5012;0,8165;;0,0;30;10;25;Discount Stores;42;0,0711;2,5333;-0,0017;;
+PPG;PPG Industries, Inc.;large;Basic Materials;125,44;USD;2;3;2;B++;0,9918;17,618;0,7775;0,6745;0,0231;65;60;10;Specialty Chemicals;58;0,2339;2,12;0,0374;0,2334;0,293
+WST;West Pharmaceutical Services, Inc.;large;Healthcare;366,83;USD;2;3;3;A+;0,9959;41,1706;1,8169;0,9969;0,0025;30;80;75;Medical Instruments & Supplies;32;0,43;1,375;0,284;0,0543;0,1466
+Q;Qnity Electronics, Inc.;large;Technology;115,47;USD;2;3;;B++;;43,4098;1,9157;;0,0028;;;;Semiconductor Equipment & Materials;5;0,4287;1,3;0,5008;;
+EIX;Edison International;large;Utilities;64,37;USD;2;3;3;C+;0,6293;6,8406;0,3019;0,3045;0,0546;65;25;20;Utilities - Regulated Electric;51;0,0795;3,1875;-0,0019;0,2098;0,3435
+BBY;Best Buy Co., Inc.;large;Consumer Cyclical;105,61;USD;2;3;1;A;1,0467;15,0656;0,6649;1,086;0,0363;30;65;30;Specialty Retail;71;0,4148;2,8077;-0,0549;0,1572;0,2097
+PTC;PTC Inc.;large;Technology;196,5;USD;2;3;2;B+;0,938;22,0045;0,9711;0,5039;0,0;45;60;80;Software - Application;37;0,1242;3,0;0,0265;0,0838;0,1789
+CF;CF Industries Holdings, Inc.;large;Basic Materials;120,31;USD;2;3;3;B++;0,4539;8,4845;0,3744;0,9154;0,0183;35;35;50;Sektor: Basic Materials;61;0,5554;2,8182;0,0813;0,0308;0,0852
+HST;Host Hotels & Resorts, Inc.;large;Real Estate;25,8;USD;2;3;2;B;0,9497;19,1111;0,8434;1,1036;0,0647;60;80;25;REIT - Hotel & Motel;16;0,5398;1,9048;0,0272;-0,0055;0,0397
+KIM;Kimco Realty Corporation;large;Real Estate;25,38;USD;2;3;3;B;0,8314;23,7196;1,0468;0,7306;0,0315;80;20;30;REIT - Retail;31;0,3113;2,4167;0,0526;0,021;0,1162
+SMCI;Super Micro Computer, Inc.;large;Technology;24,53;USD;2;3;5;A;1,7308;5,1751;0,2284;0,2579;0,0;5;45;60;Computer Hardware;2;-0,1709;2,9444;0,7774;0,6469;0,8784
+MAS;Masco Corporation;large;Industrials;87,93;USD;2;3;1;B+;0,9853;19,0738;0,8417;1,2178;0,0146;55;90;35;Building Products & Equipment;86;0,3236;2,5;-0,0591;0,0059;0,0662
+FSLR;First Solar, Inc.;large;Technology;149,66;USD;2;3;5;A+;1,0495;8,6559;0,382;0,5238;0,0;10;50;55;Sektor: Technology;22;-0,2192;1,7222;0,6749;0,412;0,5168
+EG;Everest Group, Ltd.;large;Financial Services;416,28;USD;2;3;2;B+;0,5944;8,6997;0,3839;0,8382;0,0144;80;25;25;Insurance - Reinsurance;18;0,3499;2,4118;0,0577;0,2144;0,3793
+AIZ;Assurant, Inc.;large;Financial Services;315,97;USD;2;3;2;B+;0,7124;14,9042;0,6577;1,2162;0,0084;80;65;60;Insurance - Property & Casualty;23;0,3921;1,4286;0,1277;0,1193;0,2266
+UDR;UDR, Inc.;large;Real Estate;37,37;USD;2;3;3;C;0,7803;17,6274;0,7779;;0,0425;85;10;10;REIT - Residential;70;0,0816;2,3182;0,0685;;
+DECK;Deckers Outdoor Corporation;large;Consumer Cyclical;80,31;USD;2;3;5;A;1,0216;10,6371;0,4694;0,6412;0,0;25;90;90;Footwear & Accessories;13;-0,1303;;0,2076;0,1678;0,224
+CPT;Camden Property Trust;large;Real Estate;99,46;USD;2;3;4;C+;0,7859;9,2953;0,4102;0,3161;0,0425;85;30;15;REIT - Residential;70;-0,0028;2,5417;0,0979;-0,3743;-0,3232
+FRT;Federal Realty Investment Trust;large;Real Estate;113,18;USD;2;3;3;C+;0,8055;22,636;0,9989;0,8134;0,0402;90;45;10;REIT - Retail;31;0,2078;1,8947;0,1235;-0,0638;0,0199
+PODD;Insulet Corporation;large;Healthcare;133,11;USD;2;3;5;B++;0,9445;21,75;0,9598;0,2584;0,0;25;20;85;Medical Devices;34;-0,5188;2,1923;0,3114;0,2658;0,3769
+MHK;Mohawk Industries, Inc.;small;Consumer Cyclical;151,68;USD;2;3;2;A;1,0936;17,9929;0,794;;0,0;25;10;10;Sektor: Consumer Cyclical;67;0,3598;;-0,0168;;
+TRNO;Terreno Realty Corporation;small;Real Estate;65,79;USD;2;3;3;B;0,8652;19,8163;0,8745;0,6984;0,0324;75;35;45;REIT - Industrial;28;0,1027;2,1579;0,1212;-0,0894;0,001
+LGND;Ligand Pharmaceuticals Incorporated;small;Healthcare;305,41;USD;2;3;2;B++;1,1322;122,6546;5,4128;;0,0;25;10;55;Biotechnology;41;0,6563;;0,1829;;
+URBN;Urban Outfitters, Inc.;small;Consumer Cyclical;70,26;USD;2;3;4;B++;1,0099;10,5495;0,4656;0,912;0,0;25;90;55;Apparel Retail;60;0,119;2,3125;0,2301;0,1126;0,1861
+MATX;Matson, Inc.;small;Industrials;204,4;USD;2;3;3;B++;0,8957;11,6534;0,5143;1,336;0,0072;30;25;70;Sektor: Industrials;29;0,8352;1,25;0,3943;0,0092;0,082
+PLXS;Plexus Corp.;small;Technology;200,93;USD;2;3;4;B++;0,9485;27,1161;1,1966;1,0481;0,0;45;55;55;Electronic Components;26;0,278;;0,5319;0,2288;0,3401
+PECO;Phillips Edison & Company, Inc.;small;Real Estate;40,34;USD;2;3;3;C;0,5979;28,2098;1,2449;0,4053;0,0326;95;50;25;REIT - Retail;31;0,1997;2,0;0,0793;-0,1342;-0,061
+AUB;Atlantic Union Bankshares Corporation;small;Financial Services;35,61;USD;2;3;4;B;0,8628;9,6243;0,4247;0,6716;0,0424;55;95;30;Banks - Regional;85;0,1762;1,7778;0,2812;0,2925;0,3792
+MMSI;Merit Medical Systems, Inc.;small;Healthcare;82,78;USD;2;3;3;B++;0,7685;31,0037;1,3682;0,699;0,0;65;85;75;Medical Instruments & Supplies;32;0,0455;;0,2926;0,2494;0,3591
+EBC;Eastern Bankshares, Inc.;small;Financial Services;20,9;USD;2;3;3;B;0,8053;12,0809;0,5331;0,6135;0,0206;60;40;55;Banks - Regional;85;0,2244;;0,2201;0,2922;0,5008
+MYRG;MYR Group Inc.;small;Industrials;294,12;USD;2;3;3;B++;1,1212;23,9122;1,0553;1,0264;0,0;20;25;80;Engineering & Construction;57;0,1504;1,3333;0,2138;0,1933;0,3424
+APLE;Apple Hospitality REIT, Inc.;small;Real Estate;20,13;USD;2;3;1;C+;0,8436;25,481;1,1245;1,353;0,0477;75;65;10;REIT - Hotel & Motel;16;0,7255;2,4545;-0,0534;0,0004;0,0598
+LAUR;Laureate Education, Inc.;small;Consumer Defensive;33,78;USD;2;3;4;B++;0,6977;12,5111;0,5521;0,7921;0,0;55;40;85;Sektor: Consumer Defensive;25;0,0822;2,125;0,3007;0,0823;0,2483
+ITRI;Itron, Inc.;small;Technology;104,37;USD;2;3;2;B++;1,1141;16,593;0,7323;0,866;0,0;25;60;55;Scientific & Technical Instruments;44;0,0058;;0,2317;0,0766;0,1598
+FULT;Fulton Financial Corporation;small;Financial Services;21,67;USD;2;3;3;B;0,8911;10,0791;0,4448;1,0671;0,0351;55;70;30;Banks - Regional;85;0,2956;;0,2114;0,0843;0,1276
+ASML.AS;ASML Holding N.V.;europe;Technology;1235,0;EUR;2;3;4;A++;1,3491;35,3059;1,5581;1,0379;0,0065;30;70;95;Semiconductor Equipment & Materials;5;0,2995;1,3658;0,6714;0,1947;0,299
+NOVO-B.CO;Novo Nordisk A/S;europe;Healthcare;286,2;DKK;2;3;3;A;0,7264;11,063;0,4882;0,3534;0,0409;25;70;65;Drug Manufacturers - General;56;-0,1281;3,0769;0,0355;0,2273;0,311
+ABI.BR;Anheuser-Busch InBev SA/NV;europe;Consumer Defensive;72,42;EUR;2;3;3;B+;0,6171;17,1206;0,7555;0,8781;0,0193;80;75;5;Beverages - Brewers;33;0,3947;1,6154;0,173;0,2018;0,2406
+EQNR.OL;Equinor ASA;europe;Energy;390,7;NOK;2;3;3;A;0,4419;8,5213;0,376;1,0709;0,0373;50;45;35;Oil & Gas Integrated;4;0,8508;3,28;0,0819;0,1424;0,234
+ENI.MI;Eni S.p.A.;europe;Energy;24,79;EUR;2;3;3;B++;0,5772;16,9795;0,7493;1,2482;0,0432;80;30;60;Oil & Gas Integrated;4;0,5411;2,2727;0,137;0,1767;0,4201
+GLEN.L;Glencore plc;europe;Basic Materials;4,854;GBP;2;3;4;B+;0,8741;14,2765;0,63;0,8679;0,0259;45;15;45;Other Industrial Metals & Mining;30;0,3061;1,65;0,4079;0,1898;0,6017
+LSEG.L;London Stock Exchange Group plc;europe;Financial Services;105,6;GBP;2;3;2;B++;0,768;37,9856;1,6763;0,7592;0,015;75;35;65;Financial Data & Stock Exchanges;53;0,0957;1,5;0,1248;0,2394;0,3469
+UCB.BR;UCB SA;europe;Healthcare;310,4;EUR;2;3;2;A+;0,6326;27,4205;1,2101;0,8664;0,0047;35;40;50;Biotechnology;41;0,1325;1,6316;0,0248;0,2167;0,327
+LONN.SW;Lonza Group AG;europe;Healthcare;692,2;CHF;2;3;2;A;0,9933;45,8714;2,0243;0,8598;0,0072;50;30;55;Diagnostics & Research;46;0,2102;1,5833;0,0644;0,0989;0,1947
+EOAN.DE;E.ON SE;europe;Utilities;19,27;EUR;2;3;3;B;0,5688;11,4702;0,5062;0,6382;0,0296;95;10;55;Utilities - Diversified;52;0,221;1,8333;0,086;0,1071;0,393
+RKT.L;Reckitt Benckiser Group plc;europe;Consumer Defensive;57,16;GBP;2;3;3;B+;0,5319;12,7875;0,5643;0,6085;0,0807;85;35;5;Household & Personal Products;24;-0,0985;1,6316;0,1121;0,0987;0,1791
+P911.DE;Dr. Ing. h.c. F. Porsche AG;europe;Consumer Cyclical;45,61;EUR;2;3;3;B++;1,0102;19,0042;0,8387;1,026;0,0221;50;40;5;Auto Manufacturers;97;-0,0382;2,6842;0,0418;0,0606;0,2447
+FER.MC;Ferrovial N.V.;europe;Industrials;56,7;EUR;2;3;3;B;0,8126;36,3462;1,604;0,7268;0,0246;90;5;75;Engineering & Construction;57;-0,0816;2,3;0,0609;-0,1282;-0,0539
+SIKA.SW;Sika AG;europe;Basic Materials;195,6;CHF;2;3;3;B++;1,0808;30,1852;1,3321;0,9034;0,0189;50;70;65;Specialty Chemicals;58;0,1659;2,0;0,0696;0,1294;0,2265
+ASM.AS;ASM International NV;europe;Technology;633,0;EUR;2;3;5;A+;1,4014;31,1669;1,3754;0,9145;0,0051;20;50;95;Semiconductor Equipment & Materials;5;0,2099;1,6191;0,8021;0,245;0,3538
+ADS.DE;adidas AG;europe;Consumer Cyclical;171,6;EUR;2;3;3;B++;0,9247;18,5916;0,8205;0,3729;0,0163;40;20;40;Footwear & Accessories;13;0,0363;1,9375;0,1529;0,3268;0,4418
+HEXA-B.ST;Hexagon AB (publ);europe;Technology;110,75;SEK;2;3;3;B++;1,0948;10,9762;0,4844;0,3632;0,0142;45;50;20;Scientific & Technical Instruments;44;-0,0799;2,5;0,0027;0,1306;0,2152
+EDP.LS;EDP, S.A.;europe;Utilities;5,184;EUR;2;3;3;C++;0,5847;15,2471;0,6729;0,7835;0,0395;85;55;45;Utilities - Diversified;52;0,303;1,7391;0,0404;0,1248;0,1758
+DELL;Dell Technologies Inc.;large;Technology;355,17;USD;2;4;3;B+;1,5396;20,6494;0,9113;1,477;0,0068;10;85;90;Computer Hardware;2;1,39;1,8621;0,3407;0,1928;0,2334
+ABNB;Airbnb, Inc.;large;Consumer Cyclical;180,46;USD;2;4;2;;1,276;33,8574;1,4941;0,8554;0,0;20;20;10;Travel Services;17;0,5282;1,8837;0,1481;0,1116;0,2092
+OKE;ONEOK, Inc.;large;Energy;92,16;USD;2;4;3;B;0,8129;14,3106;0,6315;0,9117;0,0464;55;65;85;Oil & Gas Midstream;15;0,1713;;0,1114;0,08;0,1153
+VEEV;Veeva Systems Inc.;large;Healthcare;274,73;USD;2;4;2;;1,122;42,3966;1,871;0,8116;0,0;25;75;75;Sektor: Healthcare;66;0,2551;1,9667;0,1639;0,1273;0,2263
+EL;The Estée Lauder Companies Inc.;large;Consumer Defensive;114,03;USD;2;4;2;B+;1,1315;114,03;5,0322;;0,0123;20;10;55;Household & Personal Products;24;0,0578;2,2333;0,0222;;
+IRM;Iron Mountain Incorporated;large;Real Estate;105,56;USD;2;4;3;C+;1,0293;67,6667;2,9862;;0,0327;45;30;75;REIT - Specialty;11;0,3059;1,6667;0,3142;;
+EXPE;Expedia Group, Inc.;large;Consumer Cyclical;258,23;USD;2;4;3;B;1,2511;15,1366;0,668;0,8009;0,0074;20;65;65;Travel Services;17;-0,0103;2,2222;0,2858;0,3208;0,4827
+VTRS;Viatris Inc.;large;Healthcare;20,46;USD;2;4;1;C++;0,8878;;;;0,0235;35;30;5;Drug Manufacturers - Specialty & Generic;21;0,8645;2,0;0,0708;;
+LUV;Southwest Airlines Co.;large;Industrials;47,23;USD;2;4;3;B;0,9819;23,039;1,0167;0,6053;0,0152;30;80;10;Airlines;98;0,1953;2,4615;0,0669;0,4255;0,5493
+LYB;LyondellBasell Industries N.V.;large;Basic Materials;55,38;USD;2;4;4;B;0,7974;13,4092;0,5918;0,929;0,0498;40;50;20;Specialty Chemicals;58;0,4473;2,85;0,2931;0,1106;0,2536
+APA;APA Corporation;large;Energy;45,36;USD;2;4;2;B;0,7764;7,3756;0,3255;1,5845;0,022;15;30;15;Oil & Gas E&P;38;0,694;;0,1057;0,0911;0,1708
+ZBRA;Zebra Technologies Corporation;large;Technology;332,15;USD;2;4;3;B;1,4083;26,8513;1,185;0,7352;0,0;25;40;75;Communication Equipment;8;0,216;;0,2389;0,3046;0,4191
+DOC;Healthpeak Properties, Inc.;large;Real Estate;20,7;USD;2;4;3;C+;0,8035;37,6364;1,6609;1,0009;0,0591;65;75;10;REIT - Healthcare Facilities;36;0,2644;2,4091;0,0844;-0,2173;-0,1538
+CLX;The Clorox Company;large;Consumer Defensive;112,71;USD;2;4;2;C++;0,6898;20,7952;0,9177;0,4751;0,0442;60;25;10;Household & Personal Products;24;0,0013;;-0,1311;0,1697;0,3317
+GDDY;GoDaddy Inc.;large;Technology;100,62;USD;2;4;3;C++;1,0282;13,8404;0,6108;0,5906;0,0;45;25;55;Software - Infrastructure;19;-0,1096;2,4444;0,1746;0,3039;0,4308
+IT;Gartner, Inc.;large;Technology;189,74;USD;2;4;3;B;0,9795;13,5917;0,5998;0,4481;0,0;30;40;60;Information Technology Services;47;-0,1727;;0,0618;0,3948;0,4846
+BXP;BXP, Inc.;large;Real Estate;62,71;USD;2;4;3;C++;0,9627;18,7754;0,8286;0,4705;0,0446;45;15;5;Sektor: Real Estate;74;-0,0178;2,1818;0,1633;-0,0111;0,0717
+DVA;DaVita Inc.;large;Healthcare;165,51;USD;2;4;3;C+;0,583;12,3978;0,5471;0,9979;0,0;30;60;30;Medical Care Facilities;9;0,63;;0,343;0,208;0,2387
+BGC;BGC Group, Inc.;small;Financial Services;11,17;USD;2;4;3;C++;0,9943;22,7959;1,006;0,7016;0,0072;30;35;45;Capital Markets;35;0,1991;;0,4324;0,5868;0,7255
+MRCY;Mercury Systems, Inc.;small;Industrials;86,73;USD;2;4;3;B+;1,0133;;;;0,0;15;10;70;Aerospace & Defense;89;0,0421;1,9167;0,2212;;
+KNTK;Kinetik Holdings Inc.;small;Energy;59,09;USD;2;4;1;C;0,788;19,123;0,8439;0,9379;0,0548;35;25;75;Oil & Gas Midstream;15;0,4147;1,6154;0,0232;-0,0494;0,0853
+GFF;Griffon Corporation;small;Industrials;107,03;USD;2;4;2;C++;1,0387;20,6224;0,9101;0,9394;0,0085;25;15;80;Building Products & Equipment;86;0,3771;1,1429;0,1666;-0,0013;0,2261
+CHEF;The Chefs' Warehouse, Inc.;small;Consumer Defensive;108,25;USD;2;4;2;C++;1,0841;46,4592;2,0503;1,3168;0,0;20;75;85;Sektor: Consumer Defensive;25;0,7464;1,6667;0,0931;0,0502;0,1423
+PLMR;Palomar Holdings, Inc.;small;Financial Services;169,69;USD;2;4;1;;0,7351;21,2644;0,9384;1,1287;0,0053;20;65;60;Insurance - Property & Casualty;23;0,3421;1,625;0,0136;0,2161;0,2843
+ICUI;ICU Medical, Inc.;small;Healthcare;168,8;USD;2;4;3;C++;0,9655;70,6276;3,1168;;0,0;30;10;30;Medical Instruments & Supplies;32;0,2077;;0,1508;;
+OPLN;OPENLANE, Inc.;small;Consumer Cyclical;34,51;USD;2;4;3;B;1,0382;;;;0,0;30;5;40;Auto & Truck Dealerships;14;0,3141;;0,3072;;
+BAYN.DE;Bayer Aktiengesellschaft;europe;Healthcare;55,24;EUR;2;4;2;B+;0,633;;;;0,002;35;20;15;Drug Manufacturers - General;56;0,6025;1,7778;0,136;;
+GLE.PA;Société Générale Société anonyme;europe;Financial Services;67,85;EUR;2;4;4;;0,9557;8,3252;0,3674;0,9284;0,0258;30;55;35;Banks - Regional;85;0,028;1,85;0,2992;0,1145;0,2911
+ECHO;EchoStar Corporation;large;Communication Services;90,59;USD;2;5;4;C+;1,0046;3,2846;0,145;;0,0;5;15;15;Telecom Services;64;0,1539;;0,5796;;
+ALGN;Align Technology, Inc.;large;Healthcare;154,88;USD;2;5;4;;1,3901;22,5773;0,9963;0,473;0,0;15;75;40;Medical Instruments & Supplies;32;0,0559;2,25;0,1995;0,3606;0,48
+NCLH;Norwegian Cruise Line Holdings Ltd.;large;Consumer Cyclical;18,64;USD;2;5;3;C;1,4169;10,2983;0,4545;0,4394;0,0;10;15;10;Travel Services;17;-0,0529;2,3077;0,0528;0,2133;0,4367
+LTH;Life Time Group Holdings, Inc.;small;Consumer Cyclical;49,56;USD;2;5;1;C++;1,3001;26,2222;1,1572;1,0101;0,0;15;40;80;Leisure;10;0,7641;1,2;0,1649;0,0552;0,1915
+VSAT;Viasat, Inc.;small;Technology;71,39;USD;2;5;3;C++;1,1362;;;;0,0;5;5;10;Communication Equipment;8;0,8292;1,5454;0,5078;;
+AMRX;Amneal Pharmaceuticals, Inc.;small;Healthcare;22,99;USD;2;5;1;C++;1,0047;57,475;2,5364;;0,0;15;40;50;Drug Manufacturers - Specialty & Generic;21;0,6535;1,4286;0,075;;
+RNG;RingCentral, Inc.;small;Technology;74,02;USD;2;5;2;C;1,552;9,7395;0,4298;;0,0054;10;20;55;Software - Application;37;1,4445;2,3571;0,322;;
+OUT;OUTFRONT Media Inc.;small;Real Estate;32,59;USD;2;5;3;C;1,2727;22,1701;0,9784;0,9974;0,0285;25;5;45;REIT - Specialty;11;0,3628;;0,1537;0,1081;0,2065
+YOU;Clear Secure, Inc.;small;Technology;56,48;USD;2;5;2;;0,9221;33,2235;1,4662;1,2809;0,0137;10;25;75;Software - Application;37;0,6953;;0,2335;0,1637;0,3284
+SPHR;Sphere Entertainment Co.;small;Communication Services;140,07;USD;2;5;3;B;1,1775;;;;0,0;10;5;40;Entertainment;40;0,4236;;0,0945;;
+KGS;Kodiak Gas Services, Inc.;small;Energy;47,16;USD;2;5;4;C;0,8981;26,3464;1,1627;0,506;0,042;30;20;100;Oil & Gas Equipment & Services;54;0,1614;1,3125;0,5492;0,3148;0,4265
+V;Visa Inc.;large;Financial Services;430,97;USD;3;1;2;A+;0,8731;34,9813;1,5437;1,2192;0,0065;90;90;85;Credit Services;62;0,2836;1,4762;0,0586;0,1368;0,1905
+MA;Mastercard Incorporated;large;Financial Services;668,06;USD;3;1;2;A;0,8981;34,9587;1,5427;1,0411;0,0052;90;95;90;Credit Services;62;0,2042;1,4651;0,0888;0,1013;0,1877
+COST;Costco Wholesale Corporation;large;Consumer Defensive;1105,04;USD;3;1;2;A++;0,7864;53,3578;2,3547;1,2042;0,0323;85;95;85;Discount Stores;42;0,1845;;-0,0086;0,0124;0,0984
+KO;The Coca-Cola Company;large;Consumer Defensive;95,72;USD;3;1;2;A;0,5375;28,236;1,2461;1,1242;0,0221;100;80;25;Beverages - Non-Alcoholic;55;0,3933;1,7692;0,0422;0,0473;0,0749
+PG;The Procter & Gamble Company;large;Consumer Defensive;175,88;USD;3;1;2;A+;0,5778;26,488;1,1689;1,0696;0,0246;100;100;20;Household & Personal Products;24;0,1865;2,04;0,0118;0,0724;0,0921
+LIN;Linde plc;large;Basic Materials;528,92;USD;3;1;3;A;0,7201;35,1208;1,5499;1,103;0,0121;95;75;90;Specialty Chemicals;58;0,3022;1,6552;0,0535;0,0614;0,1439
+CB;Chubb Limited;large;Financial Services;377,29;USD;3;1;2;A+;0,5633;13,2243;0,5836;1,1569;0,008;95;65;30;Insurance - Property & Casualty;23;0,2486;2,48;-0,0045;0,0137;0,0628
+MDT;Medtronic plc;large;Healthcare;94,06;USD;3;1;3;A;0,6284;18,2287;0,8044;0,6739;0,0304;90;75;5;Medical Devices;34;0,0376;1,7667;0,1482;0,324;0,4027
+CME;CME Group Inc.;large;Financial Services;319,43;USD;3;1;2;A+;0,5729;26,1828;1,1555;1,1385;0,0354;95;95;80;Financial Data & Stock Exchanges;53;0,1731;2,4118;-0,0041;0,0788;0,1098
+BNY;The Bank of New York Mellon Corporation;large;Financial Services;146,14;USD;3;1;3;A+;0,9425;16,1838;0,7142;1,3273;0,0166;80;90;45;Banks - Diversified;95;0,3185;2,1176;0,1238;0,0944;0,1481
+GD;General Dynamics Corporation;large;Industrials;377,11;USD;3;1;3;A+;0,7304;22,0018;0,971;1,1474;0,0166;90;90;25;Aerospace & Defense;89;0,0687;2,12;0,1083;0,0847;0,0957
+CTAS;Cintas Corporation;large;Industrials;222,38;USD;3;1;2;A+;0,9015;43,8619;1,9357;1,1912;0,0087;80;100;100;Specialty Business Services;88;0,1998;2,25;-0,0177;0,002;0,0892
+FAST;Fastenal Company;large;Industrials;54,33;USD;3;1;2;A++;0,8615;44,1707;1,9493;1,3958;0,0184;80;95;85;Industrial Distribution;82;0,3044;2,8333;-0,0657;0,0071;0,0939
+AME;AMETEK, Inc.;large;Industrials;241,52;USD;3;1;3;A;0,9281;33,1303;1,4621;1,2034;0,0042;90;95;95;Specialty Industrial Machinery;77;0,1497;;0,1899;0,151;0,1925
+WTW;Willis Towers Watson Public Limited Company;large;Financial Services;355,61;USD;3;1;2;;0,7068;21,8434;0,964;0,9792;0,0107;80;15;55;Insurance Brokers;59;0,0389;;0,0637;0,2166;0,2459
+ROP.SW;Roche Holding AG;europe;Healthcare;409,5;CHF;3;1;2;A;0,5665;26,7123;1,1788;1,3407;0,0239;85;50;40;Drug Manufacturers - General;56;0,2687;2,3182;-0,0175;0,1434;0,2002
+NESN.SW;Nestlé S.A.;europe;Consumer Defensive;88,34;CHF;3;1;3;A;0,5367;30,5675;1,349;1,2789;0,0351;95;65;20;Packaged Foods;83;0,1117;2,1818;0,0099;0,2134;0,2684
+OR.PA;L'Oréal S.A.;europe;Consumer Defensive;463,9;EUR;3;1;2;A++;0,7321;39,247;1,732;1,1894;0,0155;85;90;65;Household & Personal Products;24;0,1781;2,125;-0,0221;0,0775;0,1626
+TTE.PA;TotalEnergies SE;europe;Energy;80,55;EUR;3;1;3;A;0,5284;9,3445;0,4124;1,1405;0,0428;85;70;50;Oil & Gas Integrated;4;0,4226;1,8182;0,1538;0,1649;0,2648
+AI.PA;L'Air Liquide S.A.;europe;Basic Materials;194,26;EUR;3;1;3;A+;0,7049;35,0018;1,5447;1,2594;0,0173;95;100;70;Specialty Chemicals;58;0,2389;1,45;0,0518;0,1001;0,1365
+ZURN.SW;Zurich Insurance Group AG;europe;Financial Services;661,0;CHF;3;1;3;A;0,6128;16,8665;0,7443;1,1132;0,0454;100;80;90;Insurance - Diversified;93;0,1336;2,8125;-0,0288;-0,0059;0,0234
+MUV2.DE;Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München;europe;Financial Services;571,4;EUR;3;1;3;A+;0,6025;10,6267;0,469;1,0316;0,042;90;70;75;Insurance - Reinsurance;18;0,0742;3,25;-0,0149;0,0284;0,0659
+DB1.DE;Deutsche Börse AG;europe;Financial Services;318,3;EUR;3;1;2;B++;0,6256;27,2284;1,2016;1,4116;0,0132;95;95;85;Financial Data & Stock Exchanges;53;0,4024;2,5;0,0096;0,0461;0,0748
+DNB.OL;DNB Bank ASA;europe;Financial Services;326,5;NOK;3;1;3;;0,7553;12,0391;0,5313;1,4149;0,0551;100;80;65;Banks - Regional;85;0,3525;3,0625;0,0245;-0,0336;0,002
+HEN3.DE;Henkel AG & Co. KGaA;europe;Consumer Defensive;89,26;EUR;3;1;2;A+;0,6088;19,0726;0,8417;1,0009;0,0232;90;65;5;Household & Personal Products;24;0,1976;2,7895;-0,0604;0,1088;0,1977
+SCHP.SW;Schindler Holding AG;europe;Industrials;302,2;CHF;3;1;3;A+;0,7403;30,8998;1,3636;1,0851;0,0225;95;80;30;Specialty Industrial Machinery;77;0,0717;2,8333;0,0245;0,1057;0,1649
+EMSN.SW;EMS-CHEMIE HOLDING AG;europe;Basic Materials;828,5;CHF;3;1;3;A+;0,7999;40,8531;1,8029;1,1941;0,0222;90;85;15;Specialty Chemicals;58;0,5599;3,5714;-0,0627;-0,0138;0,0692
+AAPL;Apple Inc.;large;Technology;345,87;USD;3;2;3;A+;1,0578;38,5156;1,6997;1,191;0,0031;65;80;95;Sektor: Technology;22;0,2314;2,1591;0,0043;-0,0013;0,0758
+GOOGL;Alphabet Inc.;large;Communication Services;285,39;USD;3;2;4;A++;1,1381;14,9029;0,6577;0,7271;0,003;45;80;95;Internet Content & Information;69;-0,1113;1,3898;0,3819;0,1465;0,1661
+CSCO;Cisco Systems, Inc.;large;Technology;109,46;USD;3;2;3;A+;0,8943;29,1117;1,2847;1,2765;0,0153;65;65;70;Communication Equipment;8;0,226;;0,1789;0,1789;0,2784
+MRK;Merck & Co., Inc.;large;Healthcare;144,56;USD;3;2;3;A+;0,5154;146,0202;6,444;9,248;0,0235;75;20;40;Drug Manufacturers - General;56;0,5146;1,8214;0,1176;0,0647;0,113
+PM;Philip Morris International Inc.;large;Consumer Defensive;190,62;USD;3;2;3;B++;0,5722;27,8277;1,2281;1,353;0,0315;80;50;40;Tobacco;99;0,3861;1,7647;0,1125;0,0808;0,1326
+RTX;RTX Corporation;large;Industrials;206,26;USD;3;2;3;B++;0,7287;32,7397;1,4448;1,0873;0,0139;75;45;65;Aerospace & Defense;89;0,1197;1,96;0,1048;0,1549;0,2354
+TMO;Thermo Fisher Scientific Inc.;large;Healthcare;705,92;USD;3;2;2;A;0,8633;37,2321;1,6431;1,1322;0,0026;65;80;50;Diagnostics & Research;46;0,2172;1,5;0,0697;0,1444;0,2389
+GILD;Gilead Sciences, Inc.;large;Healthcare;174,92;USD;3;2;1;A;0,6188;;;;0,0186;80;15;25;Drug Manufacturers - General;56;0,4108;1,7241;0,0057;0,1613;0,1776
+AXP;American Express Company;large;Financial Services;309,04;USD;3;2;4;A;1,1008;17,4107;0,7683;1,0274;0,0119;60;90;90;Credit Services;62;-0,1235;2,1379;0,1789;0,1288;0,1684
+APH;Amphenol Corporation;large;Technology;79,33;USD;3;2;3;A+;1,2099;34,4913;1,5221;1,2211;0,0063;50;50;100;Electronic Components;26;0,0779;1,421;0,3335;0,1949;0,2561
+MCD;McDonald's Corporation;large;Consumer Cyclical;284,64;USD;3;2;3;B+;0,6037;22,519;0,9938;0,895;0,0264;100;70;45;Restaurants;48;-0,0941;2,1471;0,0468;0,1221;0,1445
+PEP;PepsiCo, Inc.;large;Consumer Defensive;138,17;USD;3;2;3;B++;0,5319;17,3799;0,767;0,6809;0,0317;95;80;15;Beverages - Non-Alcoholic;55;0,0043;2,76;0,0225;0,2988;0,3322
+UNP;Union Pacific Corporation;large;Industrials;302,24;USD;3;2;3;B+;0,7729;23,5757;1,0404;1,1703;0,0138;85;90;70;Railroads;79;0,2518;1,8;0,0917;0,0704;0,0791
+BLK;BlackRock, Inc.;large;Financial Services;1144,7;USD;3;2;3;A++;1,2125;26,0633;1,1502;1,2736;0,015;60;70;65;Asset Management;73;0,1176;1,3684;0,1933;0,1972;0,2387
+WELL;Welltower Inc.;large;Real Estate;254,11;USD;3;2;2;A;0,7035;107,6737;4,7517;0,9249;0,0125;80;35;75;REIT - Healthcare Facilities;36;0,2121;1,5454;0,0495;-0,1442;-0,0702
+DHR;Danaher Corporation;large;Healthcare;232,6;USD;3;2;3;A+;0,9468;38,5099;1,6995;1,0204;0,0065;60;60;60;Diagnostics & Research;46;0,0252;1,4583;0,1172;0,1535;0,2541
+SCHW;The Charles Schwab Corporation;large;Financial Services;89,89;USD;3;2;4;A+;1,0135;15,3658;0,6781;0,6793;0,0142;45;45;70;Capital Markets;35;-0,0152;1,7917;0,2965;0,3472;0,3859
+ACN;Accenture plc;large;Technology;256,63;USD;3;2;2;A++;0,984;17,8463;0,7876;0,689;0,0194;45;95;60;Information Technology Services;47;0,0053;2,2857;-0,0649;0,1596;0,2407
+SPGI;S&P Global Inc.;large;Financial Services;469,16;USD;3;2;3;A;0,9802;28,0263;1,2368;0,8077;0,008;70;55;85;Financial Data & Stock Exchanges;53;-0,0013;1,3333;0,1311;0,154;0,2546
+MO;Altria Group, Inc.;large;Consumer Defensive;79,28;USD;3;2;2;B++;0,4571;16,3464;0,7214;1,3579;0,0541;90;40;15;Tobacco;99;0,4014;2,6;-0,0612;0,0953;0,2264
+ADP;Automatic Data Processing, Inc.;large;Technology;320,06;USD;3;2;1;A;0,7982;28,3741;1,2522;0,9989;0,0212;85;100;65;Software - Application;37;0,1931;2,6;-0,0472;0,1189;0,1602
+MCK;McKesson Corporation;large;Healthcare;1073,8;USD;3;2;2;B++;0,5238;27,6967;1,2223;1,5059;0,0033;80;55;75;Medical Distribution;50;0,3159;1,5625;0,0936;0,0763;0,1124
+PH;Parker-Hannifin Corporation;large;Industrials;951,1;USD;3;2;3;A;1,0752;32,6726;1,4419;1,2433;0,0082;65;80;95;Specialty Industrial Machinery;77;0,0494;1,68;0,1999;0,1778;0,2123
+SYK;Stryker Corporation;large;Healthcare;316,29;USD;3;2;3;A;0,8435;33,6837;1,4865;0,818;0,0111;70;70;75;Medical Devices;34;-0,0949;1,8667;0,0693;0,2323;0,3395
+MRSH;Marsh & McLennan Companies, Inc.;large;Financial Services;215,28;USD;3;2;2;B++;0,7226;25,7512;1,1364;1,0108;0,0176;95;90;70;Insurance Brokers;59;0,1512;2,3913;-0,0223;0,2207;0,2367
+ICE;Intercontinental Exchange, Inc.;large;Financial Services;176,49;USD;3;2;2;B++;0,8518;24,045;1,0611;0,8084;0,0116;85;80;80;Financial Data & Stock Exchanges;53;0,1061;1,875;0,0966;0,2279;0,3187
+EMR;Emerson Electric Co.;large;Industrials;166,98;USD;3;2;2;A;1,069;34,8601;1,5384;1,1138;0,0135;65;15;55;Specialty Industrial Machinery;77;0,195;1,9;0,0966;0,2056;0,2888
+HWM;Howmet Aerospace Inc.;large;Industrials;228,64;USD;3;2;3;A+;1,0602;44,8314;1,9784;1,4488;0,0023;50;95;95;Aerospace & Defense;89;0,08;;0,2959;0,0609;0,1535
+ECL;Ecolab Inc.;large;Basic Materials;313,33;USD;3;2;2;B++;0,9437;42,6299;1,8813;1,1837;0,0093;80;60;35;Specialty Chemicals;58;0,1705;1,4167;0,0945;0,0368;0,127
+MNST;Monster Beverage Corporation;large;Consumer Defensive;45,15;USD;3;2;3;;0,6336;41,0455;1,8114;1,2024;0,0;80;80;55;Beverages - Non-Alcoholic;55;0,24;1,9231;0,1148;0,0184;0,1077
+MCO;Moody's Corporation;large;Financial Services;491,57;USD;3;2;3;A;1,1166;29,9921;1,3236;0,7895;0,0084;60;90;85;Financial Data & Stock Exchanges;53;0,0253;1,68;0,1334;0,1155;0,2127
+ITW;Illinois Tool Works Inc.;large;Industrials;288,23;USD;3;2;3;B++;0,8675;25,7119;1,1347;1,1241;0,0227;90;75;45;Specialty Industrial Machinery;77;0,1539;3,3125;0,0157;0,0656;0,0945
+CL;Colgate-Palmolive Company;large;Consumer Defensive;99,08;USD;3;2;3;B++;0,5087;38,5525;1,7013;1,286;0,0213;100;50;15;Household & Personal Products;24;0,2665;2,0;0,03;0,1779;0,267
+HON;Honeywell International Inc.;large;Industrials;232,74;USD;3;2;3;B++;0,8252;11,3698;0,5018;0,9115;0,0167;85;80;30;Sektor: Industrials;29;0,1115;2,0833;0,0908;-0,144;-0,1185
+GWW;W.W. Grainger, Inc.;large;Industrials;1480,64;USD;3;2;2;A+;0,8821;32,5344;1,4358;1,4373;0,0066;70;75;80;Industrial Distribution;82;0,4855;2,8947;-0,0193;0,0427;0,1329
+BSX;Boston Scientific Corporation;large;Healthcare;44,97;USD;3;2;4;A;0,8484;18,9747;0,8374;0,3349;0,0;70;60;70;Medical Devices;34;-0,5616;1,9032;0,1029;0,3161;0,4316
+TEL;TE Connectivity plc;large;Technology;216,61;USD;3;2;3;A+;1,1379;19,5673;0,8635;0,962;0,0141;60;35;65;Electronic Components;26;-0,1071;1,6842;0,1928;0,2059;0,2883
+O;Realty Income Corporation;large;Real Estate;60,25;USD;3;2;3;B+;0,5898;41,2671;1,8211;0,8592;0,054;100;65;10;REIT - Retail;31;0,0603;2,52;0,0593;0,0633;0,1518
+A;Agilent Technologies, Inc.;large;Healthcare;184,37;USD;3;2;1;A+;0,9802;35,8;1,5799;1,1606;0,0055;55;100;65;Diagnostics & Research;46;0,2102;1,7727;0,0817;0,1587;0,225
+WAB;Westinghouse Air Brake Technologies Corporation;large;Industrials;298,66;USD;3;2;2;B++;0,9998;37,1006;1,6373;1,3834;0,0042;70;90;60;Railroads;79;0,3239;;0,1197;0,166;0,1952
+AIG;American International Group, Inc.;large;Financial Services;80,25;USD;3;2;3;B++;0,7932;13,0914;0,5777;1,1659;0,0237;80;15;30;Insurance - Diversified;93;0,0342;2,3182;0,1084;0,1205;0,265
+FOXA;Fox Corporation;large;Communication Services;68,37;USD;3;2;3;A;0,7151;14,7349;0,6503;1,2072;0,0083;65;45;30;Entertainment;40;-0,0166;1,8095;0,1762;0,0869;0,1379
+HIG;The Hartford Insurance Group, Inc.;large;Financial Services;134,47;USD;3;2;3;B++;0,6712;9,0007;0,3972;0,9552;0,0184;95;100;70;Insurance - Diversified;93;0,0492;2,5;0,0811;-0,0047;0,0301
+ACGL;Arch Capital Group Ltd.;large;Financial Services;105,36;USD;3;2;3;B++;0,5875;8,6149;0,3802;1,0712;0,0;85;40;65;Insurance - Diversified;93;0,1696;2,3;0,0845;-0,0905;-0,0247
+RMD;ResMed Inc.;large;Healthcare;239,68;USD;3;2;3;A+;0,9111;21,8288;0,9633;0,7666;0,0105;45;80;75;Medical Instruments & Supplies;32;-0,0753;2,3;0,1029;0,1905;0,2558
+RJF;Raymond James Financial, Inc.;large;Financial Services;161,64;USD;3;2;3;A;1,0523;13,5718;0,5989;0,9978;0,0134;60;90;55;Asset Management;73;0,0122;2,4375;0,1273;0,2327;0,2813
+TDY;Teledyne Technologies Incorporated;large;Technology;673,8;USD;3;2;3;A;0,9117;30,8516;1,3615;1,2754;0,0;80;85;80;Scientific & Technical Instruments;44;0,1844;1,6923;0,1423;0,1343;0,1509
+VLTO;Veralto Corporation;large;Industrials;120,33;USD;3;2;1;A;0,6961;29,7111;1,3112;1,117;0,0043;90;90;10;Sektor: Industrials;29;0,1526;1,8235;0,0373;0,0974;0,1359
+CINF;Cincinnati Financial Corporation;large;Financial Services;188,6;USD;3;2;3;B++;0,6841;11,0228;0,4864;1,2259;0,0196;80;30;65;Insurance - Property & Casualty;23;0,1685;2,5;0,0224;-0,1697;-0,1579
+WRB;W. R. Berkley Corporation;large;Financial Services;76,89;USD;3;2;3;B++;0,5051;16,2558;0,7174;1,3061;0,0245;90;75;70;Insurance - Property & Casualty;23;0,159;3,3889;-0,0888;-0,0314;-0,0093
+CTSH;Cognizant Technology Solutions Corporation;large;Technology;66,02;USD;3;2;3;A+;0,9457;12,0474;0,5317;0,7455;0,02;50;95;10;Information Technology Services;47;-0,1837;2,3;0,0516;0,2586;0,2693
+EXPD;Expeditors International of Washington, Inc.;large;Industrials;206,97;USD;3;2;2;;0,8817;26,2986;1,1606;1,2943;0,0078;70;50;55;Integrated Freight & Logistics;84;0,2251;2,9444;-0,0104;0,1037;0,1469
+CHD;Church & Dwight Co., Inc.;large;Consumer Defensive;114,27;USD;3;2;2;B+;0,5263;35,0521;1,5469;0,9435;0,0108;95;45;20;Household & Personal Products;24;0,3057;2,25;-0,0213;0,0821;0,1761
+STE;STERIS plc;large;Healthcare;260,36;USD;3;2;2;A;0,8063;31,1808;1,376;0,8704;0,0101;65;80;55;Medical Devices;34;-0,0335;;0,0798;0,2091;0,3143
+XYL;Xylem Inc.;large;Industrials;100,37;USD;3;2;4;A;0,9362;22,255;0,9821;0,5828;0,0171;65;75;65;Specialty Industrial Machinery;77;-0,2884;2,0476;0,2392;0,2741;0,3844
+IEX;IDEX Corporation;large;Industrials;236,56;USD;3;2;3;B++;0,8851;32,8556;1,4499;1,2002;0,0123;85;85;60;Specialty Industrial Machinery;77;0,2961;;0,1115;0,1698;0,2111
+JKHY;Jack Henry & Associates, Inc.;large;Technology;174,54;USD;3;2;3;B++;0,6287;23,9753;1,058;0,8122;0,0105;80;90;25;Information Technology Services;47;-0,0354;1,7619;0,1498;0,0871;0,1551
+AOS;A. O. Smith Corporation;large;Industrials;66,97;USD;3;2;3;A;0,873;18,8648;0,8325;0,9337;0,0218;70;45;40;Specialty Industrial Machinery;77;-0,0294;2,9231;-0,007;0,028;0,1254
+BCPC;Balchem Corporation;small;Basic Materials;163,55;USD;3;2;3;B++;0,8153;30,9168;1,3644;0,7771;0,0059;80;85;40;Specialty Chemicals;58;0,1661;;0,3054;0,1142;0,2114
+FELE;Franklin Electric Co., Inc.;small;Industrials;101,11;USD;3;2;3;B++;0,8671;22,7213;1,0027;0,9335;0,0111;80;85;45;Specialty Industrial Machinery;77;0,0114;;0,261;0,2067;0,2672
+AZN.L;AstraZeneca PLC;europe;Healthcare;145,68;GBP;3;2;3;A;0,5231;27,3321;1,2062;0,8076;0,0164;80;70;45;Drug Manufacturers - General;56;0,0268;1,625;0,1316;0,2847;0,396
+SAP.DE;SAP SE;europe;Technology;191,06;EUR;3;2;3;A++;0,9473;28,0558;1,2381;0,632;0,0131;60;25;55;Software - Application;37;-0,0377;1,5517;0,2747;0,1687;0,2701
+MC.PA;LVMH Moët Hennessy - Louis Vuitton, Société Européenne;europe;Consumer Cyclical;396,65;EUR;3;2;5;A++;0,9764;17,9805;0,7935;0,6956;0,0328;55;75;85;Luxury Goods;39;-0,3667;2,0;0,2204;0,1695;0,1868
+AIR.PA;Airbus SE;europe;Industrials;200,85;EUR;3;2;3;A+;0,8479;25,75;1,1364;0,9676;0,0159;65;70;80;Aerospace & Defense;89;-0,0263;1,7917;0,1553;0,1357;0,1593
+SU.PA;Schneider Electric S.E.;europe;Industrials;231,3;EUR;3;2;5;A;1,081;27,8005;1,2269;1,0873;0,0182;60;90;90;Specialty Industrial Machinery;77;-0,0558;1,5217;0,3843;0,2157;0,3104
+RMS.PA;Hermès International Société en commandite par actions;europe;Consumer Cyclical;1301,0;EUR;3;2;5;A++;1,0561;30,2558;1,3352;0,6431;0,0138;55;75;90;Luxury Goods;39;-0,3913;2,5;0,1703;0,0316;0,1209
+ULVR.L;Unilever PLC;europe;Consumer Defensive;51,08;GBP;3;2;3;B++;0,4797;13,8428;0,6109;0,8874;0,0313;100;45;10;Household & Personal Products;24;0,0366;2,4;0,0423;-0,0259;0,0396
+RIO.L;Rio Tinto Group;europe;Basic Materials;61,71;GBP;3;2;4;A;0,8168;11,22;0,4951;1,145;0,0565;70;70;35;Other Industrial Metals & Mining;30;0,1445;2,1429;0,2339;0,1193;0,1591
+CFR.SW;Compagnie Financière Richemont SA;europe;Consumer Cyclical;177,1;CHF;3;2;3;A++;1,0566;26,8741;1,186;0,9078;0,0243;40;45;45;Luxury Goods;39;-0,016;1,7778;0,1767;0,2094;0,2815
+CS.PA;AXA SA;europe;Financial Services;46,39;EUR;3;2;3;B++;0,7187;12,4037;0,5474;1,3572;0,05;85;80;75;Insurance - Diversified;93;0,1763;1,7647;0,1329;0,0104;0,0396
+EL.PA;EssilorLuxottica Société anonyme;europe;Healthcare;171,7;EUR;3;2;4;A;0,8351;32,5189;1,4351;0,885;0,0233;70;95;45;Medical Instruments & Supplies;32;-0,3723;1,8261;0,2547;0,2101;0,3142
+LLOY.L;Lloyds Banking Group plc;europe;Financial Services;0,948;GBP;3;2;4;;0,8841;9,48;0,4184;1,0938;0,0423;70;55;25;Banks - Regional;85;0,0034;2,0;0,212;0,1626;0,2254
+RACE.MI;Ferrari N.V.;europe;Consumer Cyclical;375,4;EUR;3;2;3;A+;0,8855;39,3914;1,7384;0,9404;0,0096;65;85;85;Auto Manufacturers;97;0,0636;1,8333;0,0709;0,0143;0,1025
+HEIA.AS;Heineken N.V.;europe;Consumer Defensive;87,44;EUR;3;2;2;B+;0,6087;21,3268;0,9412;0,9634;0,0087;85;35;5;Beverages - Brewers;33;0,1651;1,8696;0,0383;0,2498;0,356
+SHL.DE;Siemens Healthineers AG;europe;Healthcare;44,62;EUR;3;2;3;B++;0,9659;22,6497;0,9995;0,7704;0,0224;70;55;10;Medical Devices;34;0,0064;2,05;0,0571;0,2463;0,3255
+RWE.DE;RWE Aktiengesellschaft;europe;Utilities;60,96;EUR;3;2;3;B++;0,5659;61,5758;2,7174;6,8555;0,0197;75;25;85;Utilities - Diversified;52;0,307;1,5556;0,1552;-0,186;-0,0785
+ELE.MC;Endesa, S.A.;europe;Utilities;44,71;EUR;3;2;3;B+;0,5869;18,7857;0,829;1,6447;0,0354;95;25;65;Utilities - Regulated Electric;51;0,4447;3,7391;-0,1731;-0,0679;0,0544
+BN.PA;Danone S.A.;europe;Consumer Defensive;69,3;EUR;3;2;3;B++;0,3959;22,947;1,0127;0,7504;0,0325;100;40;15;Packaged Foods;83;-0,1269;2,0;0,1328;0,2931;0,4161
+GIVN.SW;Givaudan SA;europe;Basic Materials;4233,0;CHF;3;2;2;B++;0,7369;41,2171;1,8189;1,2508;0,017;75;80;40;Specialty Chemicals;58;0,2202;2,5556;-0,0891;0,0198;0,1073
+TSCO.L;Tesco PLC;europe;Consumer Defensive;5,51;GBP;3;2;3;B+;0,5333;18,3667;0,8105;1,2317;0,0268;95;85;45;Grocery Stores;65;0,2254;2,0667;0,0194;0,0719;0,1358
+PST.MI;Poste Italiane S.p.A.;europe;Industrials;24,08;EUR;3;2;4;B++;0,8166;7,0409;0,3107;0,9056;0,0532;90;90;90;Integrated Freight & Logistics;84;0,1944;1,5625;0,2451;-0,0199;0,0148
+SAND.ST;Sandvik AB (publ);europe;Industrials;344,2;SEK;3;2;4;A;1,0452;22,6298;0,9987;1,0963;0,0174;60;55;60;Specialty Industrial Machinery;77;0,1854;2,4762;0,1512;0,2099;0,2321
+HLN.L;Haleon plc;europe;Healthcare;3,685;GBP;3;2;3;B++;0,39;20,4722;0,9035;0,872;0,0198;90;70;5;Drug Manufacturers - Specialty & Generic;21;-0,0584;2,2222;0,0258;0,1596;0,2113
+HNR1.DE;Hannover Rück SE;europe;Financial Services;294,4;EUR;3;2;3;B++;0,6096;12,9577;0,5718;1,025;0,0425;90;65;70;Insurance - Reinsurance;18;0,1667;2,7857;-0,0258;0,0975;0,1653
+AD.AS;Koninklijke Ahold Delhaize N.V.;europe;Consumer Defensive;35,68;EUR;3;2;3;B+;0,543;13,8295;0,6103;0,9713;0,0348;95;55;45;Grocery Stores;65;-0,0331;2,4737;0,0531;0,0962;0,1341
+DSY.PA;Dassault Systèmes SE;europe;Technology;23,43;EUR;3;2;3;A+;0,9666;23,6667;1,0444;0,5348;0,0115;50;90;35;Software - Application;37;0,059;2,65;0,0886;0,2905;0,4027
+KNIN.SW;Kuehne + Nagel International AG;europe;Industrials;226,2;CHF;3;2;3;B++;0,7961;27,5854;1,2174;1,2176;0,0265;70;50;35;Integrated Freight & Logistics;84;0,4589;3,4;-0,0276;0,0896;0,1611
+TEN.MI;Tenaris S.A.;europe;Energy;26,67;EUR;3;2;3;A+;0,691;15,875;0,7006;2,0234;0,0412;50;35;55;Oil & Gas Equipment & Services;54;0,4789;2,1333;0,1452;-0,0167;0,0795
+AMS.MC;Amadeus IT Group, S.A.;europe;Technology;63,22;EUR;3;2;3;B++;0,8739;20,328;0,8971;0,8714;0,0244;75;70;25;Information Technology Services;47;-0,0262;1,8261;0,1388;0,2057;0,2729
+PUB.PA;Publicis Groupe S.A.;europe;Communication Services;105,65;EUR;3;2;3;A;0,8941;16,4308;0,7251;1,1985;0,0355;70;75;25;Advertising Agencies;94;0,1951;1,625;0,1009;0,1582;0,1828
+SGSN.SW;SGS SA;europe;Industrials;104,75;CHF;3;2;3;B+;0,7225;30,8088;1,3596;1,1192;0,0305;90;85;10;Consulting Services;49;0,1465;2,579;0,0089;0,1658;0,202
+ALFA.ST;Alfa Laval AB (publ);europe;Industrials;557,2;SEK;3;2;4;A;0,9139;27,9859;1,235;1,137;0,0162;70;90;80;Specialty Industrial Machinery;77;0,1042;2,5;0,069;0,1371;0,1586
+META;Meta Platforms, Inc.;large;Communication Services;625,7;USD;3;3;3;A++;1,2726;20,6434;0,911;0,9783;0,0034;20;55;85;Internet Content & Information;69;-0,0909;1,4032;0,3493;0,1715;0,216
+AVGO;Broadcom Inc.;large;Technology;317,18;USD;3;3;4;A;1,5383;38,4461;1,6966;0,9424;0,0082;20;25;100;Semiconductors;20;-0,2418;1,28;0,6368;0,2546;0,3928
+GE;GE Aerospace;large;Industrials;336,82;USD;3;3;3;A;1,0785;38,4937;1,6988;1,4664;0,0053;45;25;55;Aerospace & Defense;89;0,1445;1,5217;0,1235;-0,0725;0,0383
+MS;Morgan Stanley;large;Financial Services;169,9;USD;3;3;4;B++;1,1557;13,4734;0,5946;0,9599;0,0253;60;55;90;Capital Markets;35;0,0512;2,3077;0,2408;0,1667;0,1882
+AMAT;Applied Materials, Inc.;large;Technology;321,6;USD;3;3;4;A++;1,5278;25,4834;1,1246;1,1474;0,0064;15;60;90;Semiconductor Equipment & Materials;5;0,2459;1,45;0,7214;0,2892;0,3639
+AMGN;Amgen Inc.;large;Healthcare;485,35;USD;3;3;1;B+;0,6261;28,1362;1,2417;1,3643;0,0208;70;40;50;Drug Manufacturers - General;56;0,4242;2,6;-0,0857;0,1819;0,2523
+LRCX;Lam Research Corporation;large;Technology;196,5;USD;3;3;5;A++;1,6602;29,2846;1,2923;1,0567;0,006;15;55;95;Semiconductor Equipment & Materials;5;0,2668;1,3824;0,8188;0,2707;0,3912
+NFLX;Netflix, Inc.;large;Communication Services;57,98;USD;3;3;5;A+;1,2537;16,7572;0,7395;0,5027;0,0;20;70;85;Entertainment;40;-0,3674;1,9216;0,4582;0,2941;0,4077
+WFC;Wells Fargo & Company;large;Financial Services;80,59;USD;3;3;4;A;0,986;11,3029;0,4988;0,9537;0,0236;55;80;30;Banks - Diversified;95;-0,0446;1,8214;0,1992;0,1357;0,1997
+GS;The Goldman Sachs Group, Inc.;large;Financial Services;819,5;USD;3;3;4;B++;1,1609;11,7829;0,52;0,9388;0,0232;60;50;75;Capital Markets;35;0,028;2,3462;0,2479;0,1833;0,2368
+IBM;International Business Machines Corporation;large;Technology;270,61;USD;3;3;3;B++;0,8448;21,241;0,9374;0,7847;0,0249;50;35;35;Information Technology Services;47;-0,1882;2,2308;-0,0381;0,113;0,2443
+VZ;Verizon Communications Inc.;large;Communication Services;48,45;USD;3;3;3;B+;0,4941;12,3597;0,5454;1,2149;0,0581;85;40;15;Telecom Services;64;0,1689;2,25;0,0341;0,1819;0,2193
+C;Citigroup Inc.;large;Financial Services;116,59;USD;3;3;4;A;1,1229;11,5094;0,5079;1,0545;0,0218;50;45;60;Banks - Diversified;95;0,116;1,6;0,2819;0,1932;0,2505
+KLAC;KLA Corporation;large;Technology;145,65;USD;3;3;4;A+;1,5207;31,732;1,4004;0,9811;0,006;15;60;100;Semiconductor Equipment & Materials;5;0,1446;1,7586;0,4761;0,2111;0,3169
+TMUS;T-Mobile US, Inc.;large;Communication Services;168,17;USD;3;3;3;B+;0,6547;16,217;0,7157;0,7235;0,0252;75;50;80;Telecom Services;64;-0,2147;1,6786;0,3332;0,3333;0,5166
+NEE;NextEra Energy, Inc.;large;Utilities;87,44;USD;3;3;3;B;0,6678;15,755;0,6953;0,7179;0,0285;70;50;75;Utilities - Regulated Electric;51;0,0688;1,9091;0,0786;0,1526;0,2243
+QCOM;QUALCOMM Incorporated;large;Technology;161,97;USD;3;3;3;A+;1,3827;12,5656;0,5545;0,6656;0,0225;25;30;60;Semiconductors;20;-0,039;2,6216;0,1437;0,0917;0,1599
+ISRG;Intuitive Surgical, Inc.;large;Healthcare;421,63;USD;3;3;3;;1,1965;51,9889;2,2943;0,7789;0,0;40;100;85;Medical Instruments & Supplies;32;-0,213;1,7143;0,1567;0,0632;0,1565
+LMT;Lockheed Martin Corporation;large;Industrials;627,11;USD;3;3;2;B++;0,5813;22,2695;0,9828;1,0698;0,0222;65;60;45;Aerospace & Defense;89;0,2768;2,1154;0,0538;0,1727;0,2117
+APP;AppLovin Corporation;large;Communication Services;387,49;USD;3;3;3;A+;1,9777;26,0936;1,1515;0,9338;0,0;5;40;85;Advertising Agencies;94;-0,4346;1,5588;0,1926;0,2333;0,3415
+LOW;Lowe's Companies, Inc.;large;Consumer Cyclical;239,53;USD;3;3;3;B+;0,9156;19,9608;0,8809;1,0025;0,0205;65;70;55;Sektor: Consumer Cyclical;67;-0,0764;1,9143;0,0433;0,0481;0,0641
+SBUX;Starbucks Corporation;large;Consumer Cyclical;109,37;USD;3;3;2;B+;0,9587;49,4887;2,184;1,3459;0,0228;45;45;25;Restaurants;48;0,2609;2,3243;0,0202;0,1243;0,2209
+BKNG;Booking Holdings Inc.;large;Consumer Cyclical;150,5;USD;3;3;5;B++;1,0909;16,3232;0,7204;0,6415;0,0084;45;60;35;Travel Services;17;-0,2215;1,5556;0,429;0,3598;0,4169
+SO;The Southern Company;large;Utilities;95,82;USD;3;3;3;B;0,4717;21,8767;0,9654;1,0475;0,0315;100;90;30;Utilities - Regulated Electric;51;0,0966;2,5652;0,0162;0,1287;0,1599
+COF;Capital One Financial Corporation;large;Financial Services;177,09;USD;3;3;4;A+;1,1669;11,0612;0,4881;1,0206;0,0181;40;50;40;Credit Services;62;-0,1147;1,5;0,4226;0,1957;0,529
+MAR;Marriott International, Inc.;large;Consumer Cyclical;423,03;USD;3;3;2;B;0,9476;42,1765;1,8613;1,6746;0,0068;65;55;90;Lodging;80;0,4319;2,2759;0,0045;0,0412;0,1247
+FTNT;Fortinet, Inc.;large;Technology;178,25;USD;3;3;2;A++;1,2074;58,2516;2,5707;1,449;0,0;15;70;95;Software - Infrastructure;19;0,3672;;-0,1863;-0,0139;0,0726
+PWR;Quanta Services, Inc.;large;Industrials;654,85;USD;3;3;3;B++;1,0784;51,9722;2,2936;1,2455;0,0007;40;85;100;Engineering & Construction;57;0,1752;1,4375;0,1755;0,0948;0,1908
+DUK;Duke Energy Corporation;large;Utilities;132,17;USD;3;3;3;B;0,4606;19,3231;0,8527;0,8507;0,0325;100;65;20;Utilities - Regulated Electric;51;0,1253;2,1304;0,0216;0,0867;0,1953
+UPS;United Parcel Service, Inc.;large;Industrials;119,1;USD;3;3;2;B++;0,8988;22,6857;1,0011;1,2639;0,0551;60;50;10;Integrated Freight & Logistics;84;0,1958;2,1724;-0,0257;0,1422;0,2369
+GLW;Corning Incorporated;large;Technology;112,93;USD;3;3;4;B++;1,137;45,7206;2,0177;1,1196;0,0099;25;25;75;Electronic Components;26;0,241;1,4737;0,5221;0,1586;0,2594
+WM;Waste Management, Inc.;large;Industrials;244,42;USD;3;3;3;B;0,5272;32,0761;1,4155;1,0727;0,0116;95;80;80;Waste Management;78;0,1203;1,75;0,0508;0,1013;0,1628
+CSX;CSX Corporation;large;Industrials;52,36;USD;3;3;2;B+;0,8395;26,8513;1,185;1,4742;0,0107;85;95;60;Railroads;79;0,3655;1,92;0,0276;0,0802;0,1241
+HCA;HCA Healthcare, Inc.;large;Healthcare;470,63;USD;3;3;3;B;0,8059;15,6096;0,6889;1,1328;0,0065;55;75;70;Medical Care Facilities;9;0,024;2,1538;0,032;0,0087;0,0298
+NOW;ServiceNow, Inc.;large;Technology;84,46;USD;3;3;5;A++;1,3692;60,7626;2,6815;0,5533;0,0;15;30;90;Software - Application;37;-0,4032;1,449;0,8261;0,2515;0,3614
+MSI;Motorola Solutions, Inc.;large;Technology;566,97;USD;3;3;1;B+;0,7977;45,1769;1,9937;1,434;0,0085;85;65;95;Communication Equipment;8;0,3902;1,6429;-0,0333;0,1133;0,2102
+CEG;Constellation Energy Corporation;large;Utilities;248,05;USD;3;3;4;A;1,149;19,9397;0,88;1,0381;0,0069;15;20;100;Utilities - Independent Power Producers;90;-0,3023;1,72;0,3621;0,1464;0,3049
+USB;U.S. Bancorp;large;Financial Services;56,72;USD;3;3;3;B++;1,0275;11,035;0,487;0,954;0,037;55;70;30;Banks - Regional;85;0,2044;1,7917;0,2121;0,1685;0,1919
+CMCSA;Comcast Corporation;large;Communication Services;24,45;USD;3;3;3;B+;0,7258;7,7373;0,3415;0,7866;0,054;70;55;10;Telecom Services;64;0,004;2,6296;0,1443;0,1016;0,2783
+PNC;The PNC Financial Services Group, Inc.;large;Financial Services;212,82;USD;3;3;4;B++;1,0021;11,3323;0,5001;0,9568;0,0348;60;75;65;Banks - Regional;85;0,1766;1,8261;0,2358;0,1633;0,1958
+ADBE;Adobe Inc.;large;Technology;218,6;USD;3;3;4;A+;1,2419;12,2055;0,5386;0,3111;0,0;30;75;65;Software - Application;37;-0,3089;2,9744;0,2106;0,5255;0,6594
+SHW;The Sherwin-Williams Company;large;Basic Materials;362,5;USD;3;3;3;B+;0,9222;33,1656;1,4636;1,032;0,0088;65;80;70;Specialty Chemicals;58;0,0404;2,069;0,0313;0,0809;0,1546
+JCI;Johnson Controls International plc;large;Industrials;144,29;USD;3;3;3;B++;1,0172;29,7505;1,3129;1,1936;0,0083;60;45;65;Building Products & Equipment;86;0,1923;2,0435;0,2076;0,1873;0,2666
+CDNS;Cadence Design Systems, Inc.;large;Technology;292,62;USD;3;3;4;A+;1,2493;58,175;2,5673;0,8662;0,0;35;85;100;Software - Application;37;-0,0522;1,32;0,4076;0,098;0,1944
+HLT;Hilton Worldwide Holdings Inc.;large;Consumer Cyclical;369,84;USD;3;3;2;B;0,9262;49,2463;2,1733;1,4081;0,0016;80;65;100;Lodging;80;0,3626;1,8966;0,0154;0,0527;0,1449
+NOC;Northrop Grumman Corporation;large;Industrials;586,8;USD;3;3;3;B++;0,5432;18,5227;0,8174;1,0544;0,0166;65;30;55;Aerospace & Defense;89;-0,032;1,8889;0,0877;-0,0172;0,0586
+VRT;Vertiv Holdings Co;large;Industrials;191,54;USD;3;3;4;A;1,779;35,8019;1,58;0,9468;0,0015;10;30;95;Electrical Equipment & Parts;63;-0,0319;1,4375;0,696;0,2241;0,3314
+DASH;DoorDash, Inc.;large;Consumer Cyclical;171,39;USD;3;3;4;A+;1,5427;71,1162;3,1384;;0,0;15;75;55;Internet Retail;12;-0,2015;;0,461;;
+FDX;FedEx Corporation;large;Industrials;324,28;USD;3;3;3;A;0,9391;17,4814;0,7715;1,6041;0,0147;50;90;40;Integrated Freight & Logistics;84;0,4178;1,7241;0,0931;-0,0319;-0,0123
+RSG;Republic Services, Inc.;large;Industrials;251,3;USD;3;3;2;B+;0,5758;34,9513;1,5424;1,2004;0,0101;100;95;90;Waste Management;78;0,1537;;0,0243;0,0124;0,0665
+KMI;Kinder Morgan, Inc.;large;Energy;33,23;USD;3;3;3;B;0,6806;20,5123;0,9052;1,193;0,0357;80;80;55;Oil & Gas Midstream;15;0,1195;2,04;0,1244;0,0087;0,0416
+SPG;Simon Property Group, Inc.;large;Real Estate;232,59;USD;3;3;2;B;0,9137;16,8056;0,7416;0,9685;0,0383;75;45;45;REIT - Retail;31;0,3092;2,4762;0,0265;-0,1408;-0,1002
+AJG;Arthur J. Gallagher & Co.;large;Financial Services;290,77;USD;3;3;2;B+;0,7103;44,3924;1,9591;0,9915;0,0072;75;55;100;Insurance Brokers;59;0,1855;;0,0369;0,2248;0,3317
+SLB;SLB N.V.;large;Energy;48,43;USD;3;3;3;A;0,8501;23,5097;1,0375;1,4161;0,0244;25;60;20;Oil & Gas Equipment & Services;54;0,3193;1,5333;0,2845;0,1231;0,1621
+INTU;Intuit Inc.;large;Technology;276,65;USD;3;3;5;A+;1,1117;15,7456;0,6949;0,2983;0,018;30;95;90;Software - Application;37;-0,4859;2,1429;0,2876;0,4361;0,5606
+AON;Aon plc;large;Financial Services;333,37;USD;3;3;3;B+;0,6993;18,2469;0,8052;0,7384;0,0074;85;70;75;Insurance Brokers;59;-0,0228;2,1429;0,102;0,1687;0,2004
+CI;The Cigna Group;large;Healthcare;273,82;USD;3;3;3;B+;0,5591;12,0732;0,5328;0,8129;0,0228;70;40;20;Healthcare Plans;6;0,1248;1,75;0,2578;0,3166;0,4366
+AEP;American Electric Power Company, Inc.;large;Utilities;129,68;USD;3;3;3;B;0,5033;21,0178;0,9275;1,1585;0,0295;95;70;40;Utilities - Regulated Electric;51;0,1012;1,8261;0,0952;0,0079;0,0627
+KMB;Kimberly-Clark Corporation;large;Consumer Defensive;109,77;USD;3;3;3;B+;0,5417;20,9086;0,9227;0,9587;0,035;95;50;15;Household & Personal Products;24;0,0937;2,5;0,076;0,1689;0,2111
+COR;Cencora, Inc.;large;Healthcare;358,81;USD;3;3;2;B+;0,5652;19,9894;0,8821;0,7721;0,0069;90;35;65;Medical Distribution;50;-0,0121;1,7857;0,082;0,1363;0,2791
+NXPI;NXP Semiconductors N.V.;large;Technology;268,6;USD;3;3;3;B++;1,259;21,133;0,9326;0,9907;0,0151;30;85;55;Semiconductors;20;0,1085;1,9333;0,1219;0,2146;0,3287
+TDG;TransDigm Group Incorporated;large;Industrials;1216,82;USD;3;3;3;B+;0,9934;34,267;1,5122;0,8533;0,0;70;95;80;Aerospace & Defense;89;-0,1113;2,087;0,1886;0,1887;0,293
+NDAQ;Nasdaq, Inc.;large;Financial Services;111,24;USD;3;3;2;B+;0,9127;29,9032;1,3196;1,1147;0,008;75;50;80;Financial Data & Stock Exchanges;53;0,1994;1,8333;0,0372;0,1733;0,2215
+D;Dominion Energy, Inc.;large;Utilities;69,17;USD;3;3;3;C++;0,5402;22,8284;1,0074;1,0349;0,029;90;60;20;Utilities - Regulated Electric;51;0,2093;2,5625;0,018;0,1038;0,2552
+BDX;Becton, Dickinson and Company;large;Healthcare;217,58;USD;3;3;1;B+;0,6349;43,0;1,8976;1,3325;0,0183;85;70;15;Medical Instruments & Supplies;32;0,4243;2,0;0,0394;0,3147;0,4284
+NUE;Nucor Corporation;large;Basic Materials;274,16;USD;3;3;2;A+;1,1491;17,4736;0,7711;1,3093;0,0082;30;50;45;Steel;81;0,5543;1,4706;0,1109;0,0438;0,2936
+IDXX;IDEXX Laboratories, Inc.;large;Healthcare;721,02;USD;3;3;2;A+;1,0803;48,5863;2,1441;1,034;0,0;35;85;90;Diagnostics & Research;46;-0,0533;2,1429;-0,0053;-0,0371;0,0474
+SRE;Sempra;large;Utilities;81,83;USD;3;3;3;B;0,6809;17,5225;0,7733;0,8488;0,032;80;45;20;Utilities - Diversified;52;-0,1118;1,5238;0,1817;0,2206;0,3371
+NKE;NIKE, Inc.;large;Consumer Cyclical;34,74;USD;3;3;5;A+;1,0466;16,7019;0,7371;0,4887;0,0472;35;45;15;Footwear & Accessories;13;-0,3986;2,9318;0,0514;0,0383;0,1252
+XEL;Xcel Energy Inc.;large;Utilities;81,76;USD;3;3;3;C++;0,5407;19,0583;0,8411;0,9307;0,0287;90;95;45;Utilities - Regulated Electric;51;0,0643;1,45;0,1114;0,1636;0,1952
+ETR;Entergy Corporation;large;Utilities;109,97;USD;3;3;3;C++;0,6216;25,1648;1,1105;1,1599;0,0236;95;25;65;Utilities - Regulated Electric;51;0,1946;1,7083;0,1012;0,0826;0,1459
+HUM;Humana Inc.;large;Healthcare;429,61;USD;3;3;2;B++;0,6581;42,0362;1,8551;1,6502;0,0082;30;50;45;Healthcare Plans;6;0,7041;1,6923;0,1904;0,1622;0,2148
+ADSK;Autodesk, Inc.;large;Technology;241,85;USD;3;3;3;B++;1,2192;30,0435;1,3258;0,5748;0,0;35;85;75;Software - Application;37;-0,1468;1,5;0,2722;0,2635;0,3744
+COHR;Coherent Corp.;large;Technology;244,3;USD;3;3;4;A;1,8764;50,5797;2,2321;;0,0;10;25;65;Scientific & Technical Instruments;44;0,0606;1,5185;0,5027;;
+DVN;Devon Energy Corporation;large;Energy;43,59;USD;3;3;3;B++;0,7608;10,2324;0,4516;1,2114;0,0257;25;60;20;Oil & Gas E&P;38;0,1552;1,3214;0,3722;0,056;0,0898
+KDP;Keurig Dr Pepper Inc.;large;Consumer Defensive;35,16;USD;3;3;2;B+;0,5232;31,6757;1,3979;1,1967;0,0262;90;40;25;Beverages - Non-Alcoholic;55;0,3174;1,9048;0,1028;0,2982;0,4487
+LHX;L3Harris Technologies, Inc.;large;Industrials;270,15;USD;3;3;3;B+;0,7663;25,1536;1,11;0,8473;0,0139;70;95;80;Aerospace & Defense;89;-0,0553;1,875;0,2321;0,2295;0,3163
+PYPL;PayPal Holdings, Inc.;large;Financial Services;57,51;USD;3;3;3;A;1,2474;10,9752;0,4843;0,6311;0,0073;20;65;60;Credit Services;62;-0,0404;3,0222;-0,0075;0,1817;0,3086
+BKR;Baker Hughes Company;large;Energy;48,91;USD;3;3;4;A+;0,8155;16,8076;0,7417;1,0036;0,0188;35;30;35;Oil & Gas Equipment & Services;54;-0,0165;1,56;0,4167;0,002;0,0435
+EBAY;eBay Inc.;large;Consumer Cyclical;108,01;USD;3;3;3;B++;0,9459;23,583;1,0407;1,6923;0,0086;50;20;55;Internet Retail;12;0,4924;2,4688;0,1782;0,0629;0,1615
+MSCI;MSCI Inc.;large;Financial Services;660,72;USD;3;3;2;B+;1,0912;34,9402;1,5419;0,9295;0,0124;50;75;85;Financial Data & Stock Exchanges;53;0,2042;1,4737;0,0442;0,109;0,2053
+EXC;Exelon Corporation;large;Utilities;45,96;USD;3;3;3;C++;0,5386;17,9531;0,7923;1,0666;0,0274;90;100;25;Utilities - Regulated Electric;51;0,0702;2,7273;0,0457;0,0833;0,1182
+VTR;Ventas, Inc.;large;Real Estate;90,74;USD;3;3;3;B;0,6759;174,5;7,7008;;0,0225;75;30;35;REIT - Healthcare Facilities;36;0,1281;1,5652;0,1041;;
+STT;State Street Corporation;large;Financial Services;163,19;USD;3;3;3;B++;1,1062;13,3325;0,5884;1,2808;0,0211;60;55;60;Asset Management;73;0,3711;;0,1837;0,1495;0,1853
+TTWO;Take-Two Interactive Software, Inc.;large;Communication Services;232,38;USD;3;3;3;B+;0,8854;;;;0,0;50;15;45;Sektor: Communication Services;76;-0,1332;1,2143;0,2378;;
+ED;Consolidated Edison, Inc.;large;Utilities;121,69;USD;3;3;2;B;0,4026;19,5643;0,8634;1,0833;0,0292;100;45;20;Utilities - Regulated Electric;51;0,2576;3,2105;-0,0721;0,0572;0,0838
+ROK;Rockwell Automation, Inc.;large;Industrials;402,62;USD;3;3;3;B++;1,1113;32,1069;1,4169;0,9713;0,0139;50;45;70;Specialty Industrial Machinery;77;-0,0613;2,2857;0,107;0,131;0,229
+FIX;Comfort Systems USA, Inc.;large;Industrials;1183,17;USD;3;3;4;A+;1,2759;25,5544;1,1277;1,3039;0,0029;20;45;95;Engineering & Construction;57;0,0174;1,5714;0,4694;0,1369;0,2131
+AMP;Ameriprise Financial, Inc.;large;Financial Services;497,53;USD;3;3;3;B+;1,1151;11,2056;0,4945;0,876;0,0135;60;65;95;Asset Management;73;0,0615;;0,0958;0,1846;0,2056
+PRU;Prudential Financial, Inc.;large;Financial Services;119,21;USD;3;3;3;B+;0,9527;10,8967;0,4809;0,806;0,047;75;30;30;Insurance - Life;45;0,1096;3,4737;-0,028;0,2663;0,3225
+PAYX;Paychex, Inc.;large;Technology;116,29;USD;3;3;3;B+;0,8234;23,0734;1,0182;0,8278;0,04;80;95;40;Software - Application;37;0,0912;2,9048;-0,0014;0,2316;0,266
+SYY;Sysco Corporation;large;Consumer Defensive;83,38;USD;3;3;3;B;0,6418;22,1755;0,9786;1,0939;0,0261;85;85;15;Sektor: Consumer Defensive;25;0,0819;;0,0944;0,2429;0,2655
+KR;The Kroger Co.;large;Consumer Defensive;70,3;USD;3;3;3;B;0,4688;14,2596;0,6293;0,9105;0,0211;70;35;35;Grocery Stores;65;0,0982;1,96;0,0248;0,2143;0,335
+CBRE;CBRE Group, Inc.;large;Real Estate;136,08;USD;3;3;3;B++;1,0066;29,1392;1,2859;1,0124;0,0;55;55;65;Sektor: Real Estate;74;-0,1576;;0,2511;0,2696;0,3987
+WEC;WEC Energy Group, Inc.;large;Utilities;119,32;USD;3;3;3;C++;0,5017;21,6945;0,9574;1,0121;0,0319;95;85;30;Utilities - Regulated Electric;51;0,1245;2,45;0,0145;0,1314;0,1544
+BIIB;Biogen Inc.;large;Healthcare;301,54;USD;3;3;1;A;0,6459;130,5368;5,7607;7,5654;0,0;45;30;10;Drug Manufacturers - General;56;0,3698;1,8056;-0,0834;0,084;0,1993
+ODFL;Old Dominion Freight Line, Inc.;large;Industrials;181,92;USD;3;3;3;A+;1,0609;32,6607;1,4413;1,0135;0,0064;35;95;95;Trucking;7;0,0675;2,1667;0,1761;0,1122;0,1926
+GEHC;GE HealthCare Technologies Inc.;large;Healthcare;84,09;USD;3;3;2;B++;1,028;17,778;0,7846;0,9894;0,0017;50;55;5;Medical Devices;34;-0,0341;1,8261;0,0564;0,086;0,1538
+VMC;Vulcan Materials Company;large;Basic Materials;292,15;USD;3;3;3;B++;0,8527;34,574;1,5258;0,9844;0,0071;75;65;30;Building Materials;105;-0,0357;1,875;0,0735;0,0448;0,1358
+MTD;Mettler-Toledo International Inc.;large;Healthcare;1711,17;USD;3;3;2;B;1,0574;36,7914;1,6236;1,1198;0,0;50;85;65;Diagnostics & Research;46;0,2172;;0,0154;0,02;0,1015
+NTAP;NetApp, Inc.;large;Technology;172,42;USD;3;3;3;B++;1,1887;21,9923;0,9705;1,3868;0,0121;30;65;75;Software - Infrastructure;19;0,4649;2,421;0,1901;0,1685;0,2196
+PCG;PG&E Corporation;large;Utilities;14,57;USD;3;3;3;C++;0,6255;10,7926;0,4763;0,7215;0,0137;65;95;5;Utilities - Regulated Electric;51;-0,1333;2,0588;0,2418;0,3248;0,3745
+AEE;Ameren Corporation;large;Utilities;113,76;USD;3;3;3;C++;0,5653;19,7843;0,8731;1,0462;0,026;95;85;45;Utilities - Regulated Electric;51;0,1622;1,8947;0,0498;0,0533;0,0676
+ZTS;Zoetis Inc.;large;Healthcare;81,5;USD;3;3;3;B++;0,8475;13,8605;0,6117;0,4182;0,026;55;100;60;Drug Manufacturers - Specialty & Generic;21;-0,3157;2,5;0,1005;0,2131;0,3165
+STLD;Steel Dynamics, Inc.;large;Basic Materials;232,91;USD;3;3;3;A;1,1982;17,2016;0,7591;1,7462;0,009;25;70;90;Steel;81;0,3636;2,0;0,1612;0,0263;0,2476
+LH;Labcorp Holdings Inc.;large;Healthcare;381,83;USD;3;3;1;B+;0,7008;31,1698;1,3755;1,2887;0,0075;80;30;25;Diagnostics & Research;46;0,4292;1,5882;0,024;0,1843;0,27
+AWK;American Water Works Company, Inc.;large;Utilities;157,04;USD;3;3;2;C++;0,5775;27,1696;1,199;1,0182;0,0224;85;100;20;Sektor: Utilities;75;0,1846;2,8333;-0,0996;0,0855;0,1436
+MTB;M&T Bank Corporation;large;Financial Services;206,98;USD;3;3;4;B++;0,8701;10,814;0,4772;0,9983;0,0304;55;65;55;Banks - Regional;85;0,139;2,7273;0,1893;0,1025;0,1546
+KHC;The Kraft Heinz Company;large;Consumer Defensive;25,54;USD;3;3;3;B+;0,4448;;;;0,047;85;15;5;Packaged Foods;83;0,0634;3,0526;-0,0142;0,0999;0,1379
+EME;EMCOR Group, Inc.;large;Industrials;669,82;USD;3;3;4;A;1,0687;19,3646;0,8546;1,2393;0,0024;45;85;95;Engineering & Construction;57;-0,0222;;0,3072;0,1062;0,1683
+OTIS;Otis Worldwide Corporation;large;Industrials;79,24;USD;3;3;3;C++;0,7949;19,7114;0,8699;0,8015;0,022;90;70;25;Specialty Industrial Machinery;77;-0,0713;2,4;0,1076;0,2005;0,2146
+DGX;Quest Diagnostics Incorporated;large;Healthcare;270,37;USD;3;3;1;B;0,5424;26,9293;1,1884;1,4884;0,0125;90;80;50;Diagnostics & Research;46;0,4242;2,0588;-0,0475;0,0584;0,0749
+ATO;Atmos Energy Corporation;large;Utilities;172,64;USD;3;3;3;B+;0,5853;20,3345;0,8974;1,0179;0,0237;100;100;30;Utilities - Regulated Gas;87;0,0288;2,7143;0,0637;0,1064;0,1316
+DTE;DTE Energy Company;large;Utilities;138,06;USD;3;3;3;C+;0,5377;21,0457;0,9288;1,1612;0,0338;100;75;20;Utilities - Regulated Electric;51;0,0648;2,0588;0,1017;0,0797;0,1275
+FE;FirstEnergy Corp.;large;Utilities;47,35;USD;3;3;3;C+;0,4968;22,8744;1,0095;0,9581;0,0389;95;40;40;Utilities - Regulated Electric;51;0,0756;2,0556;0,0884;0,2896;0,4066
+CPRT;Copart, Inc.;large;Industrials;28,38;USD;3;3;4;;0,9195;19,047;0,8406;0,6011;0,0;65;90;90;Specialty Business Services;88;-0,1748;2,1538;0,355;0,1558;0,2466
+CNP;CenterPoint Energy, Inc.;large;Utilities;41,88;USD;3;3;3;C+;0,6013;24,069;1,0622;1,2124;0,0224;95;75;30;Utilities - Regulated Electric;51;0,0761;2,0952;0,0538;0,1057;0,1446
+ES;Eversource Energy;large;Utilities;72,25;USD;3;3;3;C+;0,5802;19,0633;0,8413;0,8983;0,0431;85;15;25;Utilities - Regulated Electric;51;0,0948;2,7778;0,0048;0,1259;0,215
+PPL;PPL Corporation;large;Utilities;35,82;USD;3;3;3;C++;0,5914;20,5862;0,9085;0,8007;0,0315;95;70;15;Utilities - Regulated Electric;51;0,0915;1,6316;0,1276;0,255;0,289
+HAL;Halliburton Company;large;Energy;31,66;USD;3;3;4;B++;0,8597;13,3025;0,587;0,953;0,0215;20;35;20;Oil & Gas Equipment & Services;54;0,1346;1,6786;0,3759;0,2019;0,297
+VRSK;Verisk Analytics, Inc.;large;Industrials;202,52;USD;3;3;3;B+;0,7165;30,6848;1,3541;0,7728;0,0096;70;45;55;Consulting Services;49;-0,066;;0,1567;0,1417;0,2411
+CASY;Casey's General Stores, Inc.;large;Consumer Cyclical;722,52;USD;3;3;3;B+;0,699;34,8035;1,5359;1,6619;0,0034;60;75;90;Specialty Retail;71;0,2168;1,6364;0,0909;-0,0589;0,0182
+TPR;Tapestry, Inc.;large;Consumer Cyclical;128,29;USD;3;3;3;B++;1,0389;16,4897;0,7277;1,0719;0,0098;30;20;40;Luxury Goods;39;0,1526;1,7727;0,2748;0,0447;0,362
+CFG;Citizens Financial Group, Inc.;large;Financial Services;59,25;USD;3;3;4;B++;1,09;12,2417;0,5402;1,0911;0,0321;40;60;65;Banks - Regional;85;0,1733;1,45;0,2911;0,2126;0,2618
+BRO;Brown & Brown, Inc.;large;Financial Services;75,26;USD;3;3;3;B;0,7535;24,1218;1,0645;0,891;0,009;70;70;95;Insurance Brokers;59;-0,0704;2,4762;0,0098;0,2942;0,3385
+STZ;Constellation Brands, Inc.;large;Consumer Defensive;147,31;USD;3;3;3;B;0,6638;13,577;0,5992;;0,0279;70;5;10;Beverages - Brewers;33;0,0264;2,04;0,0516;;
+PFG;Principal Financial Group, Inc.;large;Financial Services;109,73;USD;3;3;3;B+;0,9776;12,233;0,5398;0,9188;0,0302;70;15;40;Asset Management;73;0,2987;3,0;-0,001;0,1448;0,3367
+RF;Regions Financial Corporation;large;Financial Services;26,43;USD;3;3;4;B++;1,0146;10,3647;0,4574;1,0587;0,0428;50;75;75;Banks - Regional;85;0,1091;2,6956;0,1838;0,1131;0,1421
+TROW;T. Rowe Price Group, Inc.;large;Financial Services;104,38;USD;3;3;3;;1,2192;10,5648;0,4662;0,8018;0,0495;50;90;25;Asset Management;73;0,0707;;0,0018;0,1191;0,1847
+PKG;Packaging Corporation of America;large;Consumer Cyclical;247,32;USD;3;3;3;B++;0,7855;30,4957;1,3458;1,5589;0,0222;80;70;70;Packaging & Containers;96;0,2899;1,9091;0,12;0,1411;0,2449
+NI;NiSource Inc.;large;Utilities;44,69;USD;3;3;3;C+;0,6326;22,9179;1,0114;1,2171;0,0269;95;65;30;Utilities - Regulated Gas;87;0,0794;1,6471;0,0832;0,0562;0,0863
+DD;DuPont de Nemours, Inc.;large;Basic Materials;160,72;USD;3;3;2;B+;1,0221;56,0;2,4713;2,8755;0,0149;55;15;20;Specialty Chemicals;58;0,2206;1,6111;0,0731;-0,0665;0,149
+EVRG;Evergy, Inc.;large;Utilities;88,15;USD;3;3;3;C+;0,5426;19,6325;0,8664;1,0671;0,0319;95;80;55;Utilities - Regulated Electric;51;0,2249;1,8125;0,0514;0,0822;0,1111
+BR;Broadridge Financial Solutions, Inc.;large;Technology;180,62;USD;3;3;3;B+;0,8643;20,0022;0,8827;0,6259;0,0222;75;75;55;Information Technology Services;47;-0,1606;2,4;0,154;0,2168;0,3081
+AMCR;Amcor plc;large;Consumer Cyclical;45,38;USD;3;3;3;C++;0,7362;19,3932;0,8558;1,0215;0,0575;80;35;5;Packaging & Containers;96;0,1296;2,1538;0,0812;0,3401;0,471
+FTV;Fortive Corporation;large;Technology;68,43;USD;3;3;2;B+;0,9724;32,4313;1,4312;1,4206;0,0038;75;65;25;Scientific & Technical Instruments;44;0,2202;2,75;-0,0115;0,1679;0,2071
+ZBH;Zimmer Biomet Holdings, Inc.;large;Healthcare;109,18;USD;3;3;2;B+;0,7651;27,5013;1,2136;1,043;0,0088;70;30;5;Medical Devices;34;0,132;2,4074;0,0725;0,3807;0,5011
+TSCO;Tractor Supply Company;large;Consumer Cyclical;37,39;USD;3;3;3;B+;0,7441;20,1022;0,8871;0,8547;0,0257;60;100;60;Specialty Retail;71;-0,3147;2,2258;0,0001;0,0645;0,1161
+LNT;Alliant Energy Corporation;large;Utilities;73,59;USD;3;3;3;C+;0,5549;20,4986;0,9046;1,0149;0,0291;95;85;40;Utilities - Regulated Electric;51;0,1441;2,0;0,0505;0,0888;0,0968
+TPL;Texas Pacific Land Corporation;large;Energy;279,7;USD;3;3;5;A;0,7733;32,8672;1,4505;0,9;0,0086;15;85;90;Oil & Gas E&P;38;-0,113;3,0;0,1405;0,1427;0,2422
+FFIV;F5, Inc.;large;Technology;395,9;USD;3;3;3;;0,9517;31,6214;1,3955;1,3631;0,0;45;80;45;Software - Infrastructure;19;0,2528;2,6923;0,1105;0,1735;0,2058
+NDSN;Nordson Corporation;large;Industrials;336,23;USD;3;3;2;B+;0,996;34,0314;1,5018;1,2915;0,0101;75;95;60;Specialty Industrial Machinery;77;0,313;;0,0401;0,1466;0,1789
+ROL;Rollins, Inc.;large;Consumer Cyclical;37,16;USD;3;3;4;B+;0,7124;34,0917;1,5045;0,7084;0,0202;75;95;80;Sektor: Consumer Cyclical;67;-0,3749;2,4737;0,0511;0,0172;0,1047
+BG;Bunge Global SA;large;Consumer Defensive;91,01;USD;3;3;5;B;0,5227;15,6375;0,6901;1,5074;0,0314;55;35;35;Farm Products;68;0,0777;1,5556;0,5297;0,193;0,3259
+RVTY;Revvity, Inc.;large;Healthcare;157,53;USD;3;3;1;B+;1,0018;70,0133;3,0897;1,765;0,0018;40;35;40;Diagnostics & Research;46;0,5427;;0,088;0,1323;0,2315
+TYL;Tyler Technologies, Inc.;large;Technology;426,19;USD;3;3;2;B++;0,95;53,2072;2,3481;0,5904;0,0;45;65;45;Software - Application;37;-0,1039;;0,0559;0,1205;0,2189
+CHRW;C.H. Robinson Worldwide, Inc.;large;Industrials;147,1;USD;3;3;3;B+;0,7802;26,4093;1,1655;1,1316;0,0128;40;30;45;Integrated Freight & Logistics;84;-0,1939;1,6087;0,2189;0,1718;0,2411
+ALLE;Allegion plc;large;Industrials;192,37;USD;3;3;2;B+;0,8672;23,9266;1,0559;1,2263;0,0086;65;100;25;Security & Protection Services;72;0,1788;1,9091;0,0089;0,1231;0,1453
+INVH;Invitation Homes Inc.;large;Real Estate;27,75;USD;3;3;3;C++;0,7842;24,3421;1,0742;0,5697;0,0432;90;60;15;REIT - Residential;70;0,044;2,08;0,1696;-0,0692;0,0087
+LDOS;Leidos Holdings, Inc.;large;Technology;140,67;USD;3;3;3;B+;0,8419;12,571;0,5548;0,7153;0,0122;55;25;85;Information Technology Services;47;-0,2816;2,4118;0,0929;0,0824;0,2994
+WY;Weyerhaeuser Company;large;Real Estate;20,21;USD;3;3;4;C++;0,8429;32,0794;1,4157;0,7527;0,0312;70;35;5;REIT - Specialty;11;-0,0069;1,5;0,318;-0,1346;-0,0522
+TKO;TKO Group Holdings, Inc.;large;Communication Services;208,37;USD;3;3;3;B+;0,7768;55,8633;2,4653;;0,0151;45;10;70;Entertainment;40;-0,0405;1,4091;0,1152;;
+ERIE;Erie Indemnity Company;large;Financial Services;277,7;USD;3;3;3;;0,5441;25,2225;1,1131;0,7308;0,0211;55;60;55;Insurance Brokers;59;-0,0572;;;0,1578;0,2575
+TXT;Textron Inc.;large;Industrials;83,29;USD;3;3;3;B++;0,9047;14,9802;0,6611;0,9591;0,001;70;80;45;Aerospace & Defense;89;0,0018;2,1875;0,2174;0,133;0,1652
+AVY;Avery Dennison Corporation;large;Consumer Cyclical;186,44;USD;3;3;3;B;0,8185;20,1775;0,8904;0,9241;0,0211;90;50;45;Packaging & Containers;96;0,0595;1,5454;0,0904;0,1447;0,2192
+REG;Regency Centers Corporation;large;Real Estate;76,22;USD;3;3;3;C++;0,7556;27,319;1,2056;0,9698;0,0396;95;50;15;REIT - Retail;31;0,1343;2,05;0,1028;-0,0061;0,0508
+MAA;Mid-America Apartment Communities, Inc.;large;Real Estate;118,38;USD;3;3;4;C+;0,769;35,8727;1,5831;1,104;0,0517;90;90;20;REIT - Residential;70;-0,0521;2,7308;0,1103;-0,059;0,0152
+BF-B;Brown-Forman Corporation;large;Consumer Defensive;30,45;USD;3;3;3;B++;0,6875;19,6452;0,867;0,3544;0,0228;55;50;15;Sektor: Consumer Defensive;25;0,0328;3,1667;-0,0478;0,14;0,2381
+CSGP;CoStar Group, Inc.;large;Real Estate;33,43;USD;3;3;3;A;1,0483;77,7442;3,4309;;0,0;30;40;55;Sektor: Real Estate;74;-0,5508;2,1818;0,0669;;
+MKC;McCormick & Company, Incorporated;large;Consumer Defensive;49,14;USD;3;3;3;C++;0,5879;8,9183;0,3936;0,3178;0,0391;70;90;20;Packaged Foods;83;-0,2078;2,2667;0,1009;0,2081;0,2815
+PNW;Pinnacle West Capital Corporation;large;Utilities;105,32;USD;3;3;3;C+;0,5832;19,797;0,8737;1,1475;0,0347;95;90;20;Utilities - Regulated Electric;51;0,2258;2,4444;0,0065;0,0448;0,0556
+HII;Huntington Ingalls Industries, Inc.;large;Industrials;315,12;USD;3;3;3;B+;0,8187;16,9693;0,7489;1,0872;0,0176;45;65;40;Aerospace & Defense;89;-0,0405;2,0833;0,135;0,1135;0,1542
+FDS;FactSet Research Systems Inc.;large;Financial Services;332,06;USD;3;3;2;B+;0,8403;22,8849;1,0099;0,8174;0,0138;50;85;40;Financial Data & Stock Exchanges;53;0,1439;;-0,0685;0,2768;0,3965
+GL;Globe Life Inc.;large;Financial Services;154,41;USD;3;3;3;B;0,6999;10,3353;0,4561;1,0461;0,0082;50;95;35;Insurance - Life;45;0,2062;2,0;0,1969;0,026;0,0919
+COO;The Cooper Companies, Inc.;large;Healthcare;61,06;USD;3;3;4;B+;0,9527;21,6525;0,9555;0,4661;0,0;50;60;30;Medical Instruments & Supplies;32;-0,2339;2,6471;0,0678;0,3695;0,4897
+PNR;Pentair plc;large;Industrials;71,2;USD;3;3;3;B+;1,0221;19,4005;0,8562;0,9735;0,0152;50;80;45;Specialty Industrial Machinery;77;-0,3368;2,0588;0,0356;0,1905;0,2918
+HSIC;Henry Schein, Inc.;large;Healthcare;84,75;USD;3;3;3;B;0,6887;23,2192;1,0247;1,0715;0,0;80;70;5;Medical Distribution;50;0,1688;2,375;0,143;0,2543;0,2961
+EPAM;EPAM Systems, Inc.;small;Technology;165,52;USD;3;3;2;A;1,2409;20,7679;0,9165;0,6145;0,0;10;75;45;Information Technology Services;47;-0,2175;2,1579;0,0519;0,3904;0,5124
+VCTR;Victory Capital Holdings, Inc.;small;Financial Services;125,0;USD;3;3;1;B+;1,0878;22,8938;1,0103;2,1051;0,0158;45;55;100;Asset Management;73;0,9209;;0,0347;0,0454;0,1214
+ESI;Element Solutions Inc;small;Basic Materials;32,68;USD;3;3;3;B+;1,1599;38,4471;1,6967;1,3494;0,0098;45;35;55;Specialty Chemicals;58;0,1956;1,3333;0,4254;0,3088;0,4032
+MSGK;MSG Knickerbockers Corp.;small;Communication Services;322,58;USD;3;3;2;C;0,7242;;;;0,0;75;10;30;Entertainment;40;0,8311;1,75;0,1764;;
+ZWS;Zurn Elkay Water Solutions Corporation;small;Industrials;46,96;USD;3;3;3;B++;0,9744;27,462;1,2119;0,7244;0,0098;50;100;85;Sektor: Industrials;29;-0,0661;;0,1263;0,1779;0,2804
+FSS;Federal Signal Corporation;small;Industrials;116,62;USD;3;3;3;B++;0,9603;24,1449;1,0655;1,0075;0,0051;55;90;95;Farm & Heavy Construction Machinery;101;0,0275;;0,2017;0,1825;0,218
+ESE;ESCO Technologies Inc.;small;Technology;221,23;USD;3;3;5;B++;0,9025;39,2948;1,7341;1,3729;0,0014;55;20;90;Scientific & Technical Instruments;44;0,1795;1,5;0,4871;0,2166;0,3191
+CAG;Conagra Brands, Inc.;small;Consumer Defensive;14,51;USD;3;3;3;C+;0,4148;;;;0,0724;75;10;10;Packaged Foods;83;-0,0439;3,4375;-0,0485;0,2577;0,4654
+MGY;Magnolia Oil & Gas Corporation;small;Energy;22,94;USD;3;3;4;B++;0,81;10,6204;0,4687;0,9068;0,0301;30;35;40;Oil & Gas E&P;38;0,0228;1,55;0,4095;0,2383;0,3421
+CWST;Casella Waste Systems, Inc.;small;Industrials;99,34;USD;3;3;3;C++;0,5979;;;;0,0;65;40;90;Waste Management;78;0,0385;1,9091;0,0821;;
+MKTX;MarketAxess Holdings Inc.;small;Financial Services;165,78;USD;3;3;3;A;0,6996;20,3162;0,8966;0,5507;0,0188;30;90;20;Capital Markets;35;0,0048;;-0,0215;0,1998;0,3034
+CVCO;Cavco Industries, Inc.;small;Consumer Cyclical;698,99;USD;3;3;1;B++;1,0652;29,6182;1,3071;1,7157;0,0;25;55;90;Residential Construction;104;0,1035;;0,0381;-0,0532;0,0352
+REYN;Reynolds Consumer Products Inc.;small;Consumer Cyclical;26,0;USD;3;3;2;B;0,5832;16,9935;0,7499;0,933;0,0354;90;70;5;Packaging & Containers;96;0,0341;;0,0385;0,1314;0,1822
+SXT;Sensient Technologies Corporation;small;Basic Materials;127,3;USD;3;3;3;B;0,8642;32,0655;1,4151;1,188;0,0129;45;50;35;Specialty Chemicals;58;0,3045;;0,128;0,1451;0,1993
+SNDR;Schneider National, Inc.;small;Industrials;29,21;USD;3;3;4;B+;0,7745;36,5125;1,6113;1,2404;0,0135;60;45;35;Trucking;7;0,086;;0,1982;0,1554;0,3742
+WHD;Cactus, Inc.;small;Energy;62,85;USD;3;3;3;B++;1,1233;42,7551;1,8868;2,2365;0,0092;20;60;50;Oil & Gas Equipment & Services;54;0,272;;0,1491;0,1762;0,2188
+CRVL;CorVel Corporation;small;Financial Services;92,7;USD;3;3;1;;0,7571;38,9496;1,7189;0,8689;0,0;45;95;95;Insurance Brokers;59;0,2023;;;;
+RDN;Radian Group Inc.;small;Financial Services;37,08;USD;3;3;3;B;0,7238;8,8076;0,3887;1,1911;0,0275;85;80;65;Sektor: Financial Services;91;0,059;;0,0999;0,091;0,1717
+IPAR;Interparfums, Inc.;small;Consumer Defensive;141,1;USD;3;3;1;A;0,8432;26,5725;1,1727;1,1212;0,0227;40;85;70;Household & Personal Products;24;0,6937;2,6667;-0,0669;-0,0374;0,001
+UBSG.SW;UBS Group AG;europe;Financial Services;37,8;CHF;3;3;4;B++;1,0477;15,6846;0,6922;1,462;0,0248;55;10;75;Banks - Diversified;95;0,2301;2,4706;0,2033;-0,0155;0,2419
+ENR.DE;Siemens Energy AG;europe;Industrials;130,04;EUR;3;3;4;A+;1,3666;29,7574;1,3132;0,8824;0,0054;15;20;50;Specialty Industrial Machinery;77;-0,0298;;0,4748;0,3162;0,4313
+ISP.MI;Intesa Sanpaolo S.p.A.;europe;Financial Services;5,709;EUR;3;3;4;;0,8936;9,8431;0,4344;1,2373;0,0718;65;70;80;Banks - Regional;85;0,0898;1,6154;0,3133;0,084;0,1539
+ENEL.MI;Enel SpA;europe;Utilities;9,954;EUR;3;3;3;B;0,6735;22,6227;0,9984;1,1744;0,0492;90;25;70;Utilities - Diversified;52;0,1129;2,4348;0,0289;0,2653;0,3853
+CABK.MC;CaixaBank, S.A.;europe;Financial Services;11,26;EUR;3;3;4;;0,6735;12,2391;0,5401;1,67;0,0459;55;70;85;Banks - Regional;85;0,1939;;0,1885;0,0332;0,1158
+NG.L;National Grid plc;europe;Utilities;12,82;GBP;3;3;3;B;0,5576;16,025;0,7072;0,9702;0,0383;90;25;10;Utilities - Regulated Electric;51;0,1035;2,4375;0,0488;0,1949;0,267
+ARGX.BR;argenx SE;europe;Healthcare;1112,5;EUR;3;3;1;A++;0,5456;44,7686;1,9757;;0,0;25;40;100;Biotechnology;41;0,0131;1,5333;0,0088;;
+ENGI.PA;Engie SA;europe;Utilities;26,32;EUR;3;3;3;B+;0,5696;16,1472;0,7126;1,3005;0,0513;75;40;40;Utilities - Diversified;52;0,1369;1,5263;0,1449;0,1564;0,2414
+DHL.DE;DHL AG;europe;Industrials;59,8;EUR;3;3;3;B++;0,8756;18,012;0,7949;1,3782;0,0318;70;60;75;Integrated Freight & Logistics;84;0,271;2,7143;0,0031;0,0572;0,093
+REL.L;RELX PLC;europe;Industrials;32,41;GBP;3;3;2;B+;0,7214;25,928;1,1442;0,8587;0,0213;85;100;30;Specialty Business Services;88;-0,0043;1,5882;0,0864;0,207;0,2886
+PRX.AS;Prosus N.V.;europe;Consumer Cyclical;30,56;EUR;3;3;5;B++;0,8532;6,7761;0,299;0,6411;0,0092;25;45;45;Internet Retail;12;-0,3101;1,6842;0,7344;0,0489;0,1051
+CPG.L;Compass Group PLC;europe;Consumer Cyclical;36,93;USD;3;3;2;B++;0,4542;27,9773;1,2347;1,1501;0,0178;75;60;35;Restaurants;48;0,4248;1,8;0,076;0,1954;0,2321
+STAN.L;Standard Chartered PLC;europe;Financial Services;19,67;GBP;3;3;3;;0,8574;10,9888;0,4849;1,4354;0,0272;50;90;45;Banks - Diversified;95;0,2832;2,0;0,2871;0,0973;0,1265
+NOKIA.HE;Nokia Oyj;europe;Technology;7,352;EUR;3;3;4;A;0,8606;52,5143;2,3175;2,2417;0,019;40;15;15;Communication Equipment;8;0,3038;2,4545;0,4207;0,0885;0,37
+MAERSK-B.CO;A.P. Møller - Mærsk A/S;europe;Industrials;21390,0;DKK;3;3;3;A;0,8373;11,3897;0,5026;1,9027;0,0224;25;15;65;Sektor: Industrials;29;0,5071;3,4737;-0,0645;-0,1524;-0,0785
+SSE.L;SSE plc;europe;Utilities;27,71;GBP;3;3;3;B++;0,5954;24,0957;1,0634;1,482;0,0171;80;20;15;Utilities - Diversified;52;0,227;1,8824;0,0342;0,1791;0,2442
+TLX.DE;Talanx AG;europe;Financial Services;137,2;EUR;3;3;2;B+;0,6637;13,3463;0,589;1,3096;0,0262;80;75;85;Insurance - Diversified;93;0,1883;2,4286;0,0048;0,0548;0,1144
+STMMI.MI;STMicroelectronics N.V.;europe;Technology;39,755;EUR;3;3;3;A;1,2342;81,1326;3,5804;5,2616;0,0084;20;35;80;Semiconductors;20;0,6255;;;;
+ANTO.L;Antofagasta plc;europe;Basic Materials;29,5;GBP;3;3;5;A;1,1456;23,6;1,0415;1,0948;0,0199;25;40;70;Sektor: Basic Materials;61;0,0362;2,6364;0,2612;0,1455;0,2231
+EQT.ST;EQT AB (publ);europe;Financial Services;307,8;SEK;3;3;4;A+;1,453;31,6341;1,396;0,6778;0,0162;20;25;45;Asset Management;73;-0,1086;1,7857;0,2055;0,2988;0,4114
+BMW.DE;Bayerische Motoren Werke Aktiengesellschaft;europe;Consumer Cyclical;57,4;EUR;3;3;4;B++;0,8144;5,8038;0,2561;0,8497;0,0767;60;55;20;Auto Manufacturers;97;-0,3768;2,65;0,1551;0,0264;0,0972
+GMAB.CO;Genmab A/S;europe;Healthcare;4174,0;DKK;3;3;1;A;0,7725;55,4684;2,4479;2,4402;0,0;30;40;35;Biotechnology;41;0,6598;1,5556;0,0411;0,4972;0,7954
+EXPN.L;Experian plc;europe;Industrials;32,47;GBP;3;3;2;B+;1,0544;25,3672;1,1195;0,7854;0,016;65;60;30;Consulting Services;49;-0,0765;1,5556;0,1535;0,2288;0,3353
+ABN.AS;ABN AMRO Bank N.V.;europe;Financial Services;38,73;EUR;3;3;3;;0,8745;12,1031;0,5341;2,1512;0,0435;55;55;70;Banks - Diversified;95;0,4071;1,75;0,2183;0,0514;0,1265
+PKO.WA;Powszechna Kasa Oszczednosci Bank Polski Spólka Akcyjna;europe;Financial Services;111,5;PLN;3;3;3;;1,0413;12,7283;0,5617;1,4936;0,0551;50;70;80;Banks - Regional;85;0,4431;1,9333;0,1049;0,1009;0,1412
+ERIC-B.ST;Telefonaktiebolaget LM Ericsson (publ);europe;Technology;107,35;SEK;3;3;3;A;0,839;18,1641;0,8016;;0,0279;50;5;40;Communication Equipment;8;0,1091;3,4;-0,061;;
+FRE.DE;Fresenius SE & Co. KGaA;europe;Healthcare;53,25;EUR;3;3;3;B+;0,6457;18,8163;0,8304;0,9776;0,0197;65;10;5;Medical Care Facilities;9;0,0862;1,4286;0,132;0,2003;0,3816
+NTGY.MC;Naturgy Energy Group, S.A.;europe;Utilities;31,74;EUR;3;3;3;B+;0,5792;14,6944;0,6485;1,1827;0,0558;85;80;65;Utilities - Regulated Gas;87;0,1268;2,3889;-0,0128;0,0026;0,037
+PRU.L;Prudential plc;europe;Financial Services;9,686;GBP;3;3;4;B++;0,8427;9,1377;0,4033;0,867;0,0213;55;40;10;Insurance - Life;45;-0,1425;1,4286;0,4631;-0,0511;0,0888
+ADYEN.AS;Adyen N.V.;europe;Technology;843,8;EUR;3;3;5;A+;1,4533;23,7156;1,0466;0,4759;0,0;10;95;40;Software - Infrastructure;19;-0,3605;1,4286;0,4439;0,1952;0,3001
+PHIA.AS;Koninklijke Philips N.V.;europe;Healthcare;27,76;EUR;3;3;3;B+;0,8804;28,0404;1,2374;;0,0306;40;20;60;Medical Devices;34;0,1679;2,5;0,0086;;
+VIE.PA;Veolia Environnement SA;europe;Industrials;35,71;EUR;3;3;3;B;0,7878;20,4057;0,9005;1,0017;0,042;80;95;40;Waste Management;78;0,1514;1,8333;0,073;0,2885;0,3413
+HM-B.ST;H & M Hennes & Mauritz AB (publ);europe;Consumer Cyclical;180,2;SEK;3;3;3;B++;0,929;21,6847;0,957;0,8496;0,0394;40;60;15;Apparel Manufacturing;92;0,0028;3,6538;-0,1417;0,0733;0,201
+IHG.L;InterContinental Hotels Group PLC;europe;Consumer Cyclical;179,0;USD;3;3;2;B;0,7332;38,6609;1,7061;1,4767;0,0102;80;45;65;Lodging;80;0,3417;2,4706;-0,0291;0,0562;0,1184
+A5G.IR;AIB Group plc;europe;Financial Services;10,885;EUR;3;3;3;;0,7079;11,3385;0,5004;1,8124;0,0604;55;50;60;Banks - Regional;85;0,3199;2,6923;0,1151;-0,0559;0,01
+HEIO.AS;Heineken Holding N.V.;europe;Consumer Defensive;83,5;EUR;3;3;2;B;0,6258;20,2179;0,8922;1,0867;0,025;90;35;5;Beverages - Brewers;33;0,2855;;0,1617;0,2592;0,3557
+NN.AS;NN Group N.V.;europe;Financial Services;80,4;EUR;3;3;3;B;0,6604;12,0359;0,5312;1,5014;0,0504;90;50;80;Insurance - Diversified;93;0,279;2,2143;0,0581;0,1543;0,2087
+NU;Nu Holdings Ltd.;extra;Financial Services;11,99;USD;3;3;4;A++;1,2575;14,9875;0,6614;0,4971;0,0;15;70;70;Banks - Regional;85;-0,2796;;0,4338;0,3946;0,4664
+BX;Blackstone Inc.;large;Financial Services;121,88;USD;3;4;3;;1,3772;26,4957;1,1693;0,6333;0,0415;30;45;85;Asset Management;73;-0,1822;2,04;0,1408;0,3124;0,4239
+RCL;Royal Caribbean Cruises Ltd.;large;Consumer Cyclical;329,62;USD;3;4;2;B;1,3321;19,5041;0,8607;1,3043;0,0167;15;35;65;Travel Services;17;0,2951;1,5172;0,0872;0,0956;0,129
+KKR;KKR & Co. Inc.;large;Financial Services;94,77;USD;3;4;3;B+;1,4316;27,7918;1,2265;0,7867;0,0081;30;15;95;Asset Management;73;-0,2503;1,5833;0,2873;0,3518;0,4716
+URI;United Rentals, Inc.;large;Industrials;1137,73;USD;3;4;2;B+;1,2925;25,0436;1,1052;1,6368;0,0069;25;90;95;Sektor: Industrials;29;0,3326;;0,1409;0,0335;0,1613
+TRGP;Targa Resources Corp.;large;Energy;312,09;USD;3;4;2;C++;0,7722;27,6186;1,2188;1,319;0,0152;40;55;85;Oil & Gas Midstream;15;0,4915;;0,0757;0,0754;0,1056
+CVNA;Carvana Co.;large;Consumer Cyclical;73,18;USD;3;4;3;B++;2,6249;34,3568;1,5162;0,9412;0,0;5;20;95;Auto & Truck Dealerships;14;-0,0798;;0,1251;-0,0041;0,0833
+CMG;Chipotle Mexican Grill, Inc.;large;Consumer Cyclical;38,65;USD;3;4;2;;0,936;35,4587;1,5648;0,7958;0,0;35;75;70;Restaurants;48;0,0144;1,8286;0,0516;0,0172;0,1065
+F;Ford Motor Company;large;Consumer Cyclical;11,98;USD;3;4;4;B;1,1702;;;;0,0501;30;10;10;Auto Manufacturers;97;-0,0122;2,2857;0,2491;;
+IQV;IQVIA Holdings Inc.;large;Healthcare;265,18;USD;3;4;2;B;1,0836;32,2603;1,4237;1,1319;0,0;35;80;55;Diagnostics & Research;46;0,2036;1,3333;0,1803;0,2313;0,3002
+CCI;Crown Castle Inc.;large;Real Estate;85,9;USD;3;4;3;C+;0,7232;34,498;1,5224;0,8025;0,0495;55;5;20;REIT - Specialty;11;0,0435;2,1739;0,0945;0,1528;0,2496
+MCHP;Microchip Technology Incorporated;large;Technology;62,5;USD;3;4;4;B;1,4709;45,2899;1,9987;;0,0291;20;20;70;Semiconductors;20;-0,0983;1,5;0,3613;;
+EQT;EQT Corporation;large;Energy;50,19;USD;3;4;4;B+;0,8365;11,8934;0,5249;0,9329;0,0132;25;20;30;Oil & Gas E&P;38;-0,1761;1,4783;0,3237;-0,0344;0,3605
+CNC;Centene Corporation;large;Healthcare;65,27;USD;3;4;3;B;0,6736;22,0507;0,9731;1,6169;0,0;25;10;25;Healthcare Plans;6;0,819;2,381;0,1661;0,0488;0,269
+FISV;Fiserv, Inc.;large;Financials;54,01;USD;3;4;3;C++;0,8255;8,2877;0,3657;0,3429;0,0;35;90;65;Sektor: Financials;43;-0,0513;2,775;0,2168;0,4681;0,5111
+CPAY;Corpay, Inc.;large;Technology;465,63;USD;3;4;2;B;1,0728;25,5981;1,1297;1,3538;0,0;45;100;30;Software - Infrastructure;19;0,4652;1,6875;0,0667;0,1924;0,2515
+HPQ;HP Inc.;large;Technology;31,5;USD;3;4;2;B;1,0646;12,0229;0,5306;1,1936;0,0381;40;90;55;Computer Hardware;2;0,1544;3,5;-0,1253;0,1256;0,1505
+JBL;Jabil Inc.;large;Technology;245,68;USD;3;4;4;B;1,2061;25,1979;1,112;1,0916;0,0013;30;30;95;Electronic Components;26;0,0873;1,4;0,653;0,2337;0,473
+WSM;Williams-Sonoma, Inc.;large;Consumer Cyclical;193,32;USD;3;4;4;;1,2764;19,0088;0,8389;1,5149;0,0152;20;70;80;Specialty Retail;71;0,4357;2,125;0,2826;-0,1068;0,039
+CDW;CDW Corporation;large;Technology;183,99;USD;3;4;1;B;0,9862;21,4691;0,9474;0,9544;0,014;45;100;95;Information Technology Services;47;0,0905;1,8;0,0103;0,2647;0,3167
+NRG;NRG Energy, Inc.;large;Utilities;99,39;USD;3;4;4;B;1,0736;17,3759;0,7668;1,1969;0,0191;20;10;75;Utilities - Independent Power Producers;90;-0,4503;1,4118;0,553;0,1852;0,4358
+EFX;Equifax Inc.;large;Industrials;178,77;USD;3;4;3;C++;1,1353;28,9272;1,2766;0,6348;0,0125;40;65;30;Consulting Services;49;-0,0955;1,75;0,1554;0,243;0,351
+KEY;KeyCorp;large;Financial Services;19,22;USD;3;4;4;B;1,1285;10,5604;0,466;0,9238;0,0427;35;15;45;Banks - Regional;85;0,1147;1,95;0,3057;0,2447;0,297
+SYF;Synchrony Financial;large;Financial Services;66,01;USD;3;4;4;B+;1,1279;6,8904;0,3041;1,1961;0,0194;40;55;40;Credit Services;62;-0,0667;2,0435;0,3068;0,0237;0,0986
+GEN;Gen Digital Inc.;large;Technology;32,27;USD;3;4;2;C+;0,8611;16,3807;0,7229;0,889;0,0155;45;35;45;Software - Infrastructure;19;0,1164;;0,0002;0,3105;0,4042
+SBAC;SBA Communications Corporation;large;Real Estate;181,7;USD;3;4;4;C+;0,8128;19,622;0,8659;0,4732;0,0275;50;65;45;REIT - Specialty;11;0,019;2,1818;0,2228;0,0492;0,1389
+SOLV;Solventum Corporation;large;Healthcare;86,69;USD;3;4;3;C++;0,6837;97,4045;4,2985;;0,0;55;25;25;Medical Instruments & Supplies;32;0,0579;2,0;0,1447;;
+GNRC;Generac Holdings Inc.;large;Industrials;227,56;USD;3;4;3;B+;1,3618;44,8836;1,9807;1,2348;0,0;10;35;80;Specialty Industrial Machinery;77;0,089;;0,2702;0,2793;0,3916
+LULU;lululemon athletica inc.;large;Consumer Cyclical;102,56;USD;3;4;4;;1,0751;8,4412;0,3725;0,3136;0,0;25;50;40;Apparel Retail;60;-0,4169;3,2432;0,0163;0,1632;0,3025
+DPZ;Domino's Pizza, Inc.;large;Consumer Cyclical;357,7;USD;3;4;3;C++;0,8023;19,8833;0,8775;0,7711;0,0216;60;95;35;Restaurants;48;-0,1801;2,2258;-0,0008;0,1746;0,2059
+UHS;Universal Health Services, Inc.;large;Healthcare;178,05;USD;3;4;3;B+;0,8531;7,4529;0,3289;0,6333;0,0045;40;65;25;Medical Care Facilities;9;-0,151;2,4;0,0955;0,0711;0,1355
+APTV;Aptiv PLC;large;Consumer Cyclical;37,98;USD;3;4;5;B;1,1178;10,6089;0,4682;0,3343;0,0;25;15;20;Auto Parts;100;-0,4836;1,8;0,4993;0,2712;0,7602
+TGTX;TG Therapeutics, Inc.;small;Healthcare;70,48;USD;3;4;1;B+;1,3946;105,194;4,6423;;0,0;5;20;75;Biotechnology;41;0,9449;1,5714;-0,0149;;
+RHP;Ryman Hospitality Properties, Inc.;small;Real Estate;141,01;USD;3;4;1;C+;0,8708;34,2257;1,5104;1,364;0,034;65;35;70;REIT - Hotel & Motel;16;0,5052;1,3571;0,0318;0,0404;0,0963
+MTCH;Match Group, Inc.;small;Communication Services;41,96;USD;3;4;2;B;1,1262;14,3208;0,632;0,8329;0,0188;25;50;60;Internet Content & Information;69;0,1563;2,2632;0,0724;0,2961;0,4853
+EAT;Brinker International, Inc.;small;Consumer Cyclical;222,21;USD;3;4;2;B;1,1083;19,5952;0,8648;1,1454;0,0;15;55;45;Restaurants;48;0,4708;1,4348;0,1852;0,1517;0,1941
+JXN;Jackson Financial Inc.;small;Financial Services;124,8;USD;3;4;3;B;1,2349;10,2463;0,4522;2,8813;0,0288;25;15;100;Insurance - Life;45;0,3718;2,4;0,1843;0,2882;0,3821
+LNC;Lincoln National Corporation;small;Financial Services;40,65;USD;3;4;3;C++;1,2275;2,4817;0,1095;0,3875;0,0443;25;5;25;Insurance - Life;45;-0,019;2,6429;0,1676;0,2642;0,3551
+POOL;Pool Corporation;small;Industrials;219,66;USD;3;4;3;B+;0,9509;20,1523;0,8893;0,743;0,0234;35;70;50;Industrial Distribution;82;-0,0984;2,5333;-0,047;0,1143;0,1555
+ADT;ADT Inc.;small;Industrials;9,93;USD;3;4;1;C+;0,8972;13,0658;0,5766;0,9467;0,0222;35;55;15;Security & Protection Services;72;0,2437;3,0;0,007;0,248;0,3932
+LW;Lamb Weston Holdings, Inc.;small;Consumer Defensive;52,59;USD;3;4;3;C++;0,6738;28,7377;1,2682;1,215;0,0289;30;60;25;Packaged Foods;83;-0,0452;2,5385;0,059;0,2314;0,3744
+EMN;Eastman Chemical Company;small;Basic Materials;61,17;USD;3;4;4;B;1,056;10,8843;0,4803;0,7762;0,0549;50;45;20;Specialty Chemicals;58;0,0992;2,2353;0,2179;0,2803;0,3661
+BOX;Box, Inc.;small;Technology;50,13;USD;3;4;1;B;0,8311;72,6522;3,2062;1,7473;0,0;40;20;45;Software - Infrastructure;19;0,3267;2,1111;0,0857;0,1015;0,1981
+TFX;Teleflex Incorporated;small;Healthcare;168,94;USD;3;4;1;B;0,8219;83,2217;3,6726;2,3753;0,0081;40;20;20;Medical Instruments & Supplies;32;0,262;2,3333;-0,005;0,3014;0,4149
+FTDR;Frontdoor, Inc.;small;Consumer Cyclical;95,56;USD;3;4;2;B;0,9871;23,8304;1,0517;1,5543;0,0;25;70;55;Sektor: Consumer Cyclical;67;0,8295;;0,0946;0,0752;0,1655
+GTES;Gates Industrial Corporation Ltd.;small;Industrials;23,67;USD;3;4;4;B+;1,1429;16,2123;0,7155;0,8219;0,0;40;65;25;Specialty Industrial Machinery;77;0,1035;1,9167;0,3529;0,2274;0,3466
+GVA;Granite Construction Incorporated;small;Industrials;129,55;USD;3;4;3;B;0,996;;;;0,004;35;35;60;Engineering & Construction;57;0,1198;;0,338;0,2771;0,3626
+NPO;Enpro Inc.;small;Industrials;274,1;USD;3;4;3;B+;1,1067;93,2313;4,1144;1,2486;0,0047;35;15;85;Specialty Industrial Machinery;77;0,1435;1,3333;0,348;0,1574;0,2586
+CAKE;The Cheesecake Factory Incorporated;small;Consumer Cyclical;108,53;USD;3;4;2;B;1,0633;25,718;1,135;1,5115;0,0111;30;50;30;Restaurants;48;1,3008;2,7368;-0,0147;0,0745;0,1885
+VSEC;VSE Corporation;small;Industrials;192,99;USD;3;4;3;B+;1,244;43,1745;1,9053;2,1903;0,0021;20;40;90;Aerospace & Defense;89;0,0222;1,5833;0,2839;0,0998;0,2643
+RDNT;RadNet, Inc.;small;Healthcare;72,6;USD;3;4;3;C++;1,0949;;;;0,0;20;20;85;Diagnostics & Research;46;-0,033;1,2857;0,3361;;
+SEZL;Sezzle Inc.;small;Financial Services;150,87;USD;3;4;2;B+;2,3399;29,0694;1,2828;2,7848;0,0;5;70;100;Credit Services;62;1,185;1,875;0,2584;-0,0416;0,0669
+SEI;Solaris Energy Infrastructure, Inc.;small;Energy;72,71;USD;3;4;2;B;1,3027;79,0326;3,4878;3,798;0,0066;10;45;35;Oil & Gas Equipment & Services;54;0,0522;;0,4822;0,1113;0,3266
+AROC;Archrock, Inc.;small;Energy;28,56;USD;3;4;4;C+;0,8752;14,5714;0,643;0,801;0,0315;30;60;80;Oil & Gas Equipment & Services;54;0,1349;1,5;0,5106;0,1245;0,21
+AX;Axos Financial, Inc.;small;Financial Services;83,46;USD;3;4;4;B;1,1477;9,6374;0,4253;1,039;0,0;25;65;60;Banks - Regional;85;0,0942;1,4286;0,4019;0,1222;0,1915
+ECG;Everus Construction Group, Inc.;small;Industrials;88,4;USD;3;4;4;B+;1,4933;15,646;0,6905;;0,0;10;70;100;Engineering & Construction;57;-0,1651;;0,661;;
+BMI;Badger Meter, Inc.;small;Technology;165,0;USD;3;4;2;;0,8607;37,931;1,6739;0,874;0,0102;35;90;90;Scientific & Technical Instruments;44;-0,1139;2,1;0,0045;-0,0433;0,0398
+NSIT;Insight Enterprises, Inc.;small;Technology;170,5;USD;3;4;1;C++;1,0012;28,8007;1,271;1,2773;0,0;40;80;85;Sektor: Technology;22;0,8388;2,5;0,0411;0,2692;0,4212
+AIR;AAR Corp.;small;Industrials;112,15;USD;3;4;3;B;1,0011;22,9816;1,0142;1,3233;0,0;35;15;80;Aerospace & Defense;89;0,3206;1,875;0,3161;0,1102;0,3078
+MCY;Mercury General Corporation;small;Financial Services;78,63;USD;3;4;5;;0,7744;6,7726;0,2989;0,9602;0,0162;35;30;30;Insurance - Property & Casualty;23;-0,0692;;0,2718;0,0971;0,2761
+SKT;Tanger Inc.;small;Real Estate;38,27;USD;3;4;3;C;0,8443;34,7909;1,5353;1,2325;0,0322;70;80;45;REIT - Retail;31;0,2473;;0,0739;0,0288;0,1214
+PIPR;Piper Sandler Companies;small;Financial Services;61,92;USD;3;4;5;;1,1829;14,5694;0,643;0,6715;0,0327;40;45;90;Capital Markets;35;-0,231;;0,1951;0,2401;0,3169
+MTRN;Materion Corporation;small;Basic Materials;209,46;USD;3;4;3;B;1,2066;41,0706;1,8125;1,7702;0,0027;20;20;85;Other Industrial Metals & Mining;30;0,4891;;0,2628;0,1199;0,1704
+BPE.MI;BPER Banca SpA;europe;Financial Services;12,282;EUR;3;4;4;;0,8745;10,9661;0,4839;2,9562;0,0725;35;90;55;Banks - Regional;85;0,2481;2,0;0,2749;0,0931;0,1692
+BT-A.L;BT Group plc;europe;Communication Services;2,09;GBP;3;4;3;C++;0,6914;16,0769;0,7095;1,1931;0,0398;55;40;10;Telecom Services;64;0,2221;2,875;0,096;0,1874;0,2832
+VWS.CO;Vestas Wind Systems A/S;europe;Industrials;186,25;DKK;3;4;4;B+;0,8484;21,6318;0,9546;;0,004;20;20;40;Specialty Industrial Machinery;77;0,2613;2,04;0,1885;;
+DIM.PA;Sartorius Stedim Biotech S.A.;europe;Healthcare;231,4;EUR;3;4;2;B+;1,1176;69,4895;3,0666;0,9424;0,003;20;25;35;Medical Instruments & Supplies;32;0,0177;1,5385;0,1103;0,0344;0,1249
+SRT3.DE;Sartorius Aktiengesellschaft;europe;Healthcare;301,1;EUR;3;4;2;C++;1,2026;96,5064;4,2589;0,9733;0,0025;20;25;55;Medical Instruments & Supplies;32;0,0987;1,6667;0,0345;-0,0166;0,0695
+PLTR;Palantir Technologies Inc.;large;Technology;177,92;USD;3;5;3;;1,8197;119,4094;5,2696;;0,0;5;35;80;Software - Infrastructure;19;-0,1176;1,7222;0,2537;;
+ANET;Arista Networks, Inc.;large;Technology;196,05;USD;3;5;2;;1,4375;52,5603;2,3195;1,6074;0,0;15;100;95;Computer Hardware;2;0,3283;1,3;0,2681;0,074;0,1682
+MPWR;Monolithic Power Systems, Inc.;large;Technology;1339,74;USD;3;5;3;;1,6304;73,4507;3,2414;1,4401;0,0056;15;15;100;Semiconductors;20;0,2441;;0,3669;0,1131;0,2103
+CCL;Carnival Corporation Ltd.;large;Consumer Cyclical;29,02;USD;3;5;3;C++;1,5502;12,6725;0,5592;;0,0207;10;20;35;Travel Services;17;0,1677;1,6;0,1553;;
+RDDT;Reddit, Inc.;large;Communication Services;97,39;USD;3;5;5;;1,8757;19,8755;0,8771;;0,0;5;10;95;Internet Content & Information;69;-0,5938;2,2188;0,5067;;
+FICO;Fair Isaac Corporation;large;Technology;653,46;USD;3;5;5;C++;1,0893;18,2991;0,8075;0,3301;0,0;15;75;90;Software - Application;37;-0,6083;2,4762;0,2462;0,3055;0,42
+VSXY;Victorias Secret & Co.;small;Consumer Cyclical;75,92;USD;3;5;3;C++;1,3655;15,5574;0,6866;1,149;0,0;5;30;15;Apparel Retail;60;1,2029;2,3846;0,2645;0,1197;0,1965
+SM;SM Energy Company;small;Energy;29,6;USD;3;5;3;B;0,9762;6,4208;0,2834;1,3347;0,0291;10;75;25;Oil & Gas E&P;38;0,5352;1,8889;0,4771;0,3104;0,4059
+MAC;The Macerich Company;small;Real Estate;24,5;USD;3;5;3;C;1,1745;;;;0,0278;30;25;20;REIT - Retail;31;0,4457;1,75;0,1046;;
+POWL;Powell Industries, Inc.;small;Industrials;168,85;USD;3;5;4;;1,1103;27,9553;1,2337;1,7804;0,0021;10;60;70;Electrical Equipment & Parts;63;0,1688;2,5;0,2955;0,0914;0,1948
+SUPN;Supernus, Inc.;small;Healthcare;31,33;USD;3;5;3;;0,923;;;;0,2595;5;10;80;Drug Manufacturers - Specialty & Generic;21;-0,04;1,25;0,7276;;
+AMTM;Amentum Holdings, Inc.;small;Industrials;25,7;USD;3;5;3;C++;1,1961;18,6232;0,8219;;0,0;15;10;20;Engineering & Construction;57;-0,2642;2,3333;0,1965;;
+PI;Impinj, Inc.;small;Technology;184,3;USD;3;5;2;C++;1,6323;;;;0,0;5;5;70;Semiconductors;20;0,0807;;0,1202;;
+LQDA;Liquidia Corporation;small;Healthcare;61,45;USD;3;5;3;C++;0,9711;;;;0,0;5;30;80;Drug Manufacturers - Specialty & Generic;21;0,2903;1,625;0,0761;;
+CE;Celanese Corporation;small;Basic Materials;47,49;USD;3;5;3;C+;1,0763;18,1954;0,803;;0,0025;20;15;30;Chemicals;3;0,1469;1,8333;0,3406;;
+HASI;HA Sustainable Infrastructure Capital, Inc.;small;Financial Services;38,69;USD;3;5;3;C+;1,165;35,4954;1,5664;1,8463;0,0438;15;40;45;Asset Management;73;0,2202;1,6667;0,2554;0,2316;0,4417
+CACC;Credit Acceptance Corporation;small;Financial Services;485,3;USD;3;5;4;C+;1,1947;15,7565;0,6953;0,9116;0,0;25;35;25;Credit Services;62;0,1396;3,0;0,1024;0,2601;0,4333
+CRGY;Crescent Energy Company;small;Energy;10,52;USD;3;5;4;C+;0,947;70,1333;3,095;6,1362;0,0456;15;15;10;Oil & Gas E&P;38;0,1577;1,5;0,7526;0,507;0,6995
+SNEX;StoneX Group Inc.;small;Financial Services;37,12;USD;3;5;5;C;0,9499;8,9446;0,3947;0,8193;0,0;30;30;85;Capital Markets;35;0,3085;2,0;0,4278;-0,0674;0,1919
+AGX;Argan, Inc.;small;Industrials;314,64;USD;3;5;4;;0,932;21,2308;0,9369;1,2758;0,007;15;45;70;Engineering & Construction;57;-0,111;1,8333;0,6993;0,0729;0,128
+GEO;The GEO Group, Inc.;small;Industrials;34,25;USD;3;5;1;C+;0,9006;27,1825;1,1996;2,1856;0,0;10;20;40;Security & Protection Services;72;0,6248;1,0;0,1953;-0,0008;0,2687
+ROAD;Construction Partners, Inc.;small;Industrials;75,46;USD;3;5;5;C+;1,2194;28,9119;1,2759;0,635;0,0;20;85;95;Engineering & Construction;57;-0,251;1,3333;0,3744;0,209;0,3151
+CNK;Cinemark Holdings, Inc.;small;Communication Services;38,77;USD;3;5;2;C;0,8189;15,8893;0,7012;1,3973;0,0093;20;15;30;Entertainment;40;0,788;1,9091;0,1443;0,0998;0,2549
+BMPS.MI;Banca Monte dei Paschi di Siena S.p.A.;europe;Financial Services;10,816;EUR;3;5;3;;1,0505;10,9253;0,4821;3,5302;0,0795;10;20;20;Banks - Regional;85;0,563;2,4;0,1002;-0,0733;-0,0102
+BRK-B;Berkshire Hathaway Inc.;large;Financial Services;581,95;USD;4;1;2;A++;0,7211;16,2874;0,7188;1,5693;0,0;100;20;65;Insurance - Diversified;93;0,132;2,75;-0,0297;-0,2298;-0,1525
+WMT;Walmart Inc.;large;Consumer Defensive;126,76;USD;4;1;3;A;0,6938;45,9275;2,0268;1,4884;0,0077;85;95;95;Discount Stores;42;0,0996;1,5454;0,0792;-0,0413;0,0298
+JNJ;Johnson & Johnson;large;Healthcare;268,29;USD;4;1;3;A+;0,4739;40,7117;1,7966;1,9782;0,0198;100;25;25;Drug Manufacturers - General;56;0,3899;2,0;0,0434;-0,0744;0,0665
+TJX;The TJX Companies, Inc.;large;Consumer Cyclical;138,83;USD;4;1;4;A++;0,7201;25,196;1,1119;1,0564;0,0134;90;95;80;Apparel Retail;60;-0,1091;1,6956;0,1914;0,0486;0,0904
+AFL;Aflac Incorporated;large;Financial Services;123,9;USD;4;1;3;A;0,7083;18,0876;0,7982;1,8822;0,0197;90;50;85;Insurance - Life;45;0,153;3,2;-0,0277;-0,0641;-0,0164
+SNA;Snap-on Incorporated;large;Industrials;360,88;USD;4;1;3;A+;0,808;18,747;0,8273;1,3208;0,0279;85;95;50;Sektor: Industrials;29;0,0783;2,4545;0,1059;-0,0203;0,0123
+NOVN.SW;Novartis AG;europe;Healthcare;133,3;CHF;4;1;3;A+;0,5212;31,9664;1,4107;1,8991;0,0278;95;45;60;Drug Manufacturers - General;56;0,2558;2,8261;-0,0258;0,1621;0,229
+ITX.MC;Industria de Diseño Textil, S.A.;europe;Consumer Cyclical;59,66;EUR;4;1;3;A++;0,8244;28,9612;1,2781;1,3486;0,0293;70;85;30;Apparel Retail;60;0,0645;1,7917;0,0622;0,0184;0,0844
+ALV.DE;Allianz SE;europe;Financial Services;467,5;EUR;4;1;3;A;0,6732;15,5109;0,6845;1,3415;0,0366;95;90;75;Insurance - Diversified;93;0,2321;2,8824;-0,0178;0,0395;0,0813
+ABBN.SW;ABB Ltd;europe;Industrials;70,52;CHF;4;1;4;A+;0,9231;32,0545;1,4146;1,3865;0,0133;75;75;90;Electrical Equipment & Parts;63;0,1359;2,6538;0,1729;0,1441;0,1827
+SAN.PA;Sanofi;europe;Healthcare;99,63;EUR;4;1;2;A+;0,5633;28,7948;1,2707;1,6486;0,0414;80;45;20;Drug Manufacturers - General;56;-0,0039;1,7727;0,0898;0,2666;0,4046
+NDA-FI.HE;Nordea Bank Abp;europe;Financial Services;16,03;EUR;4;1;4;;0,8201;11,7007;0,5164;1,3878;0,0811;85;70;70;Banks - Regional;85;0,1073;2,25;0,1771;0,0432;0,1
+SWED-A.ST;Swedbank AB (publ);europe;Financial Services;408,6;SEK;4;1;3;;0,7746;14,989;0,6615;1,9863;0,0729;85;60;60;Banks - Regional;85;0,3854;2,5625;0,0219;-0,0483;-0,0018
+SEB-A.ST;Skandinaviska Enskilda Banken AB (publ);europe;Financial Services;210,3;SEK;4;1;4;;0,8013;13,4463;0,5934;1,552;0,0523;95;60;60;Banks - Regional;85;0,1516;2,6875;0,0666;0,0323;0,0663
+KNEBV.HE;KONE Oyj;europe;Industrials;61,9;EUR;4;1;3;A;0,6418;32,2396;1,4228;1,179;0,0291;85;90;30;Specialty Industrial Machinery;77;-0,0358;2,3333;-0,0202;0,1357;0,1825
+SHB-A.ST;Svenska Handelsbanken AB (publ);europe;Financial Services;160,15;SEK;4;1;3;;0,7046;13,653;0,6025;1,6529;0,1093;90;60;25;Banks - Diversified;95;0,3226;3,8125;-0,0864;-0,0128;0,0319
+JPM;JPMorgan Chase & Co.;large;Financial Services;317,85;USD;4;2;3;A;1,0145;13,3326;0,5884;1,2683;0,0193;75;80;95;Banks - Diversified;95;0,0822;2,0;0,1739;0,0614;0,0956
+BAC;Bank of America Corporation;large;Financial Services;46,8;USD;4;2;5;A;1,0641;11,4146;0,5037;0,9554;0,0188;60;80;70;Banks - Diversified;95;-0,0693;1,5385;0,3215;0,189;0,2179
+PFE;Pfizer Inc.;large;Healthcare;28,86;USD;4;2;3;B++;0,6556;41,8261;1,8458;2,2023;0,0596;75;15;20;Drug Manufacturers - General;56;0,2047;2,4643;0,0485;0,3557;0,6367
+VRTX;Vertex Pharmaceuticals Incorporated;large;Healthcare;547,34;USD;4;2;3;A++;0,6891;35,2214;1,5543;1,4395;0,0;65;15;85;Biotechnology;41;0,2011;1,625;0,0885;0,0549;0,0954
+ETN;Eaton Corporation plc;large;Industrials;342,78;USD;4;2;4;A;1,0752;34,2438;1,5112;1,215;0,0128;55;95;95;Specialty Industrial Machinery;77;0,0205;1,6071;0,3458;0,2045;0,293
+WAT;Waters Corporation;large;Healthcare;486,44;USD;4;2;2;A+;0,9277;203,5314;8,982;6,9379;0,0;45;95;40;Diagnostics & Research;46;0,159;1,6667;0,0391;0,1004;0,1676
+TT;Trane Technologies plc;large;Industrials;422,35;USD;4;2;4;A+;1,0764;29,3502;1,2952;1,1264;0,0075;60;95;95;Building Products & Equipment;86;0,0079;1,8077;0,2178;0,1077;0,1995
+CMI;Cummins Inc.;large;Industrials;444,05;USD;4;2;5;A;1,0158;18,5252;0,8175;1,1257;0,0189;65;20;85;Specialty Industrial Machinery;77;-0,1096;;0,3966;0,1674;0,3658
+EW;Edwards Lifesciences Corporation;large;Healthcare;107,67;USD;4;2;2;A++;0,9388;62,5988;2,7625;1,6921;0,0;45;15;45;Medical Devices;34;0,1851;1,5333;0,0607;0,081;0,1759
+DOV;Dover Corporation;large;Industrials;211,12;USD;4;2;3;A;0,9824;24,6348;1,0871;1,3202;0,0099;80;20;90;Specialty Industrial Machinery;77;0,0747;1,579;0,1278;0,125;0,1874
+VICI;VICI Properties Inc.;large;Real Estate;24,68;USD;4;2;3;B+;0,6845;11,4259;0,5042;0,9116;0,0733;95;55;35;Sektor: Real Estate;74;-0,0433;1,88;0,1999;0,2272;0,3194
+INCY;Incyte Corporation;large;Healthcare;120,37;USD;4;2;3;A+;0,6493;61,4133;2,7102;2,4779;0,0;55;10;45;Biotechnology;41;0,1671;2,2069;0,1096;0,1983;0,4073
+ACT;Enact Holdings, Inc.;small;Financial Services;44,53;USD;4;2;3;B+;0,6598;9,2965;0,4103;1,3634;0,0209;90;95;100;Sektor: Financial Services;91;0,2412;;0,0555;-0,0335;0,0331
+PSMT;PriceSmart, Inc.;small;Consumer Defensive;174,19;USD;4;2;3;B++;0,6503;32,2574;1,4235;1,5498;0,008;80;75;25;Discount Stores;42;0,28;2,3333;0,042;;
+HSBA.L;HSBC Holdings plc;europe;Financial Services;12,782;GBP;4;2;4;;0,7756;11,2123;0,4948;1,4506;0,0437;75;60;50;Banks - Diversified;95;0,2311;2,4706;0,1869;0,1096;0,197
+SIE.DE;Siemens Aktiengesellschaft;europe;Industrials;267,8;EUR;4;2;3;A+;0,9924;24,1915;1,0676;1,3984;0,02;60;75;55;Specialty Industrial Machinery;77;0,1044;2,0;0,163;0,0329;0,0815
+IBE.MC;Iberdrola, S.A.;europe;Utilities;23,82;EUR;4;2;3;B+;0,5608;32,1892;1,4205;2,2125;0,0288;100;95;85;Utilities - Diversified;52;0,2481;2,5;-0,0879;-0,0128;0,0012
+DTE.DE;Deutsche Telekom AG;europe;Communication Services;27,42;EUR;4;2;4;B+;0,5643;14,9022;0,6576;1,3543;0,0365;95;30;35;Telecom Services;64;-0,0706;1,5882;0,2959;0,1055;0,1757
+BATS.L;British American Tobacco p.l.c.;europe;Consumer Defensive;46,68;GBP;4;2;3;B++;0,4632;16,0412;0,7079;1,4307;0,0522;85;5;15;Tobacco;99;0,0687;1,5714;0,1121;0,0585;0,1456
+GSK.L;GSK plc;europe;Healthcare;20,07;GBP;4;2;3;B++;0,5121;18,757;0,8278;1,6759;0,0344;85;25;10;Drug Manufacturers - General;56;0,0492;2,6087;0,064;0,0978;0,2403
+ATCO-A.ST;Atlas Copco AB (publ);europe;Industrials;194,4;SEK;4;2;4;A++;1,0658;33,4596;1,4766;1,2149;0,0206;60;75;85;Specialty Industrial Machinery;77;0,0653;1,7619;0,1728;0,1586;0,2113
+MRK.DE;Merck KGaA;europe;Healthcare;159,0;EUR;4;2;2;A;0,7933;35,6502;1,5733;1,5018;0,0138;70;90;20;Drug Manufacturers - Specialty & Generic;21;0,2042;2,2;0,0189;0,2341;0,2641
+G.MI;Assicurazioni Generali S.p.A.;europe;Financial Services;44,42;EUR;4;2;3;B+;0,7091;14,7575;0,6513;1,3841;0,0369;95;65;90;Insurance - Diversified;93;0,2957;3,1333;0,0026;0,0359;0,0932
+DG.PA;Vinci SA;europe;Industrials;117,75;EUR;4;2;4;B++;0,7187;13,0688;0,5767;1,0246;0,0429;90;100;35;Engineering & Construction;57;-0,0782;1,9;0,1864;0,0877;0,0999
+VOLV-B.ST;AB Volvo (publ);europe;Industrials;345,3;SEK;4;2;3;A;0,8907;17,975;0,7932;1,6232;0,0376;75;45;80;Farm & Heavy Construction Machinery;101;0,0427;2,381;0,0174;0,1129;0,1602
+ACA.PA;Crédit Agricole S.A.;europe;Financial Services;15,77;EUR;4;2;4;;0,7762;7,6184;0,3362;1,1943;0,1078;75;90;70;Banks - Diversified;95;0,0005;2,1333;0,3152;0,1399;0,2096
+KBC.BR;KBC Group NV;europe;Financial Services;109,4;EUR;4;2;4;;0,8528;11,9302;0,5265;1,4106;0,0466;70;85;55;Banks - Diversified;95;0,1045;2,35;0,2098;0,0869;0,1283
+LR.PA;Legrand SA;europe;Industrials;132,55;EUR;4;2;4;B++;0,9614;24,7757;1,0934;1,1524;0,018;70;90;45;Electrical Equipment & Parts;63;-0,0201;;0,2934;0,1993;0,2212
+ALC.SW;Alcon Inc.;europe;Healthcare;65,82;CHF;4;2;3;A;0,7818;60,3853;2,6648;1,4229;0,0043;75;40;15;Medical Instruments & Supplies;32;-0,0764;1,6667;0,1358;0,2551;0,3649
+EPI-A.ST;Epiroc AB (publ);europe;Industrials;241,5;SEK;4;2;4;A;0,9594;30,8036;1,3594;1,1296;0,0157;55;85;65;Farm & Heavy Construction Machinery;101;0,1146;2,381;0,157;0,1703;0,2067
+HBAN.SW;Helvetia Baloise Holding AG;europe;Financial Services;228,4;CHF;4;2;3;B++;0,6095;43,6711;1,9272;2,3176;0,0337;95;35;55;Insurance - Diversified;93;0,1256;2,0;0,0427;0,1164;0,2903
+AM.PA;Dassault Aviation société anonyme;europe;Industrials;327,2;EUR;4;2;3;A;0,5393;25,7638;1,137;1,4269;0,0146;60;75;55;Aerospace & Defense;89;0,0873;2,1765;0,0923;0,1352;0,2031
+NXT.L;NEXT plc;europe;Consumer Cyclical;156,0;GBP;4;2;3;B++;0,7484;19,8473;0,8759;1,5636;0,041;80;75;75;Apparel Retail;60;0,1025;2,0;0,0583;-0,0307;0,056
+HD;The Home Depot, Inc.;large;Consumer Cyclical;356,79;USD;4;3;3;B++;0,9016;24,7084;1,0904;1,0896;0,0261;75;95;60;Sektor: Consumer Cyclical;67;-0,0104;1,8889;0,0529;0,0301;0,0913
+CAT;Caterpillar Inc.;large;Industrials;586,44;USD;4;3;5;A;1,0756;23,0157;1,0157;1,432;0,0107;40;55;90;Farm & Heavy Construction Machinery;101;-0,066;1,9655;0,3765;0,1032;0,1502
+DE;Deere & Company;large;Industrials;670,16;USD;4;3;3;B++;0,8816;37,2518;1,6439;2,365;0,0097;50;45;95;Farm & Heavy Construction Machinery;101;0,4298;1,92;0,0466;0,004;0,0695
+T;AT&T Inc.;large;Communication Services;22,9;USD;4;3;3;B+;0,509;12,246;0,5404;1,3968;0,0486;75;25;20;Telecom Services;64;-0,1036;2,125;0,2028;0,0424;0,1022
+MMM;3M Company;large;Industrials;192,04;USD;4;3;2;B++;0,9285;28,6627;1,2649;1,9758;0,0162;60;5;10;Sektor: Industrials;29;0,1211;2,3158;0,0084;0,0529;0,171
+WMB;The Williams Companies, Inc.;large;Energy;73,1;USD;4;3;3;B;0,7144;26,9742;1,1904;1,2377;0,0284;70;45;70;Oil & Gas Midstream;15;0,0513;1,4;0,1782;-0,0252;0,0585
+SNPS;Synopsys, Inc.;large;Technology;406,45;USD;4;3;4;B++;1,2715;71,811;3,1691;1,3726;0,0;25;30;95;Software - Infrastructure;19;-0,0349;1,2692;0,4553;0,1875;0,2917
+NSC;Norfolk Southern Corporation;large;Industrials;338,91;USD;4;3;3;B+;0,8449;28,4082;1,2537;1,3647;0,0159;80;45;70;Railroads;79;0,1059;2,5714;0,0496;0,027;0,0589
+ORLY;O'Reilly Automotive, Inc.;large;Consumer Cyclical;91,07;USD;4;3;3;B+;0,6293;27,9356;1,2328;1,1023;0,0;85;95;80;Auto Parts;100;-0,091;;0,1684;0,0621;0,119
+APD;Air Products and Chemicals, Inc.;large;Basic Materials;318,48;USD;4;3;3;B++;0,8167;133,2552;5,8806;4,8095;0,0227;70;10;45;Specialty Chemicals;58;0,2005;1,9167;0,0894;0,1868;0,3333
+GM;General Motors Company;large;Consumer Cyclical;84,39;USD;4;3;3;B+;1,1634;18,4661;0,8149;2,6883;0,0064;35;50;45;Auto Manufacturers;97;0,1404;1,6;0,2097;0,1705;0,3156
+DLR;Digital Realty Trust, Inc.;large;Real Estate;169,42;USD;4;3;4;B+;0,9378;71,4852;3,1547;;0,0288;60;25;55;REIT - Specialty;11;0,0878;1,4118;0,3204;;
+CRH;CRH plc;large;Basic Materials;96,07;USD;4;3;3;B++;1,0587;17,957;0,7925;1,226;0,0162;50;75;70;Building Materials;105;-0,1977;1,3478;0,2573;-0,0392;0,0676
+PSA;Public Storage;large;Real Estate;338,2;USD;4;3;3;B+;0,8011;35,5626;1,5694;1,3112;0,0355;80;40;15;REIT - Industrial;28;0,2917;2,5455;0,0183;-0,0867;-0,0269
+TFC;Truist Financial Corporation;large;Financial Services;46,1;USD;4;3;4;B++;1,0346;12,0997;0,534;1,0553;0,0451;50;15;45;Banks - Regional;85;0,071;2,5455;0,1538;0,193;0,2008
+DAL;Delta Air Lines, Inc.;large;Industrials;83,38;USD;4;3;3;B++;1,1278;16,6427;0,7345;2,0172;0,0097;30;35;30;Airlines;98;0,3135;1,32;0,2216;-0,1092;0,0045
+FANG;Diamondback Energy, Inc.;large;Energy;182,37;USD;4;3;3;B++;0,7935;24,5451;1,0832;2,4293;0,0243;30;60;55;Oil & Gas E&P;38;0,1476;1,5333;0,3018;0,1375;0,3497
+AZO;AutoZone, Inc.;large;Consumer Cyclical;3145,99;USD;4;3;3;B;0,674;20,6538;0,9115;1,0535;0,0;75;85;70;Auto Parts;100;-0,1586;1,5357;0,1699;0,1458;0,1842
+FERG;Ferguson Enterprises Inc.;large;Industrials;258,83;USD;4;3;3;B++;0,9498;24,4179;1,0776;1,2004;0,0172;55;;75;Industrial Distribution;82;-0,0446;1,7917;0,1282;0,0789;0,1255
+FITB;Fifth Third Bancorp;large;Financial Services;49,58;USD;4;3;4;B+;1,0386;16,6376;0,7342;1,4314;0,0327;50;85;55;Banks - Regional;85;0,2067;1,5;0,2402;0,1778;0,2112
+CARR;Carrier Global Corporation;large;Industrials;56,04;USD;4;3;4;B+;1,1641;;;;0,0171;40;15;75;Building Products & Equipment;86;-0,0199;2,0385;0,2244;0,017;0,3491
+PEG;Public Service Enterprise Group Incorporated;large;Utilities;76,26;USD;4;3;3;C++;0,6433;21,3613;0,9427;1,0497;0,0346;95;35;25;Utilities - Regulated Electric;51;-0,0562;2,3182;0,0673;0,0855;0,167
+IBKR;Interactive Brokers Group, Inc.;large;Financial Services;75,04;USD;4;3;4;B+;1,1304;27,3869;1,2086;1,4993;0,0054;40;95;90;Capital Markets;35;0,179;1,7059;0,3864;0,0746;0,1238
+VRSN;VeriSign, Inc.;large;Technology;337,42;USD;4;3;2;B;0,8549;36,2427;1,5994;1,3217;0,0096;75;85;45;Software - Infrastructure;19;0,2485;2,0;0,0065;0,0284;0,0681
+HBAN;Huntington Bancshares Incorporated;large;Financial Services;14,3;USD;4;3;5;B+;1,0038;11,626;0,5131;1,0975;0,0434;45;80;45;Banks - Regional;85;-0,0494;1,8095;0,3066;0,1942;0,2551
+COIN;Coinbase Global, Inc.;large;Financial Services;91,32;USD;4;3;5;A;2,1869;;;;0,0;5;15;30;Financial Data & Stock Exchanges;53;-0,5004;1,8718;1,0559;;
+ULTA;Ulta Beauty, Inc.;large;Consumer Cyclical;673,89;USD;4;3;2;;0,8325;24,5587;1,0838;1,4579;0,0;40;95;45;Specialty Retail;71;0,0719;1,8214;0,011;0,0169;0,036
+DRI;Darden Restaurants, Inc.;large;Consumer Cyclical;243,13;USD;4;3;2;B;0,7442;23,6049;1,0417;1,3252;0,0257;75;90;70;Restaurants;48;0,3141;1,8621;-0,0251;0,0567;0,0658
+ON;ON Semiconductor Corporation;large;Technology;66,39;USD;4;3;4;A;1,4305;36,6796;1,6187;2,2469;0,0;15;35;80;Semiconductors;20;0,1566;2,1034;0,4273;0,1692;0,2162
+OMC;Omnicom Group Inc.;large;Communication Services;93,47;USD;4;3;2;B;0,821;94,4141;4,1666;7,7419;0,0342;65;25;20;Advertising Agencies;94;0,2248;2,0769;0,0948;0,1889;0,2023
+RL;Ralph Lauren Corporation;large;Consumer Cyclical;399,97;USD;4;3;3;A;1,0634;22,9604;1,0133;1,6351;0,0096;40;90;80;Apparel Manufacturing;92;0,0329;1,579;0,1192;0,0229;0,0826
+HUBB;Hubbell Incorporated;large;Industrials;442,85;USD;4;3;4;B++;0,9778;25,9736;1,1462;1,1558;0,0131;60;80;85;Electrical Equipment & Parts;63;-0,0165;2,0;0,1892;0,1594;0,2226
+CMS;CMS Energy Corporation;large;Utilities;71,28;USD;4;3;3;C+;0,5033;25,5484;1,1275;1,2636;0,032;95;95;25;Utilities - Regulated Electric;51;0,0041;2,3125;0,0516;0,1384;0,1604
+JBHT;J.B. Hunt Transport Services, Inc.;large;Industrials;237,04;USD;4;3;3;B+;0,9312;32,9222;1,4529;1,3045;0,0076;55;65;35;Integrated Freight & Logistics;84;0,1635;2,0;0,1792;0,1427;0,1916
+L;Loews Corporation;large;Financial Services;109,17;USD;4;3;3;B;0,6588;15,0996;0,6664;1,2934;0,0023;100;60;55;Insurance - Property & Casualty;23;0,0688;;;;
+TSN;Tyson Foods, Inc.;large;Consumer Defensive;63,52;USD;4;3;3;B;0,4842;49,625;2,19;1,1784;0,0323;75;15;10;Farm Products;68;0,0758;2,6154;0,0535;0,3623;0,4791
+IFF;International Flavors & Fragrances Inc.;large;Basic Materials;85,72;USD;4;3;3;B+;0,9654;244,9143;10,8082;;0,0187;40;15;5;Specialty Chemicals;58;0,2572;1,9;0,1515;;
+SWKS;Skyworks Solutions, Inc.;large;Technology;81,69;USD;4;3;2;A;1,2546;71,6579;3,1623;2,9263;0,0174;25;55;10;Semiconductors;20;0,2103;3,04;-0,0316;0,3677;0,553
+LII;Lennox International Inc.;large;Industrials;368,14;USD;4;3;4;B+;1,0493;16,6504;0,7348;0,7697;0,0145;45;75;75;Building Products & Equipment;86;-0,3237;2,9444;0,004;0,0639;0,1241
+AWI;Armstrong World Industries, Inc.;small;Industrials;184,48;USD;4;3;3;B+;0,9296;24,5973;1,0855;1,2253;0,0075;65;95;70;Building Products & Equipment;86;-0,0612;1,6364;0,0977;0,107;0,152
+CPB;The Campbell's Company;small;Consumer Defensive;23,39;USD;4;3;3;C+;0,3623;17,855;0,788;1,0425;0,0607;80;55;5;Packaged Foods;83;-0,1686;3,3;-0,106;0,2723;0,3098
+EPRT;Essential Properties Realty Trust, Inc.;small;Real Estate;28,72;USD;4;3;3;B;0,7243;23,541;1,0389;0,9807;0,0439;90;75;45;REIT - Retail;31;-0,0471;;0,1558;0,0872;0,1097
+RUSHA;Rush Enterprises, Inc.;small;Consumer Cyclical;47,78;USD;4;3;3;B+;0,8453;20,7739;0,9168;1,8196;0,0112;60;100;95;Auto & Truck Dealerships;14;0,217;;0,1302;-0,042;0,078
+ABCB;Ameris Bancorp;small;Financial Services;76,39;USD;4;3;4;B+;0,9127;13,3549;0,5894;1,2676;0,0105;50;60;60;Banks - Regional;85;0,0792;2,2857;0,2196;0,0608;0,0775
+SKY;Champion Homes, Inc.;small;Consumer Cyclical;99,0;USD;4;3;2;A;1,1415;29,5522;1,3042;1,27;0,0;15;30;65;Residential Construction;104;0,0705;;0,0808;-0,0092;0,0652
+RR.L;Rolls-Royce Holdings plc;europe;Industrials;14,062;GBP;4;3;3;A+;0,9403;39,0611;1,7238;2,9405;0,0078;30;30;50;Aerospace & Defense;89;0,165;1,5263;0,2391;-0,2207;-0,1446
+BBVA.MC;Banco Bilbao Vizcaya Argentaria, S.A.;europe;Financial Services;21,79;EUR;4;3;3;B++;0,8866;11,1173;0,4906;2,0073;0,0445;60;85;75;Banks - Diversified;95;0,2099;2,8261;0,1369;0,0406;0,1149
+BNP.PA;BNP Paribas SA;europe;Financial Services;93,44;EUR;4;3;3;;0,8395;8,175;0,3608;1,2232;0,0621;55;95;70;Banks - Regional;85;0,2422;1,6842;0,2958;0,118;0,1734
+INGA.AS;ING Groep N.V.;europe;Financial Services;27,5;EUR;4;3;3;B+;0,8927;11,7521;0,5186;1,4445;0,0476;60;50;75;Banks - Diversified;95;0,2769;1,95;0,2602;0,0949;0,1729
+BA.L;BAE Systems plc;europe;Industrials;20,79;GBP;4;3;3;B++;0,6095;29,7;1,3107;1,6894;0,0182;55;95;40;Aerospace & Defense;89;0,1055;2,25;0,1012;0,053;0,1257
+BARC.L;Barclays PLC;europe;Financial Services;4,13;GBP;4;3;4;;1,0497;8,26;0,3645;1,4737;0,0278;50;65;25;Banks - Diversified;95;-0,0307;1,8333;0,3668;0,1347;0,2172
+IFX.DE;Infineon Technologies AG;europe;Technology;47,03;EUR;4;3;4;A;1,301;39,521;1,7441;1,5674;0,0074;25;30;65;Semiconductors;20;0,1771;1,36;0,69;0,2453;0,5031
+DBK.DE;Deutsche Bank Aktiengesellschaft;europe;Financial Services;30,125;EUR;4;3;4;B++;1,0598;8,8603;0,391;1,3462;0,0332;35;35;60;Banks - Regional;85;0,0067;2,2222;0,1812;0,057;0,1584
+NWG.L;NatWest Group plc;europe;Financial Services;5,858;GBP;4;3;4;;0,9593;7,9162;0,3493;1,2385;0,0597;55;85;60;Banks - Regional;85;-0,0467;1,6316;0,3248;0,0664;0,1415
+DGE.L;Diageo plc;europe;Consumer Defensive;20,22;GBP;4;3;2;B;0,7023;34,8621;1,5385;1,5344;0,0189;85;70;15;Sektor: Consumer Defensive;25;0,1292;2,0;0,0505;0,26;0,3295
+EBS.VI;Erste Group Bank AG;europe;Financial Services;107,5;EUR;4;3;4;;0,9006;11,3397;0,5004;1,9207;0,007;45;80;75;Banks - Regional;85;0,1232;1,8235;0,2138;-0,003;0,0709
+MT.AS;ArcelorMittal S.A.;europe;Basic Materials;56,68;EUR;4;3;3;B++;1,0568;48,0339;2,1198;4,2877;0,0096;35;15;65;Steel;81;0,4451;1,5714;0,2517;0,085;0,3686
+DANSKE.CO;Danske Bank A/S;europe;Financial Services;368,0;DKK;4;3;3;;0,7675;12,1854;0,5378;1,7088;0,0784;65;30;65;Banks - Regional;85;0,2397;1,8667;0,1433;0,0202;0,0652
+ASSA-B.ST;ASSA ABLOY AB (publ);europe;Industrials;410,5;SEK;4;3;3;B+;0,9345;26,604;1,1741;1,2484;0,0156;85;80;15;Security & Protection Services;72;0,0481;2,0455;0,0251;0,13;0,164
+SCMN.SW;Swisscom AG;europe;Communication Services;685,0;CHF;4;3;3;B;0,4272;27,4219;1,2101;1,5949;0,038;100;75;40;Telecom Services;64;0,3156;3,875;-0,1563;0,034;0,0609
+MBG.DE;Mercedes-Benz Group AG;europe;Consumer Cyclical;37,48;EUR;4;3;5;B++;0,8572;6,4844;0,2862;1,1777;0,0934;60;60;15;Auto Manufacturers;97;-0,3087;2,381;0,2852;0,0853;0,1592
+SGO.PA;Compagnie de Saint-Gobain S.A.;europe;Industrials;75,5;EUR;4;3;4;B++;1,0145;14,0074;0,6182;1,1687;0,0305;50;85;65;Building Products & Equipment;86;-0,1569;1,9375;0,2437;0,0386;0,129
+RHM.DE;Rheinmetall AG;europe;Industrials;800,2;EUR;4;3;5;A;0,7589;28,2956;1,2487;1,1131;0,0144;15;65;80;Aerospace & Defense;89;-0,4861;1,8182;0,439;0,1953;0,3831
+PRY.MI;Prysmian S.p.A.;europe;Industrials;106,85;EUR;4;3;4;B+;1,0605;26,5796;1,173;1,518;0,0084;45;50;90;Electrical Equipment & Parts;63;0,1465;1,7619;0,4114;0,1467;0,2096
+SAAB-B.ST;Saab AB (publ);europe;Industrials;689,7;SEK;4;3;3;A;0,6161;49,583;2,1881;1,9334;0,0035;25;70;75;Aerospace & Defense;89;0,1793;2,8;-0,0441;0,0218;0,1159
+KOG.OL;Kongsberg Gruppen ASA;europe;Industrials;388,6;NOK;4;3;2;A;0,7144;58,1737;2,5672;2,1485;0,0147;30;65;95;Aerospace & Defense;89;0,4758;2,0909;0,0595;-0,0071;0,094
+LDO.MI;Leonardo S.p.a.;europe;Industrials;55,64;EUR;4;3;3;A;0,6934;25,2909;1,1161;2,2815;0,0113;35;50;65;Aerospace & Defense;89;-0,013;1,8947;0,1997;-0,0548;0,0538
+SLHN.SW;Swiss Life Holding AG;europe;Financial Services;983,2;CHF;4;3;3;B;0,704;21,4112;0,9449;1,4001;0,0371;95;85;95;Insurance - Diversified;93;0,1358;3,2727;-0,0812;0,0245;0,0565
+NSIS-B.CO;Novozymes A/S;europe;Basic Materials;459,7;DKK;4;3;3;B+;0,7026;42,1357;1,8595;1,0996;0,0144;65;40;10;Specialty Chemicals;58;0,0947;1,7333;0,1283;0,9005;1,066
+ACS.MC;ACS, Actividades de Construcción y Servicios, S.A.;europe;Industrials;85,3;EUR;4;3;5;C++;0,7988;17,5154;0,773;1,522;0,0272;80;100;80;Engineering & Construction;57;0,0462;1,7222;0,4961;0,0196;0,096
+SRG.MI;Snam S.p.A.;europe;Utilities;6,258;EUR;4;3;3;C++;0,5507;18,4059;0,8123;1,3265;0,0483;100;60;35;Utilities - Regulated Gas;87;0,0961;2,579;0,0321;0,0707;0,1299
+FORTUM.HE;Fortum Oyj;europe;Utilities;23,18;EUR;4;3;3;B++;0,4819;25,7556;1,1366;;0,0319;40;20;50;Utilities - Renewable;103;0,3133;2,9474;0,0102;;
+SOFI;SoFi Technologies, Inc.;extra;Financial Services;12,94;USD;4;3;5;B++;1,6913;23,5273;1,0383;;0,0;10;20;55;Credit Services;62;-0,4165;2,5417;0,5853;;
+UAL;United Airlines Holdings, Inc.;large;Industrials;106,96;USD;4;4;3;B;1,217;9,7949;0,4323;1,3256;0,0;15;50;45;Airlines;98;0,0742;1,32;0,4166;-0,0382;0,1239
+SKYD;Skydance Corporation;large;Communication Services;6,41;USD;4;4;5;B+;1,1806;;;;0,0312;10;;5;Entertainment;40;-0,3898;3,0833;0,3915;;
+FLEX;Flex Ltd.;large;Technology;73,98;USD;4;4;4;B+;1,3513;26,6115;1,1744;2,4398;0,0;15;65;95;Electronic Components;26;0,1181;1,25;0,9575;0,0902;0,3038
+LVS;Las Vegas Sands Corp.;large;Consumer Cyclical;36,36;USD;4;4;5;B;0,8328;14,9016;0,6576;0,6747;0,033;35;50;25;Resorts & Casinos;102;-0,3693;1,8095;0,3517;0,2718;0,3659
+BALL;Ball Corporation;large;Consumer Cyclical;66,95;USD;4;4;3;B;0,8423;33,475;1,4773;1,6999;0,0119;50;10;15;Packaging & Containers;96;0,3578;1,7143;0,0846;0,0675;0,2764
+IP;International Paper Company;large;Consumer Cyclical;32,73;USD;4;4;4;C++;0,9156;;;;0,0566;35;15;10;Packaging & Containers;96;-0,0835;1,7273;0,2374;0,3105;0,519
+IVZ;Invesco Ltd.;large;Financial Services;29,09;USD;4;4;3;C++;1,2521;;;;0,0294;35;10;10;Asset Management;73;0,0555;2,25;0,2123;;
+ALB;Albemarle Corporation;large;Basic Materials;84,76;USD;4;4;5;B+;1,4111;20,4241;0,9013;;0,0192;10;20;50;Specialty Chemicals;58;-0,1981;1,8182;0,6492;;
+MGM;MGM Resorts International;large;Consumer Cyclical;32,77;USD;4;4;4;C++;1,1399;12,6038;0,5562;0,8994;0,0;35;55;25;Resorts & Casinos;102;-0,1034;2,3044;0,1548;-0,0418;0,1358
+ARE;Alexandria Real Estate Equities, Inc.;large;Real Estate;39,62;USD;4;4;5;C+;1,0001;;;;0,0727;35;10;10;REIT - Healthcare Facilities;36;0,0442;;0,143;;
+JBTM;JBT Marel Corporation;small;Industrials;126,96;USD;4;4;3;C++;0,9335;33,9465;1,4981;1,2623;0,0032;35;5;40;Specialty Industrial Machinery;77;-0,0871;1,7778;0,2612;0,1597;0,3757
+WAY;Waystar Holding Corp.;small;Healthcare;28,14;USD;4;4;3;B;0,9238;40,7826;1,7998;;0,0;20;20;25;Sektor: Healthcare;66;-0,1747;1,3478;0,2373;;
+CSW;CSW Industrials, Inc.;small;Industrials;302,53;USD;4;4;3;B;0,998;38,8357;1,7138;1,2982;0,0039;40;60;95;Specialty Industrial Machinery;77;-0,1033;2,4286;0,1333;0,1617;0,288
+RITM;Rithm Capital Corp.;small;Real Estate;8,41;USD;4;4;4;C;1,0002;13,3492;0,5891;1,7767;0,1189;65;40;60;Sektor: Real Estate;74;-0,0963;1,3;0,4744;0,4385;0,5636
+GOLF;Acushnet Holdings Corp.;small;Consumer Cyclical;85,14;USD;4;4;3;C++;0,8652;23,0108;1,0155;1,2292;0,009;55;80;95;Leisure;10;-0,026;;0,0982;0,0808;0,1253
+ACIW;ACI Worldwide, Inc.;small;Technology;47,88;USD;4;4;3;B;1,0069;28,8434;1,2729;1,3084;0,0;35;55;15;Software - Infrastructure;19;0,3073;;0,4568;0,3161;0,3262
+MIR;Mirion Technologies, Inc.;small;Industrials;19,22;USD;4;4;3;B;1,3088;174,7273;7,7108;;0,0;15;30;60;Specialty Industrial Machinery;77;-0,2818;1,4;0,1915;;
+ATMU;Atmus Filtration Technologies Inc.;small;Consumer Cyclical;56,81;USD;4;4;3;B;0,9355;21,0407;0,9285;1,4487;0,004;45;90;100;Auto Parts;100;-0,0285;;0,0949;0,0411;0,0973
+KTB;Kontoor Brands, Inc.;small;Consumer Cyclical;82,04;USD;4;4;2;C++;0,979;28,6853;1,2659;2,0658;0,0258;20;90;60;Apparel Manufacturing;92;0,0411;1,8182;0,1738;0,1375;0,2615
+QTWO;Q2 Holdings, Inc.;small;Technology;65,6;USD;4;4;3;B;1,3525;38,8166;1,713;;0,0;15;40;80;Software - Application;37;0,0054;1,5333;0,2304;;
+UCG.MI;UniCredit S.p.A.;europe;Financial Services;77,81;EUR;4;4;3;;0,8782;10,3471;0,4566;2,1759;0,0607;35;75;80;Banks - Regional;85;0,1582;1,9444;0,2955;0,0521;0,1261
+CBK.DE;Commerzbank AG;europe;Financial Services;31,44;EUR;4;4;5;;0,7637;11,1095;0,4903;1,5841;0,035;25;65;85;Banks - Regional;85;0,1066;2,6667;0,303;0,1214;0,2104
+HOT.DE;HOCHTIEF Aktiengesellschaft;europe;Industrials;350,2;EUR;4;4;5;B;0,9221;26,4701;1,1681;2,3551;0,0188;45;75;35;Engineering & Construction;57;0,1286;2,5;0,286;0,0021;0,0703
+IAG.L;International Consolidated Airlines Group S.A.;europe;Industrials;4,523;GBP;4;4;3;B+;1,0062;8,0768;0,3564;1,6931;0,019;35;40;35;Airlines;98;0,1265;1,5625;0,2041;-0,0455;0,0395
+HOOD;Robinhood Markets, Inc.;large;Financial Services;69,06;USD;4;5;5;;1,8366;31,8249;1,4045;;0,0;5;30;85;Capital Markets;35;-0,3868;1,6667;0,7816;;
+VST;Vistra Corp.;large;Utilities;129,05;USD;4;5;4;C++;1,0954;17,4392;0,7696;1,3807;0,0071;15;15;75;Utilities - Independent Power Producers;90;-0,2491;1,36;0,5276;0,0915;0,4902
+CORT;Corcept Therapeutics Incorporated;small;Healthcare;74,05;USD;4;5;3;;0,7701;55,6767;2,457;1,9958;0,0;10;50;75;Biotechnology;41;-0,1549;2,0;0,9257;0,3058;0,4204
+CZR;Caesars Entertainment, Inc.;small;Consumer Cyclical;29,37;USD;4;5;3;C;1,4679;;;;0,0;15;5;45;Resorts & Casinos;102;0,2577;2,9333;0,0646;;
+ABT;Abbott Laboratories;large;Healthcare;103,81;USD;5;1;3;A++;0,6442;38,7351;1,7094;1,2775;0,0243;85;25;50;Medical Devices;34;-0,0993;1,5357;0,1487;0,2776;0,3653
+PCAR;PACCAR Inc;large;Industrials;113,69;USD;5;2;3;A;0,8402;21,6966;0,9575;1,8158;0,0245;75;40;65;Farm & Heavy Construction Machinery;101;-0,0561;2,1053;0,0888;0,0366;0,1526
+NVR;NVR, Inc.;large;Consumer Cyclical;5667,34;USD;5;2;4;A+;0,8161;15,666;0,6914;1,1984;0,0;70;80;60;Residential Construction;104;-0,1645;3,4286;0,0992;-0,1022;-0,0213
+HRL;Hormel Foods Corporation;large;Consumer Defensive;20,3;USD;5;2;4;B++;0,3949;32,7419;1,4449;1,2331;0,0577;75;65;10;Packaged Foods;83;-0,0481;2,6;0,133;0,3733;0,4107
+AV.L;Aviva plc;europe;Financial Services;7,58;GBP;5;2;3;B+;0,7266;44,5882;1,9677;2,2453;0,053;90;15;15;Insurance - Diversified;93;0,141;;0,0018;0,3049;0,4216
+SAMPO.HE;Sampo Oyj;europe;Financial Services;10,39;EUR;5;2;3;B++;0,573;22,587;0,9968;1,6603;0,0346;100;40;20;Insurance - Diversified;93;-0,0199;;0,0687;-0,0512;0,0201
+RYA.IR;Ryanair Holdings plc;europe;Industrials;25,22;EUR;5;2;4;A+;0,84;14,7485;0,6509;1,2874;0,0154;55;60;40;Airlines;98;-0,107;1,7143;0,1462;-0,0859;-0,0693
+VER.VI;VERBUND AG;europe;Utilities;72,65;EUR;5;2;3;A;0,5908;26,2274;1,1574;1,8116;0,0434;60;55;55;Utilities - Renewable;103;0,1412;3,7857;-0,1203;-0,0019;0,0487
+TSLA;Tesla, Inc.;large;Consumer Cyclical;410,65;USD;5;3;3;A++;1,6074;451,2637;19,9146;6,2875;0,0;10;40;75;Auto Manufacturers;97;-0,2127;2,2;0,0276;-0,3093;-0,2487
+UBER;Uber Technologies, Inc.;large;Technology;64,56;USD;5;3;4;A+;1,155;37,9765;1,6759;2,1221;0,0;20;30;55;Software - Application;37;-0,2489;1,58;0,5205;0,0322;0,2242
+APO;Apollo Global Management, Inc.;large;Financial Services;120,51;USD;5;3;3;B++;1,3208;;;;0,0182;30;20;95;Asset Management;73;-0,1442;1,7391;0,2178;0,2039;0,3559
+VMRK;AvalonBay Communities, Inc.;large;Real Estate;66,39;USD;5;3;3;B;0,751;;;;0,0422;90;70;10;REIT - Residential;70;0,1225;;0,0812;-0,3339;-0,3269
+DHI;D.R. Horton, Inc.;large;Consumer Cyclical;149,62;USD;5;3;3;A;0,9415;14,7992;0,6531;1,3115;0,0124;40;80;70;Residential Construction;104;-0,0314;2,8095;-0,0209;-0,0461;-0,0014
+MLM;Martin Marietta Materials, Inc.;large;Basic Materials;555,99;USD;5;3;3;B++;0,9088;41,4918;1,8311;1,7692;0,006;75;30;55;Building Materials;105;-0,1666;1,75;0,1259;-0,0929;-0,0353
+PHM;PulteGroup, Inc.;large;Consumer Cyclical;128,16;USD;5;3;3;A+;0,9544;13,6923;0,6043;1,9864;0,0081;40;55;75;Residential Construction;104;0,0522;2,1111;0,0332;-0,1768;-0,1056
+EXE;Expand Energy Corporation;large;Energy;84,7;USD;5;3;4;B++;0,7449;7,308;0,3225;1,6387;0,0272;40;20;50;Oil & Gas E&P;38;-0,2993;1,6207;0,4113;-0,1174;-0,0197
+LEN;Lennar Corporation;large;Consumer Cyclical;79,67;USD;5;3;4;A;0,9835;15,2042;0,671;1,6067;0,0251;40;55;40;Residential Construction;104;-0,2678;3,5714;-0,0302;-0,1494;-0,0456
+GIS;General Mills, Inc.;large;Consumer Defensive;33,51;USD;5;3;4;C++;0,3347;;;;0,0728;90;30;20;Packaged Foods;83;-0,1735;3,1053;0,0813;0,2025;0,2092
+J;Jacobs Solutions Inc.;large;Industrials;155,44;USD;5;3;2;B+;0,8736;51,6412;2,279;2,561;0,0093;70;35;65;Engineering & Construction;57;0,0706;1,9375;0,11;0,203;0,336
+ESS;Essex Property Trust, Inc.;large;Real Estate;276,45;USD;5;3;3;C+;0,7665;51,2894;2,2634;1,657;0,0374;85;45;20;REIT - Residential;70;0,1081;2,5769;0,0675;-0,0934;-0,0172
+GPC;Genuine Parts Company;large;Consumer Cyclical;125,25;USD;5;3;3;B;0,7864;481,7308;21,2591;27,499;0,0255;60;35;20;Auto Parts;100;-0,0306;2,25;0,0994;0,2012;0,241
+AKAM;Akamai Technologies, Inc.;large;Technology;108,82;USD;5;3;3;B++;0,8824;42,3424;1,8686;1,5264;0,0;20;85;25;Software - Infrastructure;19;-0,0048;2,0833;0,1818;0,2869;0,3417
+TRMB;Trimble Inc.;large;Technology;54,4;USD;5;3;4;B+;1,2346;;;;0,0;40;10;30;Scientific & Technical Instruments;44;-0,3521;1,3077;0,3636;0,3376;0,455
+SAN.MC;Banco Santander, S.A.;europe;Financial Services;10,644;EUR;5;3;4;B++;0,9514;11,6967;0,5162;2,2998;0,0237;50;95;65;Banks - Diversified;95;0,1089;1,7619;0,2874;0,0179;0,092
+HO.PA;Thales S.A.;europe;Industrials;260,3;EUR;5;3;3;B++;0,5579;35,854;1,5823;1,4769;0,0154;45;70;55;Aerospace & Defense;89;-0,0403;2,0526;0,0886;0,1679;0,2399
+DSV.CO;DSV A/S;europe;Industrials;1466,0;DKK;5;3;3;B+;1,0009;43,722;1,9295;1,7341;0,0048;45;80;90;Integrated Freight & Logistics;84;-0,079;1,4091;0,2399;0,1633;0,3203
+HOLN.SW;Holcim AG;europe;Basic Materials;77,4;CHF;5;3;3;A;0,8729;110,5714;4,8796;11,6363;0,022;40;20;35;Building Materials;105;-0,0178;1,8947;0,0611;-0,1865;-0,0745
+DTG.DE;Daimler Truck Holding AG;europe;Industrials;45,99;EUR;5;3;3;B++;0,8446;25,1311;1,1091;2,7086;0,0413;50;45;85;Farm & Heavy Construction Machinery;101;0,0764;2,1111;0,0819;0,1303;0,228
+VOW3.DE;Volkswagen AG;europe;Consumer Cyclical;64,0;EUR;5;3;5;B+;0,86;31,068;1,371;6,3078;0,0822;55;55;15;Auto Manufacturers;97;-0,3327;2,1053;0,5163;0,4087;0,5077
+HEI.DE;Heidelberg Materials AG;europe;Basic Materials;189,55;EUR;5;3;3;A;0,8707;16,3687;0,7224;1,9884;0,019;45;75;35;Building Materials;105;-0,2267;1,7778;0,0938;-0,0488;0,0976
+IMB.L;Imperial Brands PLC;europe;Consumer Defensive;35,96;GBP;5;3;2;B;0,5085;14,9212;0,6585;1,6392;0,0459;85;55;10;Tobacco;99;-0,0833;2,625;-0,1121;0,1214;0,2549
+UMG.AS;Universal Music Group N.V.;europe;Communication Services;17,52;EUR;5;3;3;B+;0,9295;97,3333;4,2954;3,1137;0,0297;45;40;15;Entertainment;40;-0,2259;2,3333;0,2087;0,2718;0,3808
+BA;The Boeing Company;large;Industrials;169,49;USD;5;4;5;B;1,1594;17,4912;0,7719;;0,0;30;10;45;Aerospace & Defense;89;-0,1411;1,3929;0,3749;;
+ARES;Ares Management Corporation;large;Financial Services;137,75;USD;5;4;3;C++;1,3896;112,9098;4,9828;;0,0375;30;30;100;Asset Management;73;-0,1568;1,9048;0,0734;;
+AXON;Axon Enterprise, Inc.;large;Industrials;367,14;USD;5;4;4;B+;1,3912;116,1835;5,1273;1,5287;0,0;10;20;90;Aerospace & Defense;89;-0,4319;1,7143;0,4744;0,0267;0,1168
+GPN;Global Payments Inc.;large;Industrials;94,57;USD;5;4;2;B+;1,069;168,875;7,4526;9,3857;0,0106;30;40;30;Specialty Business Services;88;0,2514;2,1842;0,1591;0,4923;0,6393
+SW;Smurfit Westrock Plc;large;Consumer Cyclical;42,02;USD;5;4;3;B;1,0688;48,8605;2,1562;2,1941;0,043;25;30;40;Packaging & Containers;96;0,2597;1,2941;0,2772;0,1421;0,5025
+FIS;Fidelity National Information Services, Inc.;large;Technology;26,39;USD;5;4;5;C++;0,987;3,9447;0,1741;;0,0652;35;25;30;Information Technology Services;47;-0,5525;2,6452;0,3147;;
+WYNN;Wynn Resorts, Limited;large;Consumer Cyclical;82,85;USD;5;4;4;C++;0,9705;23,404;1,0328;1,176;0,0121;25;15;30;Resorts & Casinos;102;-0,333;1,2857;0,3989;0,0651;0,1759
+MOS;The Mosaic Company;large;Basic Materials;21,41;USD;5;4;4;B;0,9085;;;;0,0308;20;20;25;Sektor: Basic Materials;61;-0,0271;2,5;0,1625;-0,1081;0,1372
+IBP;Installed Building Products, Inc.;small;Consumer Cyclical;241,71;USD;5;4;3;B+;1,092;27,561;1,2163;1,5007;0,0138;20;100;85;Residential Construction;104;-0,1685;2,5;-0,006;-0,0753;0,0376
+NE;Noble Corporation plc;small;Energy;39,09;USD;5;4;4;B;1,0367;118,4545;5,2275;7,3637;0,0512;20;30;85;Sektor: Energy;27;0,2865;2,4167;0,2066;0,0673;0,1526
+LKQ;LKQ Corporation;small;Consumer Cyclical;19,24;USD;5;4;5;B;0,8102;18,8627;0,8324;1,2481;0,0624;50;85;10;Auto Parts;100;-0,2963;;0,24;0,2125;0,233
+HCC;Warrior Met Coal, Inc.;small;Basic Materials;83,09;USD;5;4;4;B++;0,8508;18,9271;0,8353;2,139;0,0279;15;85;75;Sektor: Basic Materials;61;0,0349;1,8571;0,2817;0,0199;0,4201
+ORSTED.CO;Ørsted A/S;europe;Utilities;149,1;DKK;5;4;3;B+;0,5255;;;;0,0;20;5;30;Utilities - Renewable;103;0,0315;2,0;0,159;;
+BAMI.MI;Banco BPM S.p.A.;europe;Financial Services;13,49;EUR;5;4;3;;0,8471;10,5391;0,4651;1,8446;0,0771;35;70;85;Banks - Regional;85;0,1185;2,7143;0,1358;-0,0378;0,0282
+CHTR;Charter Communications, Inc.;large;Communication Services;150,29;USD;5;5;3;C+;0,9847;14,125;0,6233;1,3264;0,0;20;85;20;Telecom Services;64;-0,4243;3,0476;0,048;0,3794;0,5112
+LYFT;Lyft, Inc.;small;Technology;16,83;USD;5;5;3;B;1,3891;2,497;0,1102;;0,0;5;25;10;Software - Application;37;-0,256;2,5227;0,1542;;
+PTCT;PTC Therapeutics, Inc.;small;Healthcare;62,78;USD;5;5;4;B;1,0733;;;;0,0;10;25;90;Biotechnology;41;-0,1529;;0,6003;;
+III.L;3i Group Ord;europe;Financial Services;26,86;GBP;5;5;3;;-4,5851;7,5662;0,3339;1,494;0,0336;5;65;70;Asset Management;73;-0,217;2,0769;0,2113;0,1606;0,2446
+TECH;Bio-Techne Corporation;large;Healthcare;72,99;USD;;1;;A;;66,9633;2,9551;;0,0;;30;;Biotechnology;41;;3,4;-0,009;;
+SAF.PA;Safran SA;europe;Industrials;310,0;EUR;;1;4;A++;0,8482;33,2975;1,4694;;0,0108;70;10;90;Aerospace & Defense;89;-0,0231;1,7727;0,1488;;
+VYLR;Vylor Inc.;large;Financial Services;71,1;USD;;2;;A;;338,5714;14,9414;;0,0018;;;;Sektor: Financial Services;91;;1,5556;0,1946;;
+VSNT;Versant Media Group, Inc.;small;Communication Services;35,19;USD;;2;;B++;;6,9;0,3045;;0,032;;85;;Entertainment;40;;2,3333;0,2326;;
+HONA;Honeywell Aerospace Inc.;large;Industrials;164,92;USD;;3;;B+;;46,7195;2,0618;;0,0024;;;;Aerospace & Defense;89;;2,5556;0,1631;;
+QRVO;Qorvo, Inc.;small;Technology;114,17;USD;;3;;B++;;26,4896;1,169;;0,0;;10;;Semiconductors;20;;2,8667;-0,1971;;
+GALD.SW;Galderma Group AG;europe;Healthcare;196,5;CHF;;3;3;B++;0,7825;67,7586;2,9902;;0,0018;50;;100;Drug Manufacturers - Specialty & Generic;21;0,1575;1,6471;0,0981;;
+AAL.L;Anglo American plc;europe;Basic Materials;35,52;GBP;;3;4;B++;1,1169;;;;0,0081;25;30;85;Other Industrial Metals & Mining;30;0,2442;2,2941;0,2093;;
+SDZ.SW;Sandoz Group AG;europe;Healthcare;85,02;CHF;;3;2;B++;0,6389;72,6667;3,2068;;0,0094;65;10;100;Drug Manufacturers - Specialty & Generic;21;0,4411;2,3125;0,0358;;
+VOD.L;Vodafone Group Public Limited Company;europe;Communication Services;1,062;GBP;;3;4;B;0,6268;;;;0,0366;75;10;5;Telecom Services;64;0,2428;2,8667;0,1365;;
+DSFIR.AS;DSM-Firmenich AG;europe;Basic Materials;113,45;EUR;;3;2;B++;0,692;;;;0,022;60;50;5;Specialty Chemicals;58;0,5903;2,45;-0,0756;;
+FDXF;FedEx Freight Holding Company, Inc.;large;Industrials;128,96;USD;;4;;B;;36,2247;1,5986;;0,0;;;;Integrated Freight & Logistics;84;;1,9333;0,1327;;
+ACA;Arcosa Inc;small;Industrials;149,15;USD;;4;;B;;36,8272;1,6252;;0,0;;35;;Engineering & Construction;57;;;0,0057;;
+MBGL;Mobility Global, Inc.;small;Technology;24,28;USD;;4;;B;;73,5758;3,2469;;0,0049;;;;Software - Infrastructure;19;;2,4167;0,0743;;
+ITGR;Integer Holdings Corp;small;Healthcare;126,97;USD;;4;;B;;42,6074;1,8803;;0,0;;60;;Medical Devices;34;;3,0;0,0002;;
+KER.PA;Kering SA;europe;Consumer Cyclical;175,98;EUR;;4;5;B+;1,0215;;;;0,0227;30;50;50;Luxury Goods;39;-0,3842;2,7692;0,3246;0,1598;0,2567
+AES;The AES Corporation;large;Utilities;15,04;USD;;5;;C;;6,0402;0,2666;;0,0;;15;;Utilities - Diversified;52;;3,0;-0,0027;;
+INDV;Indivior Pharmaceuticals Inc;small;Healthcare;36,28;USD;;5;;C+;;10,1625;0,4485;;0,2241;;10;;Drug Manufacturers - Specialty & Generic;21;;1,25;0,3644;;
