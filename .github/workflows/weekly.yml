@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/weekly.yml"
       - "vl/**"
+      - "tools/**"
       - "run.py"
       - "config.toml"
       - "requirements.txt"
@@ -89,6 +90,7 @@ jobs:
           mkdir -p /tmp/pub
           cp output/report.html output/ranking.csv /tmp/pub/
           python tools/rating_json.py output/report.html /tmp/pub/rating.json
+          python tools/fund_json.py output/report.html /tmp/pub/fund
           cd /tmp/pub
           git init -q -b report
           git config user.name "github-actions[bot]"
@@ -103,6 +105,7 @@ jobs:
           cp output/report.html site/index.html
           cp output/ranking.csv site/ranking.csv
           cp /tmp/pub/rating.json site/rating.json
+          cp -r /tmp/pub/fund site/fund
 
       - uses: actions/configure-pages@v5
 

@@ -105,6 +105,8 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
     ret = adj_usd.dropna() if adj_usd is not None else adj
 
     avg_price = close.groupby(close.index.year).mean().to_dict() if len(close) else {}
+    hi_price = close.groupby(close.index.year).max().to_dict() if len(close) else {}
+    lo_price = close.groupby(close.index.year).min().to_dict() if len(close) else {}
     dps_year = (divs.fillna(0).groupby(divs.index.year).sum().to_dict()
                 if divs is not None and len(divs) else {})
 
@@ -134,6 +136,16 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
             "roe": _div(ni, eq) if (eq and eq > 0) else None,
             "ltd_m": num(r.get("ltd")) / 1e6 if num(r.get("ltd")) is not None else None,
             "equity_m": eq / 1e6 if eq is not None else None,
+            "ocf_m": num(r.get("ocf")) / 1e6 if num(r.get("ocf")) is not None else None,
+            "fcf_m": ((num(r.get("ocf")) - (num(r.get("capex")) or 0)) / 1e6
+                      if num(r.get("ocf")) is not None else None),
+            "cash_m": num(r.get("cash")) / 1e6 if num(r.get("cash")) is not None else None,
+            "nd_m": (((num(r.get("ltd")) or 0) - (num(r.get("cash")) or 0)) / 1e6
+                     if (num(r.get("ltd")) is not None or num(r.get("cash")) is not None) else None),
+            "hi_price": num(hi_price.get(y)),
+            "lo_price": num(lo_price.get(y)),
+            "hi_pe": num(hi_price.get(y)) / eps if (num(hi_price.get(y)) and eps and eps > 0) else None,
+            "lo_pe": num(lo_price.get(y)) / eps if (num(lo_price.get(y)) and eps and eps > 0) else None,
         }
         years[y] = row
     last_year = max((y for y, r in years.items() if r["eps"] is not None), default=None)
@@ -330,6 +342,21 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
         "years": {y: years[y] for y in show_years},
         "quarters": q[:8],
     }
+
+
+def quarter_rows(sec_q: list | None, cons: dict | None, ccy: str) -> list[dict]:
+    """Kvartály pre grafy: zo SEC (USD, až 20 kvartálov), inak z Yahoo (posledných ~5)."""
+    from .sec import quarter_label
+    if sec_q and ccy == "USD":
+        return sec_q
+    out = []
+    for q in (cons or {}).get("quarters") or []:
+        d = q.get("date")
+        if not d:
+            continue
+        out.append({"p": quarter_label(d), "end": d, "revenue": num(q.get("revenue")),
+                    "net_income": num(q.get("net_income")), "eps": num(q.get("eps"))})
+    return out
 
 
 # ------------------------------------------------------------------ celý zoznam

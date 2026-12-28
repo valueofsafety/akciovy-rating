@@ -155,6 +155,12 @@ def test_full_pipeline(tmp_path, monkeypatch):
     close, adj, divs = frames["Close"], frames["Adj Close"], frames["Dividends"]
     mets = [metrics.ticker_metrics(t, annual[t], cons[t], close[t], adj[t], divs[t], adj["SPY"], today)
             for t in tick]
+    for mm_ in mets:
+        mm_["fq"] = metrics.quarter_rows(None, cons[mm_["ticker"]], "USD")
+    y0 = mets[0]["years"][2024]
+    assert np.isclose(y0["fcf_m"], 120) and np.isclose(y0["nd_m"], 150)
+    assert y0["hi_pe"] >= y0["avg_pe"] >= y0["lo_pe"] > 0
+    assert len(mets[0]["fq"]) == 5 and mets[0]["fq"][0]["p"]
     m = mets[0]
     assert m["q_yoy"] is not None and m["rev90"] is not None and m["surprise"] is not None
     assert m["proj"] and m["proj"]["price_low"] < m["proj"]["price_high"]
@@ -172,3 +178,19 @@ def test_full_pipeline(tmp_path, monkeypatch):
     assert len(data["rows"]) == len(tick)
     assert all("fcf" in r and "nd" in r and "g" in r for r in data["rows"])
     assert (tmp_path / "out" / "ranking.csv").exists()
+    t0 = data["rows"][0]["t"]
+    assert data["details"][t0]["fq"] and "fcf_m" in data["details"][t0]["years"]["2024"]
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+    import fund_json  # noqa: E402
+    fund_json.main(str(out), str(tmp_path / "fund"))
+    files = sorted((tmp_path / "fund").glob("fund-*.json"))
+    assert files
+    items = {}
+    for f in files:
+        items.update(json.loads(f.read_text(encoding="utf-8"))["items"])
+    assert set(items) == {r["t"] for r in data["rows"]}
+    s0 = items[t0]
+    assert len(s0["a"]["y"]) == len(s0["a"]["rev"]) and s0["a"]["fcf"][-2] == 120.0
+    assert len(s0["m"]) == len(s0["px"]) > 100 and s0["q"]["p"] == sorted(s0["q"]["p"])
+    assert s0["pe"]["teps"] and s0["pe"]["med"]

@@ -99,6 +99,8 @@ def build(df: pd.DataFrame, metrics: list[dict], frames: dict, pe_year_med: dict
             "cons": c,
             "proj": p,
             "quarters": m["quarters"],
+            "fq": [{k: (_f(v) if isinstance(v, (int, float)) else v) for k, v in q.items()}
+                   for q in (m.get("fq") or [])],
             "comp": {
                 "eps_vs_price": m["eps_vs_price"], "eps_cagr10": m["eps_cagr10"],
                 "price_cagr10": m["price_cagr10"], "pe_rel_hist": m["pe_rel_hist"],

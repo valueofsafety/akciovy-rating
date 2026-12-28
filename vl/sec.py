@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 import time
+from datetime import date, timedelta
 from typing import Iterable
 
 import requests
@@ -179,6 +180,114 @@ def build_annual(companyfacts: dict, splits: list[tuple[str, float]] | None = No
     return dict(sorted(annual.items()))
 
 
+# ------------------------------------------------------------------ kvartály
+# Kvartálne čísla nemajú vo frame-och spoľahlivé pokrytie: 4. kvartál firmy nevykazujú zvlášť
+# a cash flow je v 10-Q len kumulatívne od začiatku roka (6 a 9 mesiacov). Kvartály preto
+# skladáme zo surových faktov: 3-mesačné hodnoty priamo, ostatné ako rozdiel dvoch
+# kumulatívnych hodnôt s rovnakým začiatkom fiškálneho roka (Q2 = 6M − 3M, Q4 = 12M − 9M).
+Q_FIELDS = ("revenue", "net_income", "eps", "ocf", "capex", "ltd", "cash")
+QV = 1                      # verzia kvartálneho výpočtu (zmena -> nové stiahnutie)
+_Q_FORMS = {"10-Q", "10-Q/A", "10-K", "10-K/A", "10-KT", "10-KT/A"}
+
+
+def _days(a: str, b: str) -> int:
+    return (date.fromisoformat(b) - date.fromisoformat(a)).days
+
+
+def quarter_label(end: str) -> str:
+    """Kalendárny kvartál podľa konca obdobia (52/53-týždňové roky končia aj začiatkom mesiaca)."""
+    d = date.fromisoformat(end) - timedelta(days=15)
+    return f"{d.year}Q{(d.month - 1) // 3 + 1}"
+
+
+def quarter_series(facts: dict, kind: str, units: Iterable[str], concepts: list[tuple[str, str]],
+                   adjust=None) -> dict[str, float]:
+    """Vráti {koniec_obdobia: hodnota} pre jednotlivé kvartály; prvý koncept v zozname má prednosť."""
+    out: dict[str, float] = {}
+    for tax, concept in concepts:
+        node = facts.get(tax, {}).get(concept)
+        if not node:
+            continue
+        q: dict[str, float] = {}
+        inst: dict[str, tuple[float, str]] = {}
+        cum: dict[tuple[str, str], tuple[float, str]] = {}
+        for unit, arr in node.get("units", {}).items():
+            if unit not in units:
+                continue
+            for f in arr:
+                if f.get("form") not in _Q_FORMS:
+                    continue
+                end, filed = f.get("end"), str(f.get("filed", ""))
+                try:
+                    val = float(f["val"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if not end:
+                    continue
+                if adjust:
+                    val = adjust(val, filed)
+                if kind == "instant":
+                    if end not in inst or filed > inst[end][1]:
+                        inst[end] = (val, filed)
+                    continue
+                start = f.get("start")
+                if not start:
+                    continue
+                try:
+                    d = _days(start, end)
+                except ValueError:
+                    continue
+                if 80 <= d <= 380 and ((start, end) not in cum or filed > cum[(start, end)][1]):
+                    cum[(start, end)] = (val, filed)
+        if kind == "instant":
+            q = {e: v for e, (v, _) in inst.items()}
+        else:
+            by_start: dict[str, list[tuple[str, float]]] = {}
+            for (s0, e), (v, _) in cum.items():
+                by_start.setdefault(s0, []).append((e, v))
+            three = {e: v for (s0, e), (v, _) in cum.items() if 80 <= _days(s0, e) <= 100}
+            q.update(three)
+            for s0, lst in by_start.items():
+                lst.sort()
+                prev = None
+                for e, v in lst:
+                    if prev is not None and 80 <= _days(prev[0], e) <= 100 and e not in q:
+                        q[e] = v - prev[1]
+                    prev = (e, v)
+        for e, v in q.items():
+            out.setdefault(e, v)
+    return out
+
+
+def build_quarterly(companyfacts: dict, splits: list[tuple[str, float]] | None = None,
+                    keep: int = 20) -> list[dict]:
+    """Posledných `keep` kvartálov: tržby, čistý zisk, EPS, OCF, capex, FCF, dlh, hotovosť (USD)."""
+    facts = companyfacts.get("facts", {})
+    splits = sorted(splits or [])
+    rows: dict[str, dict] = {}
+    for field in Q_FIELDS:
+        kind, units, concepts = CONCEPTS[field]
+        adj = (lambda v, filed: v / split_factor(splits, filed)) if field == "eps" else None
+        for end, val in quarter_series(facts, kind, units, concepts, adj).items():
+            lab = quarter_label(end)
+            r = rows.setdefault(lab, {"p": lab, "end": end})
+            if end > r["end"] and kind == "duration":
+                r["end"] = end
+            if field not in r or kind == "duration":
+                r[field] = val
+    out = []
+    for lab in sorted(rows, reverse=True):
+        r = rows[lab]
+        if r.get("revenue") is None and r.get("net_income") is None:
+            continue
+        if r.get("ocf") is not None:
+            r["fcf"] = r["ocf"] - (r.get("capex") or 0)
+        out.append(r)
+        if len(out) >= keep:
+            break
+    return out
+
+
 class SecClient:
     def __init__(self, user_agent: str, refresh_days: float = 14):
         if not user_agent or "VYPLN" in user_agent or "@" not in user_agent:
@@ -222,7 +331,8 @@ class SecClient:
         path = CACHE / "sec" / f"{ticker}.json"
         splits = [[str(d), float(r)] for d, r in (splits or [])]
         cached = read_json(path)
-        if cached is not None and is_fresh(path, self.refresh_days) and cached.get("splits") == splits:
+        if (cached is not None and is_fresh(path, self.refresh_days) and cached.get("splits") == splits
+                and cached.get("qv") == QV):
             return cached
         if self.blocked:
             return cached
@@ -248,6 +358,8 @@ class SecClient:
             "cik": cik,
             "splits": splits,
             "annual": build_annual(cf, [tuple(s) for s in splits]),
+            "quarters": build_quarterly(cf, [tuple(s) for s in splits]),
+            "qv": QV,
         }
         write_json(path, result)
         return result

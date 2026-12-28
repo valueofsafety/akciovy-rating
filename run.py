@@ -42,6 +42,7 @@ def main() -> None:
     source: dict[str, str | None] = {}
     # časový limit na sťahovanie (minúty); po ňom sa použije len cache a zvyšok sa doplní v ďalšom behu
     budget = float(os.environ.get("FETCH_BUDGET_MIN") or 0) * 60
+    quarterly: dict[str, list] = {}
     if args.demo:
         from vl import demo
         uni, annual, cons, frames = demo.generate(today=today)
@@ -55,7 +56,7 @@ def main() -> None:
         log(f"Firiem na spracovanie: {len(tickers)} " + str({s: sum(u['segment'] == s for u in uni)
                                                              for s in ("large", "small", "europe", "extra")}))
         frames = yahoo.download_prices(tickers + ["SPY"] + fxm.tickers(), cfg["data"]["history_years"])
-        annual, cons = {}, {}
+        annual, cons, quarterly = {}, {}, {}
         pause = cfg["data"]["yahoo_pause_sec"]
         for i, t in enumerate(tickers, 1):
             if budget and not yahoo.OFFLINE and time.time() - t0 > budget:
@@ -70,6 +71,8 @@ def main() -> None:
                 ann = yahoo.fix_splits(yahoo.fetch_statements(t, pause, cfg["data"]["fundamentals_refresh_days"]), spl)
                 src = "Yahoo" if ann else None
             annual[t], source[t] = ann, src
+            if src == "SEC":
+                quarterly[t] = (s or {}).get("quarters") or []
             cons[t] = yahoo.fetch_consensus(t, pause, cfg["data"]["consensus_refresh_days"])
 
     # kópie, aby sa úpravy (pence -> libry, prepočet na USD) nedostali do cache cien
@@ -106,6 +109,8 @@ def main() -> None:
         mets.append(metrics.ticker_metrics(t, ann_t, c_t, close[t], adj[t],
                                            divs[t] if t in divs.columns else None, spy, today, usd_cols[t]))
         mets[-1]["fin_source"] = source.get(t, "DEMO" if args.demo else None)
+        mets[-1]["fq"] = metrics.quarter_rows(quarterly.get(t) if not args.demo else None,
+                                              c_t, meta["ccy"])
         mets[-1]["ccy"] = meta["ccy"]
         mets[-1]["country"] = u.get("country") or c_t.get("info", {}).get("country")
         if not args.demo:
