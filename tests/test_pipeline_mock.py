@@ -77,6 +77,7 @@ def fake_companyfacts(cik):
         "StockholdersEquity": {"units": {"USD": [f(5e8, f"CY{y}Q4I", f"{y + 1}-02-15") for y in yrs]}},
         "LongTermDebt": {"units": {"USD": [f(2e8, f"CY{y}Q4I", f"{y + 1}-02-15") for y in yrs]}},
         "OperatingIncomeLoss": {"units": {"USD": [f(1.5e8, f"CY{y}", f"{y + 1}-02-15") for y in yrs]}},
+        "GrossProfit": {"units": {"USD": [f(4e8 * 1.08 ** (y - 2015), f"CY{y}", f"{y + 1}-02-15") for y in yrs]}},
         "InterestExpense": {"units": {"USD": [f(1e7, f"CY{y}", f"{y + 1}-02-15") for y in yrs]}},
         "NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": [f(1.6e8, f"CY{y}", f"{y + 1}-02-15") for y in yrs]}},
         "PaymentsToAcquirePropertyPlantAndEquipment": {"units": {"USD": [f(4e7, f"CY{y}", f"{y + 1}-02-15") for y in yrs]}},
@@ -160,6 +161,7 @@ def test_full_pipeline(tmp_path, monkeypatch):
     y0 = mets[0]["years"][2024]
     assert np.isclose(y0["fcf_m"], 120) and np.isclose(y0["nd_m"], 150)
     assert y0["hi_pe"] >= y0["avg_pe"] >= y0["lo_pe"] > 0
+    assert np.isclose(y0["gross_margin"], 0.4) and np.isclose(y0["fcf_margin"], 120 / y0["revenue_m"])
     assert len(mets[0]["fq"]) == 5 and mets[0]["fq"][0]["p"]
     m = mets[0]
     assert m["q_yoy"] is not None and m["rev90"] is not None and m["surprise"] is not None
@@ -194,3 +196,4 @@ def test_full_pipeline(tmp_path, monkeypatch):
     assert len(s0["a"]["y"]) == len(s0["a"]["rev"]) and s0["a"]["fcf"][-2] == 120.0
     assert len(s0["m"]) == len(s0["px"]) > 100 and s0["q"]["p"] == sorted(s0["q"]["p"])
     assert s0["pe"]["teps"] and s0["pe"]["med"]
+    assert s0["a"]["gm"][-2] == 0.4 and s0["a"]["om"][-2] is not None and len(s0["q"]["nm"]) == len(s0["q"]["p"])

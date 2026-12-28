@@ -37,6 +37,15 @@ def _sig(x, n=5):
     return round(v, max(0, n - 1 - floor(log10(abs(v)))))
 
 
+def ratio(rows: list, k: str) -> list:
+    """Marža k / tržby pre každý kvartál (len pri kladných tržbách)."""
+    out = []
+    for x in rows:
+        a, b = _r(x.get(k), 2), _r(x.get("revenue"), 2)
+        out.append(round(a / b, 4) if (a is not None and b and b > 0) else None)
+    return out
+
+
 def shard(t: str) -> str:
     c = (t or "0")[0].upper()
     return c if "A" <= c <= "Z" else "0"
@@ -53,14 +62,18 @@ def stock(row: dict, det: dict) -> dict | None:
              "ocf": col("ocf_m", 1), "fcf": col("fcf_m", 1), "ltd": col("ltd_m", 1),
              "cash": col("cash_m", 1), "nd": col("nd_m", 1), "dps": col("dps", 3),
              "sh": col("shares_m", 2), "hp": [_sig(years[y].get("hi_price")) for y in ys],
-             "lp": [_sig(years[y].get("lo_price")) for y in ys], "ap": [_sig(years[y].get("avg_price")) for y in ys]}
+             "lp": [_sig(years[y].get("lo_price")) for y in ys], "ap": [_sig(years[y].get("avg_price")) for y in ys],
+             "gm": col("gross_margin", 4), "om": col("op_margin", 4), "nm": col("net_margin", 4),
+             "fm": col("fcf_margin", 4)}
     fq = sorted(det.get("fq") or [], key=lambda q: q.get("p") or "")
     q = None
     if fq:
         m = lambda k: [_r(x.get(k) / 1e6, 1) if _r(x.get(k), 2) is not None else None for x in fq]  # noqa: E731
         q = {"p": [x["p"] for x in fq], "end": [x.get("end") for x in fq],
              "rev": m("revenue"), "ni": m("net_income"), "eps": [_r(x.get("eps"), 3) for x in fq],
-             "ocf": m("ocf"), "fcf": m("fcf"), "ltd": m("ltd"), "cash": m("cash")}
+             "ocf": m("ocf"), "fcf": m("fcf"), "ltd": m("ltd"), "cash": m("cash"),
+             "gm": ratio(fq, "gross_profit"), "om": ratio(fq, "op_income"), "nm": ratio(fq, "net_income"),
+             "fm": ratio(fq, "fcf")}
     ch = det.get("chart") or {}
     if not a and not q and not ch.get("m"):
         return None

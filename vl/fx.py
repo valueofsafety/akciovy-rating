@@ -22,7 +22,7 @@ FX_TICKERS = {c: f"{c}USD=X" for c in ("EUR", "GBP", "CHF", "SEK", "DKK", "NOK",
 MINOR = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01), "ILA": ("ILS", 0.01)}
 PRICE_KEYS = ("currentPrice", "regularMarketPrice", "targetMeanPrice", "targetMedianPrice",
               "targetHighPrice", "targetLowPrice", "fiftyTwoWeekHigh", "fiftyTwoWeekLow")
-MONEY_FIELDS = ("revenue", "net_income", "op_income", "eps", "interest", "da", "ocf", "capex",
+MONEY_FIELDS = ("revenue", "gross_profit", "net_income", "op_income", "eps", "interest", "da", "ocf", "capex",
                 "equity", "ltd", "cash", "assets", "cur_assets", "cur_liab")
 
 
@@ -133,7 +133,7 @@ def normalize(cons: dict, annual: dict, fx: FX) -> tuple[dict, dict, dict]:
             est[per] = row
         cons["estimates"] = est
         cons["quarters"] = [{**q, **{f: (num(q.get(f)) * r_now if num(q.get(f)) is not None else None)
-                                     for f in ("revenue", "net_income", "eps")}}
+                                     for f in ("revenue", "net_income", "eps", "gross_profit", "op_income")}}
                             for q in (cons.get("quarters") or [])]
         cons["surprises"] = [{**s, "actual": num(s.get("actual")) * r_now, "estimate": num(s.get("estimate")) * r_now}
                              for s in (cons.get("surprises") or [])

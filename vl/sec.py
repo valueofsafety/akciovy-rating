@@ -46,6 +46,10 @@ CONCEPTS: dict[str, tuple[str, tuple[str, ...], list[tuple[str, str]]]] = {
         ("ifrs-full", "ProfitLossAttributableToOwnersOfParent"),
         ("ifrs-full", "ProfitLoss"),
     ]),
+    "gross_profit": ("duration", USD, [
+        ("us-gaap", "GrossProfit"),
+        ("ifrs-full", "GrossProfit"),
+    ]),
     "op_income": ("duration", USD, [
         ("us-gaap", "OperatingIncomeLoss"),
         ("ifrs-full", "ProfitLossFromOperatingActivities"),
@@ -185,8 +189,8 @@ def build_annual(companyfacts: dict, splits: list[tuple[str, float]] | None = No
 # a cash flow je v 10-Q len kumulatívne od začiatku roka (6 a 9 mesiacov). Kvartály preto
 # skladáme zo surových faktov: 3-mesačné hodnoty priamo, ostatné ako rozdiel dvoch
 # kumulatívnych hodnôt s rovnakým začiatkom fiškálneho roka (Q2 = 6M − 3M, Q4 = 12M − 9M).
-Q_FIELDS = ("revenue", "net_income", "eps", "ocf", "capex", "ltd", "cash")
-QV = 1                      # verzia kvartálneho výpočtu (zmena -> nové stiahnutie)
+Q_FIELDS = ("revenue", "gross_profit", "op_income", "net_income", "eps", "ocf", "capex", "ltd", "cash")
+QV = 2                      # verzia kvartálneho výpočtu (zmena -> nové stiahnutie)
 _Q_FORMS = {"10-Q", "10-Q/A", "10-K", "10-K/A", "10-KT", "10-KT/A"}
 
 
@@ -262,7 +266,8 @@ def quarter_series(facts: dict, kind: str, units: Iterable[str], concepts: list[
 
 def build_quarterly(companyfacts: dict, splits: list[tuple[str, float]] | None = None,
                     keep: int = 20) -> list[dict]:
-    """Posledných `keep` kvartálov: tržby, čistý zisk, EPS, OCF, capex, FCF, dlh, hotovosť (USD)."""
+    """Posledných `keep` kvartálov: tržby, hrubý a prevádzkový zisk, čistý zisk, EPS, OCF, capex, FCF,
+    dlh, hotovosť (USD)."""
     facts = companyfacts.get("facts", {})
     splits = sorted(splits or [])
     rows: dict[str, dict] = {}

@@ -131,6 +131,9 @@ def ticker_metrics(t: str, annual: dict, cons: dict, close: pd.Series, adj: pd.S
             "div_yield": _div(dps, ap) if dps else None,
             "revenue_m": rev / 1e6 if rev is not None else None,
             "op_margin": _div(r.get("op_income"), rev),
+            "gross_margin": _div(r.get("gross_profit"), rev),
+            "fcf_margin": (_div(num(r.get("ocf")) - (num(r.get("capex")) or 0), rev)
+                           if num(r.get("ocf")) is not None else None),
             "net_income_m": ni / 1e6 if ni is not None else None,
             "net_margin": _div(ni, rev),
             "roe": _div(ni, eq) if (eq and eq > 0) else None,
@@ -355,7 +358,8 @@ def quarter_rows(sec_q: list | None, cons: dict | None, ccy: str) -> list[dict]:
         if not d:
             continue
         out.append({"p": quarter_label(d), "end": d, "revenue": num(q.get("revenue")),
-                    "net_income": num(q.get("net_income")), "eps": num(q.get("eps"))})
+                    "net_income": num(q.get("net_income")), "eps": num(q.get("eps")),
+                    "gross_profit": num(q.get("gross_profit")), "op_income": num(q.get("op_income"))})
     return out
 
 

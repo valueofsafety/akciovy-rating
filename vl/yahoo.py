@@ -136,12 +136,16 @@ def fetch_consensus(ticker: str, pause: float, max_age_days: float) -> dict:
         ni = row("Net Income Common Stockholders", "Net Income")
         rev = row("Total Revenue", "Operating Revenue")
         eps = row("Diluted EPS", "Basic EPS")
+        gp = row("Gross Profit")
+        op = row("Operating Income")
         for col in q.columns:
             quarters.append({
                 "date": pd.Timestamp(col).strftime("%Y-%m-%d"),
                 "net_income": num(ni[col]) if ni is not None else None,
                 "revenue": num(rev[col]) if rev is not None else None,
                 "eps": num(eps[col]) if eps is not None else None,
+                "gross_profit": num(gp[col]) if gp is not None else None,
+                "op_income": num(op[col]) if op is not None else None,
             })
     out["quarters"] = sorted(quarters, key=lambda r: r["date"], reverse=True)
 
@@ -196,7 +200,8 @@ def market_cap_usd(ticker: str, rates: dict[str, float]) -> float | None:
 # ---------------------------------------------------------------- ročné výkazy (záloha, keď SEC nie je dostupné)
 # pole -> (výkaz, [kľúče Yahoo v poradí priority])
 STMT_MAP = {
-    "revenue": ("inc", ["TotalRevenue"]),
+    "revenue": ("inc", ["TotalRevenue", "OperatingRevenue"]),
+    "gross_profit": ("inc", ["GrossProfit"]),
     "net_income": ("inc", ["NetIncomeCommonStockholders", "NetIncome"]),
     "op_income": ("inc", ["OperatingIncome"]),
     "eps": ("inc", ["DilutedEPS", "BasicEPS"]),
