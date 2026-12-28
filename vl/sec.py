@@ -195,8 +195,9 @@ def _days(a: str, b: str) -> int:
 
 
 def quarter_label(end: str) -> str:
-    """Kalendárny kvartál podľa konca obdobia (52/53-týždňové roky končia aj začiatkom mesiaca)."""
-    d = date.fromisoformat(end) - timedelta(days=15)
+    """Kalendárny kvartál podľa stredu obdobia (koniec − 45 dní), aby sedeli aj posunuté fiškálne
+    roky (Nvidia: koniec 26. 10. = 3. kvartál) a 52/53-týždňové roky (koniec 3. 1. = 4. kvartál)."""
+    d = date.fromisoformat(end) - timedelta(days=45)
     return f"{d.year}Q{(d.month - 1) // 3 + 1}"
 
 

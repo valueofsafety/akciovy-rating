@@ -58,3 +58,5 @@ def test_label():
     assert sec.quarter_label("2025-01-03") == "2024Q4"
     assert sec.quarter_label("2025-03-31") == "2025Q1"
     assert sec.quarter_label("2025-09-27") == "2025Q3"
+    assert sec.quarter_label("2026-10-26") == "2026Q3"       # Nvidia, fiškálny Q3
+    assert sec.quarter_label("2026-02-01") == "2025Q4"
