@@ -15,6 +15,8 @@ INFO_KEYS = [
     "targetMedianPrice", "targetHighPrice", "targetLowPrice", "beta",
     "fiftyTwoWeekHigh", "fiftyTwoWeekLow", "currency", "financialCurrency", "quoteType",
     "trailingPE", "country", "exchange",
+    # marže za posledných 12 mesiacov (Yahoo), tržby a voľný cash flow za 12 mesiacov
+    "grossMargins", "operatingMargins", "profitMargins", "totalRevenue", "freeCashflow",
     # kalendár: výsledky a dividendy (unix čas v sekundách)
     "earningsTimestamp", "earningsTimestampStart", "earningsTimestampEnd", "earningsCallTimestampStart",
     "isEarningsDateEstimate", "exDividendDate", "dividendDate", "lastDividendValue", "lastDividendDate",
@@ -298,10 +300,12 @@ def fix_splits(annual: dict[int, dict], splits: list[tuple[str, float]]) -> dict
 def fetch_statements(ticker: str, pause: float, max_age_days: float) -> dict[int, dict]:
     path = CACHE / "yahoo_fin" / f"{ticker}.json"
     cached = read_json(path)
-    if cached is not None and (OFFLINE or is_fresh(path, max_age_days)):
+    # výkazy bez tržieb (neúplná odpoveď Yahoo) skúsime stiahnuť znova už po dni, nie až po max_age_days
+    has_rev = bool(cached) and any((v or {}).get("revenue") is not None for v in cached.values())
+    if cached is not None and (OFFLINE or (is_fresh(path, max_age_days) and (has_rev or is_fresh(path, 1)))):
         return {int(k): v for k, v in cached.items()}
     if OFFLINE:
-        return {}
+        return {int(k): v for k, v in cached.items()} if cached else {}
     yf = _yf()
     tk = yf.Ticker(ticker)
 

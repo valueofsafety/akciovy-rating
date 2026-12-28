@@ -83,6 +83,8 @@ def stock(row: dict, det: dict) -> dict | None:
         "ccy": row.get("ccy") or "USD",
         "src": row.get("src"),
         "a": a, "q": q,
+        "mt": {k: _r(v, 4) for k, v in (det.get("ttm") or {}).items()
+               if _r(v, 4) is not None and abs(v) <= 3} or None,
         "m": ch.get("m") or [], "px": [_sig(v) for v in ch.get("p") or []],
         "pe": {"med": _r(comp.get("pe_med"), 2), "cur": _r(pe, 2),
                "teps": _r(price / pe, 4) if (price and pe) else None, "price": _sig(price)},

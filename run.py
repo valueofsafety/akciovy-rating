@@ -117,6 +117,9 @@ def main() -> None:
             mets[-1]["events"] = yahoo.events((cons.get(t) or {}).get("info") or {}, today)
     if skipped:
         log(f"Bez dát z Yahoo (doplnia sa v ďalšom behu): {len(skipped)} firiem")
+    no_rev = [t for t, a in annual.items() if a and not any((r or {}).get("revenue") is not None for r in a.values())]
+    if no_rev:
+        log(f"Výkazy bez tržieb (marže chýbajú): {len(no_rev)} firiem, napr. {', '.join(no_rev[:8])}")
     if len(mets) < 10:
         sys.exit("Príliš málo firiem s dátami na relatívne ranky (potrebných aspoň 10).")
     usd_cols["SPY"] = spy
